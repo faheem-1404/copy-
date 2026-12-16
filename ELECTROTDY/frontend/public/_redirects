@@ -1,0 +1,3 @@
+# Single-page app. Unknown paths fall back to the shell; the router drives
+# the view from history state, so the URL stays at the site root.
+/*    /index.html    200

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://m.media-amazon.com" />
+    <link rel="preconnect" href="https://encrypted-tbn0.gstatic.com" />
+    <link rel="preconnect" href="https://probots.co.in" />
+    <link rel="preconnect" href="https://i.ibb.co" />
+    <link rel="preconnect" href="https://robu.in" />
+    <!-- Catalog: the app renders its first cards from parts 0-1. Warming them
+         here runs the fetch in parallel with the JS bundle, fonts and hydration
+         instead of starting it only once React has mounted and mounted the
+         loader - which is where the entire catalog wait used to come from. -->
+    <link rel="preload" as="fetch" type="application/json" href="/data/catalog_manifest.json" crossorigin="anonymous" />
+    <link rel="preload" as="fetch" type="application/json" href="/data/catalog_part_0.json" crossorigin="anonymous" />
+    <link rel="preload" as="fetch" type="application/json" href="/data/catalog_part_1.json" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <title>ELECTRODY — Precision Robotics & Electronic Components</title>  </head>
+  <body>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

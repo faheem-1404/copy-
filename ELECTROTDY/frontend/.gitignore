@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+
+# Generated from public/data/unified_catalog_merged.json by
+# scripts/slim-catalog.mjs on predev/prebuild. Derived artefacts: committing
+# them would let a hand-edited copy silently diverge from the pipeline output
+# they are rebuilt from, and the loader already falls back to the merged file if
+# they are absent.
+public/data/catalog_slim.json
+public/data/catalog_manifest.json
+public/data/catalog_part_*.json
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

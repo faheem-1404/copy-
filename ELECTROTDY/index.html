@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>ELECTRODY — Premium Electronics Components | Chennai</title>
+  <meta name="description" content="Browse 1,200+ electronic components, robotics modules, sensors, ICs, microcontrollers and more. Fast delivery in Chennai. WhatsApp ordering available.">
+  <meta name="keywords" content="electronic components, robotics, Arduino, Raspberry Pi, sensors, ICs, motors, Chennai electronics, ELECTRODY">
+  <meta property="og:title" content="ELECTRODY — Premium Electronics Components">
+  <meta property="og:description" content="1,200+ electronic components for makers, engineers & robotics enthusiasts in Chennai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader-logo">ELECTRO<span class="accent">DY</span></div>
+    <div class="loader-bar"></div>
+    <div class="loader-text">LOADING CATALOG…</div>
+  </div>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Cart Panel -->
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2 class="cart-title">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:8px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart
+      </h2>
+      <button class="modal-close-btn" id="cartCloseBtn" style="position:static;" title="Close cart">✕</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList">
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.25"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Your cart is empty</span>
+        <small style="color:var(--text-muted)">Browse components and add them here</small>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total (excl. shipping)</span>
+        <span class="cart-total-val" id="cartTotalVal">₹0</span>
+      </div>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:6px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="#catalog" class="sidebar-logo" id="logoLink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        <span class="logo-text">ELECTRO<span class="accent">DY</span></span>
+      </a>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">SHOP</div>
+      <a href="#catalog" class="sidebar-link active" id="navCatalogBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>All Products</span>
+        <span class="link-count" id="navCatalogCount">1,200</span>
+      </a>
+      <a href="#cart" class="sidebar-link" id="navCartBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Shopping Cart</span>
+        <span class="link-count cart-count" id="navCartCount">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-section-label">CATEGORIES</div>
+    <div class="sidebar-categories" id="categoriesList"></div>
+
+    <div class="sidebar-bottom">
+      <div class="theme-toggle">
+        <span class="theme-label">THEME</span>
+        <div class="theme-options">
+          <label class="theme-option">
+            <input type="radio" name="theme" value="light"> 
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;margin-right:3px"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+            Light
+          </label>
+          <label class="theme-option active">
+            <input type="radio" name="theme" value="dark" checked>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;margin-right:3px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            Dark
+          </label>
+        </div>
+      </div>
+      <div class="sidebar-contact">
+        <span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 6.17 6.17l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          +91 88254 71588
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          electrotdy@gmail.com
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <!-- Top Header -->
+    <header class="top-header" id="topHeader">
+      <div class="header-left">
+        <a href="#catalog" class="header-logo" id="logoLink2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          <span class="header-logo-text">ELECTRO<span class="accent">DY</span></span>
+        </a>
+        <span class="header-badge" id="headerCompCount">1,200 components</span>
+        <span class="header-badge badge-cats" id="headerCatCount">46 categories</span>
+        <span class="header-subtitle">Robotics &amp; DIY Electronics • Chennai</span>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn" id="themeToggleBtn" title="Toggle theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="header-icon-btn" id="cartBtn" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-dot"></span>
+        </button>
+        <button class="header-btn-primary" id="channelBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          Channel
+        </button>
+        <a href="https://wa.me/918825471588" target="_blank" rel="noopener" class="header-icon-btn" title="WhatsApp" style="display:flex;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color:#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area" id="contentArea">
+      <!-- Browse Header -->
+      <div class="browse-header">
+        <h1 class="browse-title">Browse Components</h1>
+        <p class="browse-subtitle">1,200+ components • Filter, compare, and order via WhatsApp</p>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="info-card-text">
+            <div class="info-card-title">Buzz Delivery</div>
+            <div class="info-card-sub">1 hr · Chennai</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-green">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="info-card-text">
+            <div class="info-card-title">Standard Ship</div>
+            <div class="info-card-sub">1 Business Day</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-gold">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="info-card-text">
+            <div class="info-card-title">2% Off</div>
+            <div class="info-card-sub">Every Order</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-purple">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 6.17 6.17l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          </div>
+          <div class="info-card-text">
+            <div class="info-card-title">WhatsApp Order</div>
+            <div class="info-card-sub">Instant Support</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-teal">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div class="info-card-text">
+            <div class="info-card-title">GST Invoice</div>
+            <div class="info-card-sub">Added on Invoice</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="view-toggle-group">
+          <button class="view-toggle-btn active" id="viewGridBtn" title="Grid View">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-toggle-btn" id="viewListBtn" title="List View">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="search-bar-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="mainSearchInput" placeholder="Search components, sensors, ICs…" autocomplete="off">
+          <button class="clear-search-btn" id="clearSearchBtn" title="Clear search">&times;</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="toolbar-icon-btn" id="sortBtn" title="Sort">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            Sort
+          </button>
+          <button class="toolbar-icon-btn" id="filterBtn" title="Filter">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-meta-bar">
+        <div class="results-count-text" id="resultsCount">
+          Showing <strong>1 – 24</strong> of <strong>1,200</strong>
+        </div>
+        <div class="active-filter-tags" id="activeFilterTags"></div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>No matching components</h3>
+        <p>Try adjusting your search or filters.</p>
+        <button class="btn btn-primary" id="emptyResetBtn" style="margin-top:8px;">Reset Filters</button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-wrapper" id="paginationWrapper">
+        <button class="page-nav-btn" id="prevPageBtn" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Previous
+        </button>
+        <div class="page-numbers" id="pageNumbers"></div>
+        <button class="page-nav-btn" id="nextPageBtn">
+          Next
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sort Modal -->
+  <div class="modal-backdrop" id="sortModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Sort Options">
+    <div class="sort-modal-dialog">
+      <button class="modal-close-btn" id="sortModalClose">✕</button>
+      <h3 class="sort-modal-title">Sort By</h3>
+      <div class="sort-options">
+        <button class="sort-option active" data-sort="featured">
+          ⭐ Featured (Best Match)
+        </button>
+        <button class="sort-option" data-sort="price-asc">
+          ↑ Price: Low to High
+        </button>
+        <button class="sort-option" data-sort="price-desc">
+          ↓ Price: High to Low
+        </button>
+        <button class="sort-option" data-sort="name-asc">
+          A→Z Name
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Modal -->
+  <div class="modal-backdrop" id="filterModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Filter Products">
+    <div class="filter-modal-dialog">
+      <button class="modal-close-btn" id="filterModalClose">✕</button>
+      <h3 class="sort-modal-title">Filter Products</h3>
+      <div class="filter-section">
+        <label class="filter-title">Availability</label>
+        <label class="toggle-switch-label">
+          <input type="checkbox" id="inStockToggle">
+          <span class="toggle-switch"></span>
+          <span class="toggle-text">In-Stock Only</span>
+        </label>
+      </div>
+      <div class="filter-section">
+        <label class="filter-title">Price Range (₹)</label>
+        <div class="price-inputs-row">
+          <div class="input-with-prefix">
+            <span class="prefix">₹</span>
+            <input type="number" id="minPriceInput" placeholder="Min" min="0" value="0">
+          </div>
+          <span class="price-sep">to</span>
+          <div class="input-with-prefix">
+            <span class="prefix">₹</span>
+            <input type="number" id="maxPriceInput" placeholder="Max" min="0" value="500000">
+          </div>
+        </div>
+        <input type="range" id="priceSlider" min="0" max="50000" step="100" value="50000" class="range-slider">
+        <div class="price-range-label" id="priceDisplay">₹0 – ₹5,00,000+</div>
+      </div>
+      <button class="btn btn-primary" id="applyFiltersBtn" style="width:100%;margin-top:4px;padding:12px;">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Product Details">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Catalog Data (works for both file:// and http://) -->
+  <script src="data/catalog_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

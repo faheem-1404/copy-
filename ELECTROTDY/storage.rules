@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Order chat attachments. Storage rules cannot consult Firestore, so
+    // membership cannot be proven here — read is gated to signed-in accounts
+    // and the object path (orders/{orderId}/chat/…) keeps everything scoped.
+    match /orders/{orderId}/chat/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      // Chat images are immutable, exactly like the message docs that
+      // reference them — a delete would only orphan a message's imageUrl.
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,2294 @@
+[
+  {
+    "idx": 4,
+    "name": "RC522 RFID Module for Arduino & Raspberry PI",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-266"
+  },
+  {
+    "idx": 5,
+    "name": "ESP8266 NodeMCU CP2102 WiFi Module IoT Development Board for Arduino & Smart Projects",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-101"
+  },
+  {
+    "idx": 6,
+    "name": "LDR Light Sensor Module for Arduino, Raspberry Pi & Smart Lighting Projects",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-244"
+  },
+  {
+    "idx": 7,
+    "name": "MQ 7 Gas Sensor for Arduino/Raspberry Pi",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-257"
+  },
+  {
+    "idx": 8,
+    "name": "MQ135 Gas Sensor for Arduino/Raspberry Pi",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-258"
+  },
+  {
+    "idx": 9,
+    "name": "MQ2 Gas Sensor for Arduino/Raspberry Pi",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-259"
+  },
+  {
+    "idx": 10,
+    "name": "PIR Motion Detector Sensor Module for Arduino, Raspberry Pi & IoT Projects",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-262"
+  },
+  {
+    "idx": 11,
+    "name": "Soil Moisture Sensor Module for Arduino, Raspberry Pi & Smart Farming Projects",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-278"
+  },
+  {
+    "idx": 12,
+    "name": "PCA9685 16-Channel Servo Motor Driver \u2013 I2C PWM Module for Arduino & Raspberry Pi",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-111"
+  },
+  {
+    "idx": 13,
+    "name": "TowerPro SG90 180 Servo Motor Ideal for Arduino, Robots & DIY Projects",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-125"
+  },
+  {
+    "idx": 14,
+    "name": "BO Motor 100 RPM DC Gear Motor for Arduino, Robots & DIY Projects",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-114"
+  },
+  {
+    "idx": 15,
+    "name": "2.4 inch SPI interface TFT LCD touch display",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-67"
+  },
+  {
+    "idx": 16,
+    "name": "DS3231 RTC Timer Module for Arduino & Raspberry Pi | High-Precision Real Time Clock",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-220"
+  },
+  {
+    "idx": 17,
+    "name": "ESP32 WROOM Nodemcu 38 Pin",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-96"
+  },
+  {
+    "idx": 19,
+    "name": "Traffic Light Module \u2013 3-Color LED Signal Light for Arduino",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-290"
+  },
+  {
+    "idx": 20,
+    "name": "4\u00d74 Matrix Keypad Module for Arduino & Raspberry Pi | 16-Button Input Keyboard",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-197"
+  },
+  {
+    "idx": 21,
+    "name": "Current Sensor Module for Arduino & Raspberry Pi | ACS712",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-214"
+  },
+  {
+    "idx": 22,
+    "name": "Microphone Sound Sensor Module for Arduino & Raspberry Pi | Audio Detection Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-252"
+  },
+  {
+    "idx": 23,
+    "name": "Pulse Rate & Heartbeat Sensor Module for Arduino & Raspberry Pi | Optical Detection",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-263"
+  },
+  {
+    "idx": 24,
+    "name": "R305 Fingerprint Sensor Module for Arduino & Raspberry Pi | Biometric Access Control",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-264"
+  },
+  {
+    "idx": 25,
+    "name": "Voltage Sensor Module for Arduino & Raspberry Pi | 0-25V DC Voltage Detection",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-295"
+  },
+  {
+    "idx": 27,
+    "name": "2 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",
+    "category": "Relays & Switching",
+    "component_id": "gorobo-170"
+  },
+  {
+    "idx": 28,
+    "name": "4 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",
+    "category": "Relays & Switching",
+    "component_id": "gorobo-171"
+  },
+  {
+    "idx": 29,
+    "name": "12V Electric Solenoid Lock for Arduino, Raspberry Pi & Smart Access Control Projects",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-191"
+  },
+  {
+    "idx": 30,
+    "name": "12V Solenoid Valve 1/4&#8243; NPT \u2013 2-Way Normally Closed Brass Electric Valve for Arduino & Raspberry Pi",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-113"
+  },
+  {
+    "idx": 31,
+    "name": "A4988 Stepper Motor Driver",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-104"
+  },
+  {
+    "idx": 32,
+    "name": "L293D Motor Driver Shield for Arduino \u2013 Dual H-Bridge Motor Control Board",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-106"
+  },
+  {
+    "idx": 34,
+    "name": "Stepper Motor(28YBJ-48) with ULN2003 Driver Board",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-282"
+  },
+  {
+    "idx": 35,
+    "name": "TowerPro MG995 Metal Gear Servo Motor 180 Degree Rotation",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-124"
+  },
+  {
+    "idx": 36,
+    "name": "SIM900A GSM GPRS Module for Arduino & Raspberry Pi | Wireless Communication Module",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-276"
+  },
+  {
+    "idx": 38,
+    "name": "I2C Module for 16\u00d72 LCD Display",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-75"
+  },
+  {
+    "idx": 39,
+    "name": "LCD 16\u00d72 Blue Backlight Display",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-77"
+  },
+  {
+    "idx": 41,
+    "name": "LCD 20\u00d74 Green Backlight Display",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-80"
+  },
+  {
+    "idx": 42,
+    "name": "Original JHD 16\u00d72 Character LCD Display with Green Backlight",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-82"
+  },
+  {
+    "idx": 43,
+    "name": "2WD Robot Chassis Kit for Arduino & Raspberry Pi Smart Car",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-186"
+  },
+  {
+    "idx": 44,
+    "name": "37 IN ONE SENSOR KIT FOR ARDUINO RASPBERRY PI ESP32",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-194"
+  },
+  {
+    "idx": 45,
+    "name": "4WD Robot Chassis Kit for Arduino & Raspberry Pi Smart Rover",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-188"
+  },
+  {
+    "idx": 46,
+    "name": "Combo \u2013 Relay 1 Channel 5V for Arduino/Raspberry Pi (2 Pieces)",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-61"
+  },
+  {
+    "idx": 47,
+    "name": "Combo \u2013 Relay 2 Channel 5V for Arduino/Raspberry PI (2 Pieces)",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-62"
+  },
+  {
+    "idx": 48,
+    "name": "Combo \u2013 Relay 4 Channel 5V for Arduino/Raspberry Pi (2 Pieces)",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-63"
+  },
+  {
+    "idx": 50,
+    "name": "ESP32-CAM WiFi Bluetooth Module with OV2640 2MP Camera Ideal for Face Recognition & IoT Projects",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-97"
+  },
+  {
+    "idx": 51,
+    "name": "RC522 RFID Cards 13.56MHz MIFARE Classic 1K",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-33"
+  },
+  {
+    "idx": 52,
+    "name": "Arduino Mega CH340",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-40"
+  },
+  {
+    "idx": 53,
+    "name": "Arduino Uno R3 ATmega328p Compaitable DIP Version",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-43"
+  },
+  {
+    "idx": 54,
+    "name": "Arduino Uno SMD R3 Compaitable",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-44"
+  },
+  {
+    "idx": 55,
+    "name": "ESP32 C3- Super Mini",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-89"
+  },
+  {
+    "idx": 56,
+    "name": "ESP32 CAM WiFi Module Programmer board",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-90"
+  },
+  {
+    "idx": 57,
+    "name": "ESP32 Expansion Board 30 pins",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-92"
+  },
+  {
+    "idx": 58,
+    "name": "ESP32 Expansion Board 38 pins",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-93"
+  },
+  {
+    "idx": 59,
+    "name": "ESP32 S3-FH4R2 Super Mini",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-94"
+  },
+  {
+    "idx": 60,
+    "name": "ESP32-S3-WROOM-1-N16-R8 Development Board",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-98"
+  },
+  {
+    "idx": 61,
+    "name": "ESP32-S3-WROOM-1U-N16 official Espressif System-on-Module Chip",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-99"
+  },
+  {
+    "idx": 62,
+    "name": "ESP32-S3-WROOM-1U-N16R8 official Espressif System-on-Module Chip",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-100"
+  },
+  {
+    "idx": 64,
+    "name": "9V 1A Power Adapter Stable DC Adapter for Arduino & Electronics Projects",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-141"
+  },
+  {
+    "idx": 65,
+    "name": "LM2596 Buck Converter Module DC-DC Step Down Power Supply",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-145"
+  },
+  {
+    "idx": 66,
+    "name": "NRF24L01 module adapter board",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-260"
+  },
+  {
+    "idx": 67,
+    "name": "Tp4056 type C 1 cell Lithium Ion Battery BMS",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-154"
+  },
+  {
+    "idx": 68,
+    "name": "XL4015 Buck Converter 3A\u20135A and MT3608 boost convertor@6019",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-155"
+  },
+  {
+    "idx": 69,
+    "name": "tp4056 type \u2013 C 18650 1 Cell Lithium Ion Charger",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-153"
+  },
+  {
+    "idx": 70,
+    "name": "3mm LDR Sensor Light Dependent Resistor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-195"
+  },
+  {
+    "idx": 71,
+    "name": "5mm LDR Sensor | Light Dependent Resistor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-70"
+  },
+  {
+    "idx": 72,
+    "name": "ADXL345 Triple Axis Digital Accelerometer Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-203"
+  },
+  {
+    "idx": 73,
+    "name": "DHT11 Temperature and Humidity Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-217"
+  },
+  {
+    "idx": 74,
+    "name": "MPU 6050 6 axis Accelerometer & Gyroscope",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-255"
+  },
+  {
+    "idx": 75,
+    "name": "TCS3200 Color Sensor Module for Arduino | RGB Color Detection for MCU Projects",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-285"
+  },
+  {
+    "idx": 76,
+    "name": "Ultrasonic Holder",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-292"
+  },
+  {
+    "idx": 77,
+    "name": "Ultrasonic Mist Maker Humidifier",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-293"
+  },
+  {
+    "idx": 78,
+    "name": "Waterproof Ultrasonic Sensor with Probe",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-299"
+  },
+  {
+    "idx": 79,
+    "name": "capacitive soil moisture V2.0",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-212"
+  },
+  {
+    "idx": 80,
+    "name": "BO Motor 300 RPM",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-115"
+  },
+  {
+    "idx": 81,
+    "name": "Drv8825 Stepper Motor module",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-105"
+  },
+  {
+    "idx": 82,
+    "name": "N20 Gear Motor 300RPM",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-121"
+  },
+  {
+    "idx": 83,
+    "name": "N20 gear motor wheels",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-110"
+  },
+  {
+    "idx": 85,
+    "name": "Stepper Motor(28YBJ-48)",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-280"
+  },
+  {
+    "idx": 86,
+    "name": "TowerPro SG92R Mini Servo Motor 180 Degree",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-126"
+  },
+  {
+    "idx": 87,
+    "name": "Breadboard 400 Points \u2013 Solderless Prototyping Board for Arduino & Electronics Projects",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-13"
+  },
+  {
+    "idx": 88,
+    "name": "HC-05 Bluetooth Module for Wireless Communication Projects",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-234"
+  },
+  {
+    "idx": 89,
+    "name": "Mini Breadboard 70 Points \u2013 Solderless Prototyping Board for Arduino & DIY Projects",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-31"
+  },
+  {
+    "idx": 91,
+    "name": "OLED 1.3 Inch White Pixel",
+    "category": "Displays & Indicators",
+    "component_id": "gorobo-81"
+  },
+  {
+    "idx": 92,
+    "name": "Combo \u2013 L293D Motor Driver Shield for Arduino Uno (2 Pieces)",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-59"
+  },
+  {
+    "idx": 93,
+    "name": "Combo \u2013 L29N Motor Driver Shield for Arduino/Raspberry PI (2 Pieces)",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-60"
+  },
+  {
+    "idx": 94,
+    "name": "GPS NEO 6M with Patch Antenna",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-231"
+  },
+  {
+    "idx": 95,
+    "name": "GSM Sim 800L Module",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-232"
+  },
+  {
+    "idx": 96,
+    "name": "gps pixhawk",
+    "category": "Wireless & Communication",
+    "component_id": "gorobo-165"
+  },
+  {
+    "idx": 100,
+    "name": "ST Link V2 Programmer",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-302"
+  },
+  {
+    "idx": 101,
+    "name": "STM32F103C8T6 blue pill",
+    "category": "Development Boards & Microcontrollers",
+    "component_id": "gorobo-303"
+  },
+  {
+    "idx": 102,
+    "name": "18650 Battery Holder 1 Cell Case",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-132"
+  },
+  {
+    "idx": 103,
+    "name": "18650 Battery Holder 2 Cell Case",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-133"
+  },
+  {
+    "idx": 104,
+    "name": "18650 Lithium Ion Battery 2200mah 3.7V \u2013 Rechargable",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-135"
+  },
+  {
+    "idx": 105,
+    "name": "18650 Lithium-Ion Battery 2400mAh 3.7V Rechargeable Battery",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-136"
+  },
+  {
+    "idx": 106,
+    "name": "2S BMS 20A Li-ion",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-137"
+  },
+  {
+    "idx": 107,
+    "name": "3S 10A Lithium Battery BMS Protection Board",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-138"
+  },
+  {
+    "idx": 108,
+    "name": "3S type C BMS",
+    "category": "Power Supplies & Batteries",
+    "component_id": "gorobo-139"
+  },
+  {
+    "idx": 121,
+    "name": "10 KG Load Cell",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-190"
+  },
+  {
+    "idx": 122,
+    "name": "27mm Piezoelectric Disc \u2013 Piezo Ceramic Transducer & Sound Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-193"
+  },
+  {
+    "idx": 123,
+    "name": "5 KG Load Cell",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-198"
+  },
+  {
+    "idx": 124,
+    "name": "BH1750 Ambient Light Sensor Module Digital Lux Meter with I\u00b2C Interface",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-205"
+  },
+  {
+    "idx": 125,
+    "name": "BME280 Temperature, Humidity, and Pressure Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-206"
+  },
+  {
+    "idx": 126,
+    "name": "BMP180 Digital Barometric Pressure Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-207"
+  },
+  {
+    "idx": 127,
+    "name": "BMP280 Temperature and Pressure Sensor \u2013 Digital Barometric Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-208"
+  },
+  {
+    "idx": 128,
+    "name": "DHT 22 Temperature and Humidity Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-216"
+  },
+  {
+    "idx": 129,
+    "name": "Eye Blink Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-222"
+  },
+  {
+    "idx": 131,
+    "name": "Flex Sensor 2.2Inches",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-224"
+  },
+  {
+    "idx": 132,
+    "name": "Flex Sensor 4.5Inches",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-225"
+  },
+  {
+    "idx": 133,
+    "name": "Float Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-226"
+  },
+  {
+    "idx": 134,
+    "name": "Force Sensor Circle Shape",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-227"
+  },
+  {
+    "idx": 135,
+    "name": "Force Sensor Square Shape",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-228"
+  },
+  {
+    "idx": 136,
+    "name": "GP2Y1010AU0F Optical Dust Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-230"
+  },
+  {
+    "idx": 137,
+    "name": "HX711 Dual-Channel 24 Bit Precision A/D weight Pressure Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-238"
+  },
+  {
+    "idx": 138,
+    "name": "Hall effect sensor module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-233"
+  },
+  {
+    "idx": 139,
+    "name": "Hx710B Air Pressure Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-237"
+  },
+  {
+    "idx": 140,
+    "name": "IR Infrared Obstacle Avoidance Sensor Module for Robotics & Automation",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-240"
+  },
+  {
+    "idx": 142,
+    "name": "MAX30100 Pulse Oximeter Heart Rate Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-248"
+  },
+  {
+    "idx": 143,
+    "name": "MAX30102 Pulse Oximeter Heart Rate Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-249"
+  },
+  {
+    "idx": 144,
+    "name": "MLX90614 temprature sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-253"
+  },
+  {
+    "idx": 145,
+    "name": "MPR121 Capacitive Touch Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-254"
+  },
+  {
+    "idx": 146,
+    "name": "MPU 9250 6-Axis Attitude Gyro and Accelero Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-256"
+  },
+  {
+    "idx": 147,
+    "name": "Magnet Door Sensor Reed Switch",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-246"
+  },
+  {
+    "idx": 148,
+    "name": "Mini Water Pump 3 to 6V Submersible for DIY Projects",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-120"
+  },
+  {
+    "idx": 149,
+    "name": "Rain Drop Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-265"
+  },
+  {
+    "idx": 150,
+    "name": "Reed Sensor Magnetic Switch Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-267"
+  },
+  {
+    "idx": 151,
+    "name": "SOIL NPK Sensor RS485",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-86"
+  },
+  {
+    "idx": 152,
+    "name": "SW-420 Vibration Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-283"
+  },
+  {
+    "idx": 153,
+    "name": "Soil pH Sensor with Probe \u2013 Industrial Grade Soil Acidity Transducer",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-279"
+  },
+  {
+    "idx": 154,
+    "name": "TDS Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-286"
+  },
+  {
+    "idx": 155,
+    "name": "Tilt Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-288"
+  },
+  {
+    "idx": 156,
+    "name": "Touch Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-289"
+  },
+  {
+    "idx": 157,
+    "name": "Turbidity Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-291"
+  },
+  {
+    "idx": 158,
+    "name": "VL53L0X Time-of-Flight (ToF) Laser Distance Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-294"
+  },
+  {
+    "idx": 159,
+    "name": "Water Level Sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-298"
+  },
+  {
+    "idx": 160,
+    "name": "Water flow Sensor \u2013 YFS201",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-296"
+  },
+  {
+    "idx": 161,
+    "name": "Water flow Sensor \u2013 YFS401",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-297"
+  },
+  {
+    "idx": 162,
+    "name": "ZMCT103C AC Current Sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-300"
+  },
+  {
+    "idx": 163,
+    "name": "ZMPT101B AC voltage sensor Module",
+    "category": "Sensors & Transducers",
+    "component_id": "gorobo-301"
+  },
+  {
+    "idx": 165,
+    "name": "RTC Timer Relay Module \u2013 Real Time Clock 24H Programmable Timer Controller (Copy)",
+    "category": "Relays & Switching",
+    "component_id": "gorobo-85"
+  },
+  {
+    "idx": 166,
+    "name": "Relay 1 Channel 12v",
+    "category": "Relays & Switching",
+    "component_id": "gorobo-172"
+  },
+  {
+    "idx": 167,
+    "name": "Relay 2 Channel 12v",
+    "category": "Relays & Switching",
+    "component_id": "gorobo-173"
+  },
+  {
+    "idx": 170,
+    "name": "10\u00d74.5 Quadcopter Propeller Set Durable Drone Blades for DIY Multi rotors",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-158"
+  },
+  {
+    "idx": 171,
+    "name": "1000KV BLDC Brushless Motor High Torque Motor for Drones & RC Projects",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-159"
+  },
+  {
+    "idx": 172,
+    "name": "30A Simonk ESC Brushless Motor Speed Controller for Quadcopters & DIY Drones",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-160"
+  },
+  {
+    "idx": 174,
+    "name": "920KV 2212 BLDC Motor",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-161"
+  },
+  {
+    "idx": 176,
+    "name": "BO Wheels for Robots",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-116"
+  },
+  {
+    "idx": 177,
+    "name": "F550 Drone Frame with landing gears",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-164"
+  },
+  {
+    "idx": 179,
+    "name": "MX1508 Mini Motor driver",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-109"
+  },
+  {
+    "idx": 183,
+    "name": "TB6612FNG Ultra Small Dual DC Motor Driver Module",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-112"
+  },
+  {
+    "idx": 185,
+    "name": "Vibration Motor",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "gorobo-128"
+  },
+  {
+    "idx": 186,
+    "name": "Arduino Nano R3 CH340 Soldered",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-41"
+  },
+  {
+    "idx": 187,
+    "name": "Arduino Nano R3 CH340 Un-Soldered",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-42"
+  },
+  {
+    "idx": 188,
+    "name": "Arduino Nano USB Cable High Quality USB to Mini-B Cable",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-11"
+  },
+  {
+    "idx": 189,
+    "name": "Arduino Uno USB Cable \u2013 High-Speed USB Type-A to B Cable",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-12"
+  },
+  {
+    "idx": 190,
+    "name": "Micro usb type B cable for esp32",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-30"
+  },
+  {
+    "idx": 191,
+    "name": "18650 Battery Holder 3 Cell Slot with Wire Leads for Lithium-ion Batteries",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-134"
+  },
+  {
+    "idx": 192,
+    "name": "2.4GHz NRF24L01+PA+LNA SMA Wireless Transceiver Antenna",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-192"
+  },
+  {
+    "idx": 193,
+    "name": "60W soldering iron with temperature control",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-1"
+  },
+  {
+    "idx": 194,
+    "name": "800 Point Solderless Breadboard \u2013 Full Size Prototyping Board",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-8"
+  },
+  {
+    "idx": 195,
+    "name": "Arduino 9V Battery Connector with DC Jack",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-10"
+  },
+  {
+    "idx": 196,
+    "name": "Breadboard power supply",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-209"
+  },
+  {
+    "idx": 197,
+    "name": "Digital Multimeter \u2013 AC/DC Voltage, Current, Resistance Tester for Electronics Projects",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-16"
+  },
+  {
+    "idx": 198,
+    "name": "ESP-01 WiFi Module ESP8266 Wireless Transceiver",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-88"
+  },
+  {
+    "idx": 199,
+    "name": "Female Power Connector for Arduino \u2013 9v/12V",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "gorobo-19"
+  },
+  {
+    "idx": 210,
+    "name": "TFT 3.5INCH LCD FOR UNO",
+    "category": "Displays & Indicators",
+    "component_id": "om-vSOCMeP3TbD3xiJ13QjD"
+  },
+  {
+    "idx": 400,
+    "name": "RGB LED- 7mm",
+    "category": "Electronic Components & Modules",
+    "component_id": "gorobo-84"
+  },
+  {
+    "idx": 406,
+    "name": "16X2 WITH I2C",
+    "category": "Displays & Indicators",
+    "component_id": "om-hQWkqzk5msBnuLBUkcHT"
+  },
+  {
+    "idx": 408,
+    "name": "7 SEGMENT RED CC",
+    "category": "Displays & Indicators",
+    "component_id": "om-FQThI5D03PmZWnnOYa4I"
+  },
+  {
+    "idx": 417,
+    "name": "MAX7219-1WAY",
+    "category": "Displays & Indicators",
+    "component_id": "om-5KTZh1zNiRX631wCrQes"
+  },
+  {
+    "idx": 419,
+    "name": "MAX7219-4WAY BLUE",
+    "category": "Displays & Indicators",
+    "component_id": "om-0SRghYW6h7Z2ItRqO2VP"
+  },
+  {
+    "idx": 421,
+    "name": "TFT 1.8INCH",
+    "category": "Displays & Indicators",
+    "component_id": "om-pHzI2J6GUCtP3nDjRWce"
+  },
+  {
+    "idx": 422,
+    "name": "TFT 2.4INCH",
+    "category": "Displays & Indicators",
+    "component_id": "om-RARp3xylkrRcla5c1Wvn"
+  },
+  {
+    "idx": 424,
+    "name": "TFT 3.5INCH",
+    "category": "Displays & Indicators",
+    "component_id": "om-lgXFfDHGaAuJrCh8aIb3"
+  },
+  {
+    "idx": 425,
+    "name": "XL4015 WITH DISPLAY-5A",
+    "category": "Displays & Indicators",
+    "component_id": "om-N8puYSnejThKDeb30WnW"
+  },
+  {
+    "idx": 429,
+    "name": "Combo \u2013 1N 4007 Diode \u2013 Pack of 5 Pieces",
+    "category": "Kits & Combos",
+    "component_id": "gorobo-308"
+  },
+  {
+    "idx": 435,
+    "name": "BLUETOOTH AUDIO RECEIVER",
+    "category": "Wireless & Communication",
+    "component_id": "om-lFNbbScsHm2XM1ffV7KK"
+  },
+  {
+    "idx": 436,
+    "name": "BLUETOOTH HC05-BIG CHIP",
+    "category": "Wireless & Communication",
+    "component_id": "om-9Hg2CjdeL61tJzo9uZnu"
+  },
+  {
+    "idx": 437,
+    "name": "BLUETOOTH MH-M38",
+    "category": "Wireless & Communication",
+    "component_id": "om-Nxa4W5A5KIbfJ81Et1h1"
+  },
+  {
+    "idx": 439,
+    "name": "BLUETOOTH-HM10",
+    "category": "Wireless & Communication",
+    "component_id": "om-ZwIfhY3Bb2seWjKpaLgF"
+  },
+  {
+    "idx": 440,
+    "name": "GPS ANTENA",
+    "category": "Wireless & Communication",
+    "component_id": "om-yBlMs0us7YVv7lY5CsuG"
+  },
+  {
+    "idx": 446,
+    "name": "GSM 800C MODULE-GRAY",
+    "category": "Wireless & Communication",
+    "component_id": "om-9HGwbWbDttKFbkAo2l6S"
+  },
+  {
+    "idx": 447,
+    "name": "GSM 800L MODULE",
+    "category": "Wireless & Communication",
+    "component_id": "om-iGZcP8qTo6PnfmaOabWi"
+  },
+  {
+    "idx": 448,
+    "name": "GSM 900A-SERIAL TYPE",
+    "category": "Wireless & Communication",
+    "component_id": "om-5DILpp6K81auITcDC4Tx"
+  },
+  {
+    "idx": 449,
+    "name": "GSM A7670C",
+    "category": "Wireless & Communication",
+    "component_id": "om-80dyDttGZNG6hb8tQ4IS"
+  },
+  {
+    "idx": 538,
+    "name": "LM2596 MODULE",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-TdHRD4MWmdZhbF7b0ERV"
+  },
+  {
+    "idx": 547,
+    "name": "TP4056-C TYPE MODULE",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-dTs7NLKq1roQc7ZwEA9i"
+  },
+  {
+    "idx": 549,
+    "name": "XL6009 BOOST",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-l1HZTE6Cumf2iPL9IDLU"
+  },
+  {
+    "idx": 557,
+    "name": "0-25 VOLTAGE SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-EnwecTB3hMFFvZ37wEMd"
+  },
+  {
+    "idx": 559,
+    "name": "AC Voltage Sensor ZMPT101B",
+    "category": "Sensors & Transducers",
+    "component_id": "om-V2YkbPWOTINiRxbLMizo"
+  },
+  {
+    "idx": 566,
+    "name": "ACS712-5AMPS",
+    "category": "Sensors & Transducers",
+    "component_id": "om-gZnOfhPCY6DtaF5r65Oh"
+  },
+  {
+    "idx": 568,
+    "name": "ADXL335",
+    "category": "Sensors & Transducers",
+    "component_id": "om-4u5ByIbjwFqGlx15tbmW"
+  },
+  {
+    "idx": 569,
+    "name": "BAKU936D SOLDRING STATION",
+    "category": "Sensors & Transducers",
+    "component_id": "om-tLxo0XwExuqr966713s1"
+  },
+  {
+    "idx": 571,
+    "name": "BH1750-LIGHT SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-notV3Cq2q8KJ9ONvzdM2"
+  },
+  {
+    "idx": 572,
+    "name": "BME280",
+    "category": "Sensors & Transducers",
+    "component_id": "om-fR8dFZeRmgCejhs6zd9D"
+  },
+  {
+    "idx": 573,
+    "name": "BMP180-MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-HYqHDmMt5Xvgin4V2mQb"
+  },
+  {
+    "idx": 574,
+    "name": "BMP280 MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-qMEcmj008xV2UXXEENwd"
+  },
+  {
+    "idx": 576,
+    "name": "COLOUR SENSOR MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-BgjNSmS45AmIVLmglfWo"
+  },
+  {
+    "idx": 578,
+    "name": "CURRENT TO VOLTAGE SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-A5OeP1lXkrUiGiMaC1bW"
+  },
+  {
+    "idx": 579,
+    "name": "E18 D80NK IR SENSOR MODULE-YELLOW",
+    "category": "Sensors & Transducers",
+    "component_id": "om-ddRJt1JI3yANHE1jUkbU"
+  },
+  {
+    "idx": 580,
+    "name": "EMG SENSOR MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-nxIoAHsEQNcL5V6AnKQG"
+  },
+  {
+    "idx": 583,
+    "name": "FLAME SENSOR-MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-ZMMdgdqXzyUdomJ4j4cV"
+  },
+  {
+    "idx": 586,
+    "name": "Finger print sensor",
+    "category": "Sensors & Transducers",
+    "component_id": "om-amjH0eAJ8FzuXtrUOLgf"
+  },
+  {
+    "idx": 587,
+    "name": "GSR SKIN CURRENT SENSOR MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-xxER3Hub9bYst765vAVN"
+  },
+  {
+    "idx": 591,
+    "name": "HALL EFFFECT SENSOR-AH277A24",
+    "category": "Sensors & Transducers",
+    "component_id": "om-Ds5R9KNpTbcKVFVO1x32"
+  },
+  {
+    "idx": 592,
+    "name": "HB100 MICROWAVE SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-yhsumAqIS6FxaJjPfrXb"
+  },
+  {
+    "idx": 593,
+    "name": "HEART BEAT SENSOR-KY0319",
+    "category": "Sensors & Transducers",
+    "component_id": "om-n7I8x1rc2dEyFlBrAZrq"
+  },
+  {
+    "idx": 594,
+    "name": "IRON-25WATTS-SOLDRON",
+    "category": "Sensors & Transducers",
+    "component_id": "om-Q4Pc6dty0yhFFotOJkXQ"
+  },
+  {
+    "idx": 596,
+    "name": "LIGHT SENSOR BH1750",
+    "category": "Sensors & Transducers",
+    "component_id": "om-ZvhfGuX3pnKcKuCFYvdJ"
+  },
+  {
+    "idx": 597,
+    "name": "LINE FOLLOW SENSOR ARRAY-8WAY",
+    "category": "Sensors & Transducers",
+    "component_id": "om-6TzTkO6Od9XMLSLiYS4v"
+  },
+  {
+    "idx": 598,
+    "name": "LINE SENSOR 4 IN 1 INFRARED DETECTOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-tRBZVpJ8Ph0gmvGyOvp8"
+  },
+  {
+    "idx": 604,
+    "name": "MAX44009 LIGHT SENSOR MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-nrzEQz8Y5KGpd8mfH5fG"
+  },
+  {
+    "idx": 605,
+    "name": "MICROW SW SENSOR MODULE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-vBrMq695GQWXWp6n8rWR"
+  },
+  {
+    "idx": 621,
+    "name": "NPK SENSOR MODULE - 5V",
+    "category": "Sensors & Transducers",
+    "component_id": "om-BYpTd5mMqC80D9HQO4Hb"
+  },
+  {
+    "idx": 628,
+    "name": "RAINDROP SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-X9Yqe2PqVBEWk1NiYF1O"
+  },
+  {
+    "idx": 629,
+    "name": "RAINDROP-SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-jhTNeMHHTbAo8yq4vFos"
+  },
+  {
+    "idx": 638,
+    "name": "TCST1300 SENSOR",
+    "category": "Sensors & Transducers",
+    "component_id": "om-Jcy2Y3MoVQQroZQMxN0M"
+  },
+  {
+    "idx": 641,
+    "name": "TOUCH SENSOR 8WAY TP228",
+    "category": "Sensors & Transducers",
+    "component_id": "om-FAaCn7YaTEUpU4rilJ46"
+  },
+  {
+    "idx": 642,
+    "name": "TOUCH SENSOR-1W-RED",
+    "category": "Sensors & Transducers",
+    "component_id": "om-SKm4ZDafr9Chh04smr2V"
+  },
+  {
+    "idx": 651,
+    "name": "WATER LEVEL SENSORMODULE-RED",
+    "category": "Sensors & Transducers",
+    "component_id": "om-d82vt9H2M0Az4EhcL8At"
+  },
+  {
+    "idx": 667,
+    "name": "RELAY MODULE 12V4CH MODULE",
+    "category": "Relays & Switching",
+    "component_id": "om-FjWwk7LaVsmVjxM01mB2"
+  },
+  {
+    "idx": 668,
+    "name": "RELAY MODULE 5V 4CH",
+    "category": "Relays & Switching",
+    "component_id": "om-sI6ppNLOAKjZILvgYtUV"
+  },
+  {
+    "idx": 673,
+    "name": "RELAY MODULE-12V 2CH",
+    "category": "Relays & Switching",
+    "component_id": "om-yQW4zCtK5PiSjvJQIzGT"
+  },
+  {
+    "idx": 681,
+    "name": "KEYPAD 4X4-PCB TYPE",
+    "category": "Sensors & Transducers",
+    "component_id": "om-0SeieRzRCBrGiHOBtenG"
+  },
+  {
+    "idx": 683,
+    "name": "KEYPAD COLOUR-1X4",
+    "category": "Sensors & Transducers",
+    "component_id": "om-0vWrtzGXDRrMabopUl02"
+  },
+  {
+    "idx": 684,
+    "name": "KEYPAD R6 SWITCH 4X4",
+    "category": "Sensors & Transducers",
+    "component_id": "om-pgsAPKSwSFySltIcR5BR"
+  },
+  {
+    "idx": 748,
+    "name": "PWM POWER DRIVER MODULE-ZK-PP2K",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "om-LS144WkEHNfGtLBtxmXn"
+  },
+  {
+    "idx": 767,
+    "name": "SOLDERING SPONGE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-FNTOObsXNAbBjDvZvNWU"
+  },
+  {
+    "idx": 803,
+    "name": "LASER DIODE-WITHWIRE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-vIKIJec9bqTuisUcP1mj"
+  },
+  {
+    "idx": 805,
+    "name": "TFT3.5INCH-SPI WITH TOUCH",
+    "category": "Displays & Indicators",
+    "component_id": "om-DbAOc5psXaWZBnGNinLK"
+  },
+  {
+    "idx": 806,
+    "name": "ESP32 H2 DEVKIT M-1",
+    "category": "Kits & Combos",
+    "component_id": "om-DFMs5VCrQ5B7e0GCPDXQ"
+  },
+  {
+    "idx": 807,
+    "name": "ESP32-S3-DEVKIT1",
+    "category": "Kits & Combos",
+    "component_id": "om-7ZUK8ABpLgNHJrNo1s3w"
+  },
+  {
+    "idx": 811,
+    "name": "ENC28J60 MINI ETHERNET MODULE",
+    "category": "Wireless & Communication",
+    "component_id": "om-XjevnuKzbZrBcajQfUHw"
+  },
+  {
+    "idx": 812,
+    "name": "ETHERNET MODULE-W5500",
+    "category": "Wireless & Communication",
+    "component_id": "om-2cN3ZlnVfrEtDbVJWndT"
+  },
+  {
+    "idx": 813,
+    "name": "ETHERNET SHIELD-W5100",
+    "category": "Wireless & Communication",
+    "component_id": "om-LSVFfQIukckZCIPvM0ff"
+  },
+  {
+    "idx": 815,
+    "name": "GPSL80 MODULE",
+    "category": "Wireless & Communication",
+    "component_id": "om-e7zWtlIsEFRoChRwVs4Y"
+  },
+  {
+    "idx": 816,
+    "name": "GSM800C-IMPORT",
+    "category": "Wireless & Communication",
+    "component_id": "om-bJATvRwCKICgkvQSejqF"
+  },
+  {
+    "idx": 817,
+    "name": "GSM808-MODULE",
+    "category": "Wireless & Communication",
+    "component_id": "om-QbFVsRN7MT80pX9LmJAy"
+  },
+  {
+    "idx": 818,
+    "name": "REMOTE 4WAY ST RF433MHZ",
+    "category": "Wireless & Communication",
+    "component_id": "om-jYUV1HR8viGy1lGgWkhj"
+  },
+  {
+    "idx": 819,
+    "name": "RF433 PAIR",
+    "category": "Wireless & Communication",
+    "component_id": "om-r1EfLfKPxRZe4oUJR1P9"
+  },
+  {
+    "idx": 820,
+    "name": "RF433MHZ-RX480-E-WQ-CHIP",
+    "category": "Wireless & Communication",
+    "component_id": "om-v0kX6udTGZVR99q3QA24"
+  },
+  {
+    "idx": 821,
+    "name": "RF433MHZ-RXB15 WITH4WAY REMOTE",
+    "category": "Wireless & Communication",
+    "component_id": "om-aRaRL2ho9PGc06nXVbpu"
+  },
+  {
+    "idx": 822,
+    "name": "RF433MHZ-TXRX RED",
+    "category": "Wireless & Communication",
+    "component_id": "om-Hv3vxPKNErJg3RzDzXT7"
+  },
+  {
+    "idx": 823,
+    "name": "74HC373 SMD-MOTOROLA",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "om-dpJEAfYCpYRjv2u8RBdg"
+  },
+  {
+    "idx": 824,
+    "name": "74LS373 SMD-MOTOROLA",
+    "category": "Motors, Drivers & Robotics",
+    "component_id": "om-f6BhNVDlY6L7a2pp5k0e"
+  },
+  {
+    "idx": 825,
+    "name": "ADAPTOR 12V 1A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-H1lEduUuwq8SRhKTMvcJ"
+  },
+  {
+    "idx": 826,
+    "name": "ADAPTOR 12V 2A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-uLtWjkYF0rEdRVAPAy7b"
+  },
+  {
+    "idx": 827,
+    "name": "ADAPTOR 5V 1A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-VzA4qMOsW946mG06xEhk"
+  },
+  {
+    "idx": 828,
+    "name": "ADAPTOR 5V 2A DCPIN-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-yksjq4etaJUIilvtAmOS"
+  },
+  {
+    "idx": 830,
+    "name": "ADAPTOR 6V 2A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-FtQAdhe69SXuAiyfK39q"
+  },
+  {
+    "idx": 831,
+    "name": "ADAPTOR 9V 1A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-C0MplPIQOqn00WZXC67i"
+  },
+  {
+    "idx": 832,
+    "name": "ADAPTOR 9V 2A-K PRO",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-brhNQEMseWYAOrNortJO"
+  },
+  {
+    "idx": 833,
+    "name": "ADAPTOR-RASP 5V CH",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-sA6sF1NlbXxSPptp5J69"
+  },
+  {
+    "idx": 835,
+    "name": "B3  CHARGER",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-XL2qqpXlR4ilDJaAGU6o"
+  },
+  {
+    "idx": 836,
+    "name": "BATTERY CHARGER 5V POWER UP",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-lv6MByHn32moUnD1aBbl"
+  },
+  {
+    "idx": 837,
+    "name": "BATTERY DUAL CHARGER TP5100",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-eKeNhIzbe6sUeiSnyzRt"
+  },
+  {
+    "idx": 838,
+    "name": "BREAD BOARD POWER SUPPLY MODULE",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-tdmKYIuoOXg7x4wQemC3"
+  },
+  {
+    "idx": 840,
+    "name": "Battery set la 2 x18650battery lithium ion and 2way holder",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-4rfP15VRu1PkSJspI5YS"
+  },
+  {
+    "idx": 841,
+    "name": "CRO ADAPTOR",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-iM1RJNkiXdEcdy11gEFz"
+  },
+  {
+    "idx": 843,
+    "name": "DC-DC POWER SUPPLY BO-5053",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-wuXigtT22Oc0tePzsEwW"
+  },
+  {
+    "idx": 844,
+    "name": "DUAL BATTERY CHARGER3.7 TO 5V",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-Bo9YTZ8JSOsk05SZqRGb"
+  },
+  {
+    "idx": 845,
+    "name": "HW battery 9v with cap",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-dRp6P8atcrZgxM6rCKek"
+  },
+  {
+    "idx": 847,
+    "name": "POWER SUPPLY MODULE-3.3V/5V/12V",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-xfJEJ12p6N34ZSq8pA0k"
+  },
+  {
+    "idx": 848,
+    "name": "SOLAR CHARGER MODULE-20AMPS",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-z3nbfGJBy2esZiO0tGAl"
+  },
+  {
+    "idx": 849,
+    "name": "TX RX CHARGER COIL TYPE",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-LZUR3EuXw2u8bapaWxUQ"
+  },
+  {
+    "idx": 850,
+    "name": "XL6009 MODULE",
+    "category": "Power Supplies & Batteries",
+    "component_id": "om-n58puV9nbLtxGi45M2Fc"
+  },
+  {
+    "idx": 852,
+    "name": "10k potentiometer",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-eiptKDi8JqrjbdYitt18"
+  },
+  {
+    "idx": 867,
+    "name": "ARDUINO PRO MICRO-C TYPE",
+    "category": "Audio & Sound",
+    "component_id": "om-sYVY00NbpeE0mG4omXhk"
+  },
+  {
+    "idx": 868,
+    "name": "BUZZER MODULE",
+    "category": "Audio & Sound",
+    "component_id": "om-6AunHIF9drVRjWXng7yH"
+  },
+  {
+    "idx": 872,
+    "name": "2 WIRE VOLTMETER (RED) 0.56 inch",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-ZYc5GIoZdgKfV0MsGwTl"
+  },
+  {
+    "idx": 873,
+    "name": "3 WIRE VOLTMETER",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-rAGK9gUAJADSeZsrKzW7"
+  },
+  {
+    "idx": 874,
+    "name": "9V BATTERY CAP WITH DC MALE SOCKET",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-SmKGlgxHBJWSs6I8DiYu"
+  },
+  {
+    "idx": 875,
+    "name": "CHARGER SOCKET C TYPE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-KmqzTqBrsw3cpJlnhqCi"
+  },
+  {
+    "idx": 876,
+    "name": "CONDENSOR MIC PCB TYPE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-txQBvPJsMLl0URzwimP1"
+  },
+  {
+    "idx": 877,
+    "name": "DS18B20 WITH WIRE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-RMSWTR4AIfgXx9goLvJf"
+  },
+  {
+    "idx": 878,
+    "name": "GOOT IRON 30W",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-g5yswJzeCsDD1nWijNyP"
+  },
+  {
+    "idx": 879,
+    "name": "IRON-25W EGO",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-dlZVj18jwS9h5GKoRJz6"
+  },
+  {
+    "idx": 880,
+    "name": "IRON-35W METASOL",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-noGVadKocHGmZUJlzlYM"
+  },
+  {
+    "idx": 881,
+    "name": "IRON-50W METASOL",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-sGiEFs30z5TzbKbwYcDJ"
+  },
+  {
+    "idx": 883,
+    "name": "MICRO USB WITH PCB",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-49kCD7i2oGGsBAR2yr2V"
+  },
+  {
+    "idx": 884,
+    "name": "PCB SOIC DIP-16P",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-5WcmjpmbJ7EtbsZ2KbKk"
+  },
+  {
+    "idx": 885,
+    "name": "PCB SOIC DIP-8P",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-n6wYqdQLJsIMTgvM0daX"
+  },
+  {
+    "idx": 886,
+    "name": "PIEZO PLATE WITH WIRE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-tRPOAsqTdmYR3mBAUrhT"
+  },
+  {
+    "idx": 888,
+    "name": "SMA WIRE MALE TO FEMALE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-aOfwtyZLkD0chFn4qIeI"
+  },
+  {
+    "idx": 890,
+    "name": "SMALL WIRELESS CHARGER",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-jSH2Low0yfR4itus3mIu"
+  },
+  {
+    "idx": 895,
+    "name": "DIY SOLAR -BIG CAR KIT",
+    "category": "Kits & Combos",
+    "component_id": "om-ERhVF0x8rLPJvn3q6AKg"
+  },
+  {
+    "idx": 897,
+    "name": "DC SOCKET-MODULE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-RQnLP1htyfEMd9vNDrRm"
+  },
+  {
+    "idx": 899,
+    "name": "PELTIER-PLUG TYPE",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-XpWZas8apaMcYDMdbTje"
+  },
+  {
+    "idx": 900,
+    "name": "ZIP SOCKET 40P BASE BOARD",
+    "category": "Prototyping, Tools & Hardware",
+    "component_id": "om-xPcPwd3a8VDZlHmwoTrW"
+  },
+  {
+    "idx": 902,
+    "name": "CURRENT TRANSFORMER SCT7013",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-rt2xji5I1bk5ZgbRNTVT"
+  },
+  {
+    "idx": 904,
+    "name": "EMERGENCY SWITCH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-5CknegHvXxuiS5NcoYzQ"
+  },
+  {
+    "idx": 905,
+    "name": "FLOAT SWITCH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-KGsMYQbMxaC6c5NZUOW2"
+  },
+  {
+    "idx": 906,
+    "name": "IRF520-MOSFET MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-NxytH3CegznGSXy6krFt"
+  },
+  {
+    "idx": 910,
+    "name": "LM317 MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-CfQHOtQnYLjCkFfKYHtb"
+  },
+  {
+    "idx": 912,
+    "name": "LM7805 voltage regulator",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-7h52FM8ABLd329ViHNLB"
+  },
+  {
+    "idx": 913,
+    "name": "MAGNETIC DOOR SWITCH BIG",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-cT3cIVsZWILxGxWYwmRm"
+  },
+  {
+    "idx": 914,
+    "name": "MAGNETIC DOOR SWITCH SMALL",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-hVc98nOcSyHirG0IjMzS"
+  },
+  {
+    "idx": 915,
+    "name": "MOSFET TRIGGER MODULE-5-36V",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-E8I40MKtc8krmf1K9WgC"
+  },
+  {
+    "idx": 916,
+    "name": "NE555 PULSE MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-qJsRxUpgiuyVZquF3cgZ"
+  },
+  {
+    "idx": 920,
+    "name": "RC522",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-NsISqEtvCYflr4kF2YHd"
+  },
+  {
+    "idx": 921,
+    "name": "READ SWITCH-35MM BIG",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-GpXLptjV4Cq1K7MZHlPY"
+  },
+  {
+    "idx": 923,
+    "name": "RESISTOR BOX",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-DfdMRNMcDfFx9lqNVfRp"
+  },
+  {
+    "idx": 924,
+    "name": "RGB LED MODULES",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-p8cE36e6IPlFyMvuN1h6"
+  },
+  {
+    "idx": 928,
+    "name": "TRAFFIC LIGHT LED MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-9iBsY8MzHPOG5WVrwH9s"
+  },
+  {
+    "idx": 931,
+    "name": "WATER FLOAT LEVEL SWITCH - 2MTRS JIGO",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-EUefkiZIsbAq3UzpoZyy"
+  },
+  {
+    "idx": 932,
+    "name": "WS2812 RGB LED MODUILE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-mZYIQEXDr9lSXfapi27x"
+  },
+  {
+    "idx": 933,
+    "name": "WS2812B-64 RGB LED",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-msBKhKw3UKajDi9cu3HG"
+  },
+  {
+    "idx": 935,
+    "name": "A1 THINKER-CC02 KIT",
+    "category": "Kits & Combos",
+    "component_id": "om-tTeBBjvSCneSzxABOpaK"
+  },
+  {
+    "idx": 936,
+    "name": "PELTIER KIT WITH PELTIER",
+    "category": "Kits & Combos",
+    "component_id": "om-Go7hqtSUtPLTIyjtTXa7"
+  },
+  {
+    "idx": 937,
+    "name": "PICKIT 2",
+    "category": "Kits & Combos",
+    "component_id": "om-AguHdXGgMTnlMb17wQNf"
+  },
+  {
+    "idx": 938,
+    "name": "PICKIT-3",
+    "category": "Kits & Combos",
+    "component_id": "om-Jg5OxA2guOfT81suXdfi"
+  },
+  {
+    "idx": 939,
+    "name": "SENSOR KIT-37",
+    "category": "Kits & Combos",
+    "component_id": "om-Iv93f9GrXZ4HiDxM9UEz"
+  },
+  {
+    "idx": 940,
+    "name": "3INCH SPEAKER 6WATT4E",
+    "category": "Audio & Sound",
+    "component_id": "om-koq27tsfo3ZJ1gnDqmRj"
+  },
+  {
+    "idx": 941,
+    "name": "4INCH SPEAKER 10WATT",
+    "category": "Audio & Sound",
+    "component_id": "om-fIEPfGU3z1zVAHdtC2mo"
+  },
+  {
+    "idx": 942,
+    "name": "4INCH SPEAKER-5W 8E",
+    "category": "Audio & Sound",
+    "component_id": "om-5FQHnc1Wsx1cAMdjGaVA"
+  },
+  {
+    "idx": 944,
+    "name": "CERAMIC BEAD",
+    "category": "Audio & Sound",
+    "component_id": "om-wtGJUsdkeWp0O50ZZcGi"
+  },
+  {
+    "idx": 945,
+    "name": "CONDENSOR MIC",
+    "category": "Audio & Sound",
+    "component_id": "om-usV1k6yvGHoIqPwBlpSW"
+  },
+  {
+    "idx": 946,
+    "name": "D AMPLIFIER BOARD MAX98357",
+    "category": "Audio & Sound",
+    "component_id": "om-ZivtMeV4NcUsVoZHhOou"
+  },
+  {
+    "idx": 947,
+    "name": "INA129 AMPLIFIER MODULE",
+    "category": "Audio & Sound",
+    "component_id": "om-8kV4KzRAar7c49mye9xO"
+  },
+  {
+    "idx": 948,
+    "name": "MICRO PHONE- INMP441",
+    "category": "Audio & Sound",
+    "component_id": "om-ORjwN5vwmKk7OnKZvz8J"
+  },
+  {
+    "idx": 950,
+    "name": "MICRO SW MODULE 6X6X4.5",
+    "category": "Audio & Sound",
+    "component_id": "om-Jq2ndlY7Zs39qsPgTRlm"
+  },
+  {
+    "idx": 951,
+    "name": "MICROWAVE RADOR RCWL-0516",
+    "category": "Audio & Sound",
+    "component_id": "om-oPSSaNh5TqB1SiL1UJfx"
+  },
+  {
+    "idx": 954,
+    "name": "TPA3116D2.1 DIGITAL AMPLIFIER MODULE",
+    "category": "Audio & Sound",
+    "component_id": "om-wu7De0zmguTQtF7ee8Xf"
+  },
+  {
+    "idx": 955,
+    "name": "7805 D2 PACK-NATIONAL-SMD",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-X28NjsaDGZkjE1r7J0C1"
+  },
+  {
+    "idx": 956,
+    "name": "7805 PN-ST",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-LL1RWWA8CLUn9L7Geg0I"
+  },
+  {
+    "idx": 958,
+    "name": "7812 PN",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-YajYQqUhgDTkp44D3r4v"
+  },
+  {
+    "idx": 959,
+    "name": "7812-ON",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-kaJVt1LaX3fPlen9y3V3"
+  },
+  {
+    "idx": 960,
+    "name": "8051-MHS",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-bz39dkuEKUQ7jMsi3upu"
+  },
+  {
+    "idx": 961,
+    "name": "INDUCTOR AXIAL TYPE-2.2UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-PVucZujZHXuWEh01Eisj"
+  },
+  {
+    "idx": 962,
+    "name": "INDUCTOR AXIAL TYPE-3.3UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-RTKw8lMhlNFxL3UfdiiG"
+  },
+  {
+    "idx": 963,
+    "name": "INDUCTOR AXIAL TYPE-330UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-UdW3oupeQ7ffrlCrnMJr"
+  },
+  {
+    "idx": 964,
+    "name": "INDUCTOR AXIAL TYPE-470UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-aiCHgX8TbApLxv5tzSy7"
+  },
+  {
+    "idx": 965,
+    "name": "INDUCTOR AXIAL TYPE-68UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-WmwcVUaWbQpnhsDoPiWk"
+  },
+  {
+    "idx": 966,
+    "name": "INDUCTOR AXIAL-RH3.5X6.X0.8",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-QVHCcDKc0MHbjdbtirDg"
+  },
+  {
+    "idx": 967,
+    "name": "INDUCTOR-100UH",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-V3e10j96nIZPShQgSEPH"
+  },
+  {
+    "idx": 968,
+    "name": "LM317 SOT223-SMD",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-L2iLi263vQ7blhmSoPgY"
+  },
+  {
+    "idx": 969,
+    "name": "LM317-HVT",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-f1mo4qegZtmOFEbSitwo"
+  },
+  {
+    "idx": 970,
+    "name": "LM317-UTC",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-k9LXE9ULhulGlJXXhyNS"
+  },
+  {
+    "idx": 971,
+    "name": "LM324-CHINA",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-djJVrIKrRXLmUDJMfJVa"
+  },
+  {
+    "idx": 972,
+    "name": "LM340D2 PACK NATIONAL-SMD-7805",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-Y5LC3sDcI3VkmSmiM1MX"
+  },
+  {
+    "idx": 973,
+    "name": "LM358-MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-thSzXsu9N5JRb33JDdXm"
+  },
+  {
+    "idx": 974,
+    "name": "NE555-CHINA",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-WYcjAK4ngqsMglHH4cBN"
+  },
+  {
+    "idx": 975,
+    "name": "NE555-HLF",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-XXD4ZGkh5sSJptZTkxVH"
+  },
+  {
+    "idx": 976,
+    "name": "NE555-NXP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-3ASE06OFAjsy1F0P2VCG"
+  },
+  {
+    "idx": 977,
+    "name": "NE555-TEXAS-SMD",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-1mpRRLZHtDDX2eaYQkFm"
+  },
+  {
+    "idx": 978,
+    "name": "PC817 4WAY MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-ozUMvQ7H6vHM4cuWT9LX"
+  },
+  {
+    "idx": 979,
+    "name": "PC817 EL-SMD",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-gDO4QoID7YFSFOjTrnaS"
+  },
+  {
+    "idx": 980,
+    "name": "PC817-2WAY MODLUE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-LbK9JNXa0zXHshD6hQUc"
+  },
+  {
+    "idx": 981,
+    "name": "PC817-FAIRCHILD",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-1JUwjjxtPphh5Qq19tbq"
+  },
+  {
+    "idx": 982,
+    "name": "PC817-KASMO",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-bFEa6CZzRZw5necZtHAT"
+  },
+  {
+    "idx": 983,
+    "name": "PC817-SHARP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-0VgcPLkjII5t6WRNxPLR"
+  },
+  {
+    "idx": 984,
+    "name": "ULN2003 MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-TJdLE4hvaEo512vnecMv"
+  },
+  {
+    "idx": 985,
+    "name": "ULN2003-UTC",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-eG0MIVHjDQ4rXyLtQ44B"
+  },
+  {
+    "idx": 986,
+    "name": "12F509-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-WZkIQb8m1iqO7yJdQco0"
+  },
+  {
+    "idx": 987,
+    "name": "12F629-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-WZbrNy1RQzADnQkmHP1Q"
+  },
+  {
+    "idx": 988,
+    "name": "12F675-MICROCHIP-SMD",
+    "category": "Audio & Sound",
+    "component_id": "om-jsUjECq6s6nLzTzw4KFX"
+  },
+  {
+    "idx": 989,
+    "name": "12F74-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-fye25VR6IJnWBDqMBE6Y"
+  },
+  {
+    "idx": 990,
+    "name": "16F1825-MICROCHIP-SMD",
+    "category": "Audio & Sound",
+    "component_id": "om-UzyXITuXr5QCopjU2rEB"
+  },
+  {
+    "idx": 991,
+    "name": "16F676-MICROCHIP-SMD",
+    "category": "Audio & Sound",
+    "component_id": "om-gOiqRCoqnoKQs7FwyFpq"
+  },
+  {
+    "idx": 992,
+    "name": "16F684-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-TYxYC0Ae7FsKPQpAt2uB"
+  },
+  {
+    "idx": 993,
+    "name": "16F688-MICROCHIP-SMD",
+    "category": "Audio & Sound",
+    "component_id": "om-in6tKXeA62JDUiP0Vcn1"
+  },
+  {
+    "idx": 994,
+    "name": "16F722A-I/SO-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-0jHfLHY7xpuYmq0x0TGb"
+  },
+  {
+    "idx": 995,
+    "name": "16F73-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-cmiWZMqQ1y7OkmjyeewK"
+  },
+  {
+    "idx": 996,
+    "name": "16F882-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-iWkQ304D2nHBgmKmYQJQ"
+  },
+  {
+    "idx": 997,
+    "name": "16F886-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-dmzsC5f4iOyYm0EqU4i2"
+  },
+  {
+    "idx": 998,
+    "name": "18F452-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-0etb2aJjC7RAqmZB9UKw"
+  },
+  {
+    "idx": 999,
+    "name": "18F4520-MICROCHIP",
+    "category": "Audio & Sound",
+    "component_id": "om-YrJZwy0A3nDVfrAF36au"
+  },
+  {
+    "idx": 1116,
+    "name": "AA 4 WAY-BATTARY HOLDER",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-7y18JBLmJyZ7CMvDh626"
+  },
+  {
+    "idx": 1118,
+    "name": "APR33AC VOICE RECODER MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-34gbXYVpAgNGKu2OrRYe"
+  },
+  {
+    "idx": 1129,
+    "name": "BREAD BOARD SHIELD MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-XFXEAGTf2raeNCWX8MVz"
+  },
+  {
+    "idx": 1140,
+    "name": "CLAMP METER-2666",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-Nb3Tgh8W1mKRUyXe1HFN"
+  },
+  {
+    "idx": 1142,
+    "name": "DC-DC STEPDOWN XL4015",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-JvHLKkObDoVWh6Y7RXgd"
+  },
+  {
+    "idx": 1144,
+    "name": "DHT-11 CHIP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-sUuQzGYpWqTjgMExcq4u"
+  },
+  {
+    "idx": 1145,
+    "name": "DHT21 AM2301",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-ueaoAjiIc3qZyAbHIDWp"
+  },
+  {
+    "idx": 1146,
+    "name": "DHT21 AM2301-MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-Ke2LuQov5nhgO1CAtQXn"
+  },
+  {
+    "idx": 1156,
+    "name": "DSN-VC288 VOLTAGE METER",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-joPmeBsq4BsGTTrKHgv5"
+  },
+  {
+    "idx": 1159,
+    "name": "EM18 CHIP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-wNqKJJgQv1bm2PPraQTE"
+  },
+  {
+    "idx": 1160,
+    "name": "ENC28J60-10PIN MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-5zplIvrcTVhP2d5uSq5U"
+  },
+  {
+    "idx": 1165,
+    "name": "ESP07-CHIP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-u4PjWlsPrILNWfKimPj8"
+  },
+  {
+    "idx": 1166,
+    "name": "ESP12F CHIP",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-J1yvmi8nl2BgP306hZzn"
+  },
+  {
+    "idx": 1171,
+    "name": "GPRS 4CM-A6",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-wWUKhlHq6HDEGO2XhycU"
+  },
+  {
+    "idx": 1174,
+    "name": "HCWM09 TEMPORIZADOR",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-02bQXyxEq8BmzQcP4fER"
+  },
+  {
+    "idx": 1175,
+    "name": "HW613-DC DC STEP DOWN MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-GsFpjfhlGZsnqP0btX36"
+  },
+  {
+    "idx": 1176,
+    "name": "HW685 CURRENT  TO VOLTAGE MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-zK4Od2kW9gVlYB6ntX4x"
+  },
+  {
+    "idx": 1178,
+    "name": "IR MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-IEFGwBLsgv4vPS8qd1uz"
+  },
+  {
+    "idx": 1179,
+    "name": "IR RECEIVER 1738-VISHAY",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-zvldTKUUUbFxXWiUk81o"
+  },
+  {
+    "idx": 1191,
+    "name": "LM1117 3.3V MODULE",
+    "category": "Electronic Components & Modules",
+    "component_id": "om-kC15ODcesqb8tDLQ7qcV"
+  }
+]

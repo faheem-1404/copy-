@@ -1,0 +1,1250 @@
+/* ============================================================================
+   ELECTRODY — Dedicated Checkout Page styles
+   Self-contained: does not touch App.css or the in-app checkout UI.
+   ========================================================================== */
+
+.co-root {
+  --co-bg: #070a0f;
+  --co-surface: #0d1219;
+  --co-surface-2: #121a24;
+  --co-border: rgba(255, 255, 255, 0.09);
+  --co-border-strong: rgba(255, 255, 255, 0.16);
+  --co-text: #f4f7fa;
+  --co-muted: #93a3b5;
+  --co-faint: #64748b;
+  --co-emerald: #10b981;
+  --co-emerald-dark: #059669;
+  --co-blue: #3b82f6;
+  --co-amber: #f59e0b;
+  --co-red: #ef4444;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(16, 185, 129, 0.13), transparent 62%),
+    radial-gradient(950px 560px at 92% 4%, rgba(59, 130, 246, 0.12), transparent 58%),
+    var(--co-bg);
+  color: var(--co-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+.co-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--co-border);
+  background: rgba(7, 10, 15, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+.co-header__inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.co-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--co-muted);
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.co-back:hover {
+  color: var(--co-text);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--co-border);
+}
+
+.co-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.co-brand__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--co-emerald), var(--co-blue));
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #04120c;
+  flex-shrink: 0;
+}
+
+.co-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--co-emerald);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Shell / layout ---------- */
+.co-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 4rem;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.co-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* ---------- Cards ---------- */
+.co-card {
+  background: var(--co-surface);
+  border: 1px solid var(--co-border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.co-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.co-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+.co-card__title svg { color: var(--co-emerald); flex-shrink: 0; }
+
+.co-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--co-faint);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--co-border);
+  white-space: nowrap;
+}
+
+.co-linkbtn {
+  background: none;
+  border: none;
+  color: var(--co-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+}
+.co-linkbtn:hover { background: rgba(239, 68, 68, 0.1); }
+
+/* ---------- Steps ---------- */
+.co-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.co-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--co-faint);
+  padding: 0.32rem 0.7rem 0.32rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--co-border);
+}
+
+.co-step__num {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--co-muted);
+}
+.co-step--done { color: var(--co-emerald); border-color: rgba(16, 185, 129, 0.3); }
+.co-step--done .co-step__num { background: var(--co-emerald); color: #04120c; }
+
+/* ---------- Forms ---------- */
+.co-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.co-form__full { grid-column: 1 / -1; }
+
+.co-field { display: flex; flex-direction: column; gap: 0.34rem; min-width: 0; }
+
+.co-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.co-label__req { color: var(--co-red); }
+
+.co-input,
+.co-select,
+.co-textarea {
+  width: 100%;
+  padding: 0.66rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--co-border-strong);
+  color: var(--co-text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.co-input::placeholder, .co-textarea::placeholder { color: #5b6b7d; }
+.co-input:focus,
+.co-select:focus,
+.co-textarea:focus {
+  border-color: var(--co-emerald);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+.co-input[aria-invalid="true"] {
+  border-color: var(--co-red);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.co-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a3b5' stroke-width='2.5' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.1rem;
+  cursor: pointer;
+}
+.co-select option { background: var(--co-surface-2); color: var(--co-text); }
+
+.co-hint { font-size: 0.72rem; color: var(--co-faint); }
+
+/* ---------- Identity banner ---------- */
+.co-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.co-identity--in {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+}
+.co-identity--out {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--co-border);
+}
+
+.co-identity__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--co-emerald);
+  overflow: hidden;
+}
+.co-identity__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.co-identity__main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.co-identity__body { flex: 1; min-width: 0; }
+
+.co-identity__actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.co-identity__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.co-identity__meta {
+  font-size: 0.76rem;
+  color: var(--co-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.co-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--co-emerald);
+  color: #04120c;
+  flex-shrink: 0;
+}
+
+.co-googlebtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid var(--co-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--co-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+  white-space: nowrap;
+}
+.co-googlebtn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.co-googlebtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.co-googlebtn--primary { background: #fff; color: #000; border-color: #fff; }
+.co-googlebtn--primary:hover:not(:disabled) { background: #e9eef5; }
+
+.co-spin { animation: coSpin 0.9s linear infinite; }
+@keyframes coSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Notices ---------- */
+.co-notice {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+.co-notice svg { flex-shrink: 0; margin-top: 1px; }
+.co-notice--warn {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+}
+.co-notice--warn code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.co-notice--warn span { color: #d6d3d1; }
+.co-notice--err {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+/* ---------- Delivery options ---------- */
+.co-delivery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+
+.co-delivery__opt {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.95rem;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--co-border);
+  transition: all 0.16s ease;
+}
+.co-delivery__opt:hover { background: rgba(255, 255, 255, 0.06); }
+.co-delivery__opt--on {
+  background: rgba(16, 185, 129, 0.09);
+  border-color: var(--co-emerald);
+}
+.co-delivery__opt input { margin-top: 3px; accent-color: var(--co-emerald); flex-shrink: 0; }
+.co-delivery__opt strong { display: block; font-size: 0.88rem; font-weight: 700; }
+.co-delivery__opt span { font-size: 0.77rem; color: var(--co-muted); }
+.co-delivery__opt--on strong { color: var(--co-emerald); }
+
+
+
+/* ---------- Line items ---------- */
+.co-items { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.co-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--co-border);
+  transition: border-color 0.16s ease;
+}
+.co-item:hover { border-color: var(--co-border-strong); }
+
+.co-item__img {
+  width: 54px;
+  height: 54px;
+  border-radius: 9px;
+  background: #fff;
+  object-fit: contain;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.co-item__ph {
+  width: 54px;
+  height: 54px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--co-faint);
+}
+
+.co-item__body { flex: 1; min-width: 0; }
+.co-item__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.co-item__meta {
+  font-size: 0.76rem;
+  color: var(--co-muted);
+  margin-top: 0.15rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.co-item__right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+.co-item__price {
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 68px;
+  text-align: right;
+}
+.co-item__rm {
+  background: none;
+  border: none;
+  color: var(--co-faint);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.co-item__rm:hover { color: var(--co-red); background: rgba(239, 68, 68, 0.12); }
+
+/* ---------- Qty stepper ---------- */
+.co-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--co-border);
+  border-radius: 8px;
+  padding: 2px;
+}
+.co-stepper button {
+  background: none;
+  border: none;
+  color: var(--co-text);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.co-stepper button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.co-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+.co-stepper span {
+  min-width: 24px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Summary ---------- */
+.co-summary { position: sticky; top: 84px; }
+
+.co-summary__title { margin: 0 0 0.15rem; font-size: 1.12rem; font-weight: 700; }
+.co-summary__sub { margin: 0 0 1.15rem; font-size: 0.78rem; color: var(--co-muted); }
+
+.co-lines { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.1rem; }
+.co-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.87rem;
+}
+.co-line__label { color: var(--co-muted); display: inline-flex; align-items: center; gap: 0.35rem; }
+.co-line__value { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.co-line--credit .co-line__label,
+.co-line--credit .co-line__value { color: var(--co-emerald); }
+.co-line--muted .co-line__value { color: var(--co-muted); font-weight: 500; }
+
+/* The combined "Total + Delivery" row. Emphasised over the rows above it
+   because it is the figure being approved - the same number the grand total
+   below shows, written out so it does not have to be added up. */
+.co-line--strong {
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.co-line--strong .co-line__label { font-weight: 700; color: #fff; }
+/* var(--co-violet) is referenced elsewhere in this file but never defined, so
+   it resolves to nothing and the declaration would be dropped. The grand total
+   box sets its own colour, so an explicit value is used here instead. */
+.co-line--strong .co-line__value { font-weight: 800; color: #a78bfa; }
+
+.co-promobar { display: flex; gap: 0.5rem; margin-bottom: 1.1rem; }
+.co-promobar .co-input { flex: 1; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.co-promobtn {
+  padding: 0 1rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--co-emerald);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.co-promobtn:hover { background: rgba(16, 185, 129, 0.26); }
+
+.co-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px dashed rgba(16, 185, 129, 0.4);
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+.co-applied strong { color: var(--co-emerald); }
+.co-applied button {
+  background: none;
+  border: none;
+  color: var(--co-muted);
+  cursor: pointer;
+  padding: 0.15rem;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+}
+.co-applied button:hover { color: var(--co-red); }
+
+.co-divider { height: 1px; background: var(--co-border); margin-bottom: 1rem; }
+
+/* Free-shipping progress */
+.co-ship {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--co-border);
+  margin-bottom: 1.1rem;
+}
+.co-ship__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.79rem;
+  margin-bottom: 0.5rem;
+  color: var(--co-muted);
+}
+.co-ship__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.co-ship__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--co-emerald), var(--co-blue));
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Grand total */
+.co-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15));
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  margin-bottom: 1.1rem;
+}
+.co-total__label { font-size: 0.93rem; font-weight: 700; }
+.co-total__note { font-size: 0.71rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.1rem; }
+
+/* The "excludes delivery" line under the grand total. Green because it is a
+   reassurance, not a charge - it should read as something settled rather than
+   something the customer still owes. */
+.co-total__note--excl {
+  color: #6ee7b7;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+.co-total__amt {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--co-emerald);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Terms + CTA */
+.co-terms {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.79rem;
+  color: var(--co-muted);
+  margin-bottom: 1rem;
+  cursor: pointer;
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.co-terms:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.co-terms__input-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.co-terms__box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  color: #ffffff;
+}
+
+.co-terms__box--checked {
+  background: #10b981;
+  border-color: #059669;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.co-terms__check-icon {
+  stroke-width: 3;
+}
+
+.co-terms__text {
+  flex: 1;
+}
+
+/* The "Terms and Conditions" link inside the consent label. A real button so it
+   is keyboard reachable and announced as actionable, rather than a styled span
+   that only responds to a mouse. */
+.co-terms__link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #a78bfa;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.co-terms__link:hover { color: #c4b5fd; }
+.co-terms__link:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; border-radius: 3px; }
+
+/* ── Terms dialog ───────────────────────────────────────────────────────
+   A plain overlay rather than a routed page, so it opens over the checkout
+   without unmounting it and losing the basket behind. */
+.co-terms-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(10, 8, 14, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.co-terms-panel {
+  width: min(720px, 100%);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--co-surface, #14121c);
+  border: 1px solid var(--co-border);
+  border-radius: 16px;
+  box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+.co-terms-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem 0.9rem;
+  border-bottom: 1px solid var(--co-border);
+}
+.co-terms-head h2 { margin: 0; font-size: 1.06rem; font-weight: 800; color: #fff; }
+.co-terms-updated { margin: 0.2rem 0 0; font-size: 0.71rem; color: var(--co-muted); }
+.co-terms-x {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--co-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--co-muted);
+  cursor: pointer;
+}
+.co-terms-x:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+
+.co-terms-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.15rem 1.35rem 1.35rem;
+}
+.co-terms-intro { margin: 0 0 1.1rem; font-size: 0.83rem; color: #e6e1f0; }
+.co-terms-sec { margin-bottom: 1.05rem; }
+.co-terms-sec h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: #fff;
+}
+.co-terms-sec p { margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--co-muted); }
+
+.co-terms-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  border-top: 1px solid var(--co-border);
+}
+.co-terms-foot a { color: #a78bfa; font-size: 0.78rem; }
+.co-terms-close {
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--co-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.co-terms-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+.co-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.95rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--co-emerald), var(--co-emerald-dark));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+.co-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+}
+.co-cta:disabled,
+.co-cta--off {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Shown when the Firestore write failed. Loud on purpose: the customer is
+   being sent to WhatsApp believing the order is on file. */
+.co-save-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.co-save-issue svg { flex: 0 0 auto; margin-top: 1px; }
+
+.co-assurance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  color: var(--co-faint);
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+/* ---------- Empty / loading states ---------- */
+.co-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+}
+.co-empty h3 { margin: 1rem 0 0.4rem; font-size: 1.1rem; font-weight: 700; }
+.co-empty p { margin: 0 0 1.5rem; color: var(--co-muted); font-size: 0.88rem; }
+.co-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--co-border);
+  color: var(--co-faint);
+}
+
+.co-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--co-emerald), var(--co-emerald-dark));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.co-btn-primary:hover { filter: brightness(1.08); }
+
+.co-skeleton {
+  height: 66px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 37%, rgba(255,255,255,0.04) 63%);
+  background-size: 400% 100%;
+  animation: coShimmer 1.3s ease infinite;
+}
+@keyframes coShimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- Footer ---------- */
+.co-footer {
+  border-top: 1px solid var(--co-border);
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--co-faint);
+}
+.co-footer a { color: var(--co-muted); text-decoration: none; }
+.co-footer a:hover { color: var(--co-emerald); }
+
+.co-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1040px) {
+  .co-grid { grid-template-columns: minmax(0, 1fr) 330px; }
+}
+
+@media (max-width: 900px) {
+  .co-grid { grid-template-columns: 1fr; }
+  .co-summary { position: static; }
+  .co-col--right { order: 0; }
+}
+
+@media (max-width: 640px) {
+  .co-shell { padding: 0.85rem 0.75rem 3rem; }
+  .co-header__inner { padding: 0.65rem 0.75rem; }
+  .co-card { padding: 1rem; border-radius: 14px; }
+  .co-form, .co-delivery { grid-template-columns: 1fr; }
+  .co-trust { display: none; }
+  .co-card__title { font-size: 0.95rem; }
+  .co-identity__main { flex: 1 1 100%; }
+  .co-identity__actions { width: 100%; justify-content: flex-start; }
+  .co-item { flex-wrap: wrap; }
+  .co-item__right { width: 100%; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid var(--co-border); }
+  .co-total { padding: 0.85rem 1rem; }
+  .co-total__amt { font-size: 1.35rem; }
+  .co-back span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .co-header, .co-steps, .co-back, .co-item__right, .co-promobar, .co-cta, .co-assurance { display: none !important; }
+  .co-root { background: #fff; color: #000; }
+  .co-card { border-color: #ddd; box-shadow: none; background: #fff; }
+}
+/* ==========================================================================
+   ORDER PLACED
+   A full-bleed brand-violet screen. It replaces the checkout entirely, so it
+   is the last thing the customer sees of this step and it should look like the
+   storefront rather than like the dark form it interrupted.
+   ========================================================================== */
+
+.co-done {
+  position: relative;
+  overflow: hidden;
+  /* Full bleed, done against the viewport rather than against the ancestors'
+     padding. The previous attempt cancelled .app-container's inline padding
+     with a matching negative margin, which only lines up when the ancestor
+     padding and --shell-pad are the same value; when they are not, a strip of
+     page background showed down one side of the violet.
+     50% - 50vw centres this box on the viewport no matter what wraps it, and
+     100vw is safe because html/body already carry overflow-x: clip, so the
+     scrollbar gutter cannot turn into a horizontal scrollbar. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 62%),
+    radial-gradient(80% 60% at 88% 100%, rgba(124, 58, 237, 0.55), transparent 60%),
+    linear-gradient(165deg, #5b21b6 0%, #4c1d95 46%, #2a0e58 100%);
+  color: #fff;
+}
+
+.co-done__inner {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The tick, drawn as a ring so it reads as a seal at any size. */
+.co-done__mark {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.4rem;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.5);
+  animation: coDonePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.co-done__mark--warn {
+  color: #fde68a;
+  background: rgba(253, 230, 138, 0.14);
+  border-color: rgba(253, 230, 138, 0.6);
+}
+
+@keyframes coDonePop {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.co-done__title {
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+  color: #fff;
+}
+
+.co-done__sub {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 44ch;
+  margin-bottom: 1.6rem;
+}
+
+.co-done__facts {
+  width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  gap: 0.6rem;
+  text-align: left;
+}
+.co-done__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.co-done__facts dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.66);
+}
+.co-done__facts dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: right;
+  word-break: break-word;
+}
+
+.co-done__warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  margin-bottom: 1.4rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  border-radius: 12px;
+  background: rgba(253, 230, 138, 0.14);
+  color: #fef3c7;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.co-done__warn svg { flex: 0 0 auto; margin-top: 2px; }
+
+/* Three-second progress bar, so the wait is visibly counting down. */
+.co-done__countdown {
+  width: 100%;
+  height: 4px;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.co-done__bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff, #d8c7f5);
+  transform-origin: left center;
+  animation: coDoneBar linear both;
+}
+@keyframes coDoneBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.co-done__auto {
+  margin: 0 0 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.co-done__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #4c1d95;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.co-done__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.55);
+}
+.co-done__cta--wa { background: #25d366; color: #05330f; margin-bottom: 0.7rem; }
+.co-done__stack { display: flex; flex-direction: column; align-items: center; }
+.co-done__stack .co-done__cta { min-width: 260px; }
+
+.co-done__cta--ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+.co-done__cta--ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.co-done__stack { display: flex; flex-direction: column; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .co-done__mark { animation: none; }
+  .co-done__bar { animation: none; transform: scaleX(1); }
+}
+
+/* Signed out: a plain ask, not an error. Sits under the identity card and the
+   two sign-in buttons. */
+.co-signin-ask {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--co-border);
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--co-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.co-signin-ask::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+
+/* The reference is the one thing on the confirmation a customer may need to
+   quote back, so it is promoted out of the fact list and made selectable. */
+.co-done__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  user-select: all;
+  -webkit-user-select: all;
+}

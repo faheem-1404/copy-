@@ -1,0 +1,382 @@
+/* Shared order-chat UI — imported once per app by ChatThread.jsx.
+   Neutral light surface so it reads the same inside the store (light),
+   the vendor portal modal (light body) and the coordinator hub. */
+
+.chat-root {
+  --chat-me: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  --chat-them: #f4f2fb;
+  --chat-line: rgba(124, 58, 237, 0.18);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--chat-line);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  background: linear-gradient(135deg, #f7f4ff 0%, #fff 100%);
+  border-bottom: 1px solid var(--chat-line);
+}
+
+.chat-head-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: #ede9fe;
+  color: #7c3aed;
+  flex: none;
+}
+
+.chat-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-head-copy strong {
+  font-size: 0.82rem;
+  color: #1c1930;
+}
+
+.chat-head-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.68rem;
+  color: #6b7280;
+}
+
+.chat-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  background: #fff;
+  color: #6d28d9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  flex: none;
+}
+
+.chat-lang-toggle.is-on {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #fff;
+}
+
+.chat-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  overflow-y: auto;
+  max-height: min(46vh, 420px);
+  min-height: 140px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.05), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(124, 58, 237, 0.05), transparent 42%),
+    #fdfcff;
+}
+
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: #6b7280;
+  padding: 1.2rem 1rem;
+}
+
+.chat-empty p {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  max-width: 34ch;
+  margin: 0;
+}
+
+.chat-error {
+  background: #fef2f2;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #b91c1c;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+}
+
+/* Neutral delivery status (same slot, no alarm colour) — e.g. the automatic
+   fallback notice "Saved to Order Notes." */
+.chat-error--info {
+  background: #f8fafc;
+  border-color: rgba(100, 116, 139, 0.28);
+  color: #475569;
+}
+
+.chat-sys {
+  align-self: center;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6d28d9;
+  background: #f3efff;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  max-width: 92%;
+}
+
+.chat-bub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  max-width: 82%;
+  padding: 0.5rem 0.7rem 0.35rem;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  position: relative;
+}
+
+.chat-bub.mine {
+  align-self: flex-end;
+  background: var(--chat-me);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+
+.chat-bub.theirs {
+  align-self: flex-start;
+  background: var(--chat-them);
+  color: #1f2937;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  border-bottom-left-radius: 5px;
+}
+
+.chat-who {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7c3aed;
+  opacity: 0.85;
+}
+
+.chat-bub p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-meta {
+  font-size: 0.6rem;
+  opacity: 0.65;
+  text-align: right;
+  margin-top: 0.1rem;
+}
+
+.chat-meta em {
+  font-style: normal;
+  color: #fbbf24;
+}
+
+.chat-bub.mine .chat-meta em {
+  color: #fde68a;
+}
+
+.chat-img-btn {
+  display: block;
+  padding: 0;
+  margin-top: 0.3rem;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.chat-img-btn img {
+  display: block;
+  max-width: 220px;
+  max-height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.chat-composer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-top: 1px solid var(--chat-line);
+  background: #fff;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.chat-attach,
+.chat-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  flex: none;
+  transition: all 0.15s ease;
+}
+
+.chat-attach {
+  background: #f3efff;
+  color: #6d28d9;
+}
+
+.chat-attach:hover:not(:disabled) {
+  background: #e9d5ff;
+  transform: scale(1.04);
+}
+
+.chat-attach:disabled,
+.chat-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chat-send {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.3);
+}
+
+.chat-send:hover:not(:disabled) {
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.45);
+}
+
+.chat-input {
+  flex: 1;
+  resize: none;
+  border: 1.5px solid rgba(124, 58, 237, 0.25);
+  background: #fbfaff;
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  min-height: 42px;
+  max-height: 96px;
+  box-sizing: border-box;
+  color: #1f2937;
+  overflow-y: auto;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  background: #fff;
+}
+
+.chat-spin {
+  animation: chat-rot 0.9s linear infinite;
+}
+
+@keyframes chat-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chat-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 16, 0.82);
+  cursor: zoom-out;
+  padding: 2rem;
+}
+
+.chat-zoom img {
+  max-width: min(92vw, 860px);
+  max-height: 88vh;
+  border-radius: 14px;
+}
+
+/* ── Compact variant (order-card dropdown / tight modals) ── */
+.chat-root.is-compact .chat-scroll {
+  max-height: min(38vh, 320px);
+}
+
+@media (max-width: 640px) {
+  .chat-scroll {
+    max-height: min(52vh, 420px);
+  }
+
+  .chat-bub {
+    max-width: 92%;
+  }
+}
+
+/* ── Quick replies (canned chips) ────────────────────────────────────── */
+.chat-composer {
+  flex-wrap: wrap;
+}
+
+.chat-quick {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chat-quick-chip {
+  border: 1px solid var(--chat-line);
+  background: #f7f4ff;
+  color: #5b21b6;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.chat-quick-chip:hover:not(:disabled) {
+  background: #ede9fe;
+}
+
+.chat-quick-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Untranslated-bubble chip ────────────────────────────────────────── */
+.chat-nt {
+  font-style: normal;
+  margin-left: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.16);
+  border-radius: 999px;
+  padding: 0.05rem 0.4rem;
+}

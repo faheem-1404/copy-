@@ -1,0 +1,14 @@
+<USER_REQUEST>
+update these all these are perfect.
+and for the rest take from amazon and robu.in
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-05T12:40:01+05:30.
+
+The user's current state is as follows:
+Active Document: /Users/shawn/Documents/PROJECTS /SHEPERD STICK/APP DEVOLOPMENT/lib/core/hardware/hardware_data_packet.dart (LANGUAGE_DART)
+Cursor is on line: 1
+Other open documents:
+- /Users/shawn/Documents/PROJECTS /SHEPERD STICK/APP DEVOLOPMENT/lib/core/hardware/hardware_data_packet.dart (LANGUAGE_DART)
+- /Users/shawn/Documents/PROJECTS /SHEPERD STICK/APP DEVOLOPMENT/lib/features/home/widgets/live_map_view.dart (LANGUAGE_DART)
+</ADDITIONAL_METADATA>

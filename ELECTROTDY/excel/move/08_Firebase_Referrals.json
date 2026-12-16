@@ -1,0 +1,75 @@
+{
+  "total_referrals": 10,
+  "referrals": [
+    {
+      "customerId": "0JWlMg0BBxSTglp7QolSNy6ZSWV2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 1,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "29u7OASNzyd8aYQp1KhznPhVaih1",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 0,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "2GQHZ5on8vPicBIvk8gQGV9ij9x1",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 1,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "2tDfzR9AhHQmnvasZR88fliTGlG2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 1,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "3M0ibi029DQdXfApDfFbKJmk4Nc2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 3,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "3gbnyXU58uUJYWAWcFS0xkML2Hf2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 1,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "4tx1CeoyF4ftjdP0xTxmmZld2ky1",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 0,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "53QwUecbrRbASCh9Z1OfQFAwu6j2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 1,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "5bMx1azi2fNRK9yoXiPzf9LAnYS2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 2,
+      "totalSpent": 0
+    },
+    {
+      "customerId": "6F6ibXWX37PQ1C9NfCxFn1NZ7AH2",
+      "referralCode": null,
+      "referredBy": null,
+      "ordersCount": 0,
+      "totalSpent": 0
+    }
+  ]
+}

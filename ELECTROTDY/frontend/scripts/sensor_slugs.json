@@ -1,0 +1,1063 @@
+{
+  "knownSlugs": {
+    "dht22 am2302 digital temperature and humidity sensor": "dht22-am2302-digital-temperature-humidity-sensor",
+    "dht11 digital temperature and humidity sensor": "dht11-digital-temperature-humidity-sensor",
+    "hx711 24-bit precision ad converter weighing sensor": "hx711-24-bit-precision-ad-converter-weighing-sensor",
+    "hx711 ad converter module for arduino": "hx711-ad-converter-module-for-arduino",
+    "mlx90614 infrared thermometer contactless temperature sensor": "mlx90614-contactless-infrared-temperature-sensor",
+    "mlx90614 esf esf dcs contactless temperature sensor": "mlx90614-contactless-infrared-temperature-sensor",
+    "bmp280 digital temperature pressure sensor": "bmp280-digital-temperature-pressure-sensor",
+    "bmp180 digital temperature pressure sensor": "bmp180-digital-barometric-pressure-sensor",
+    "mpu6050 3 axis accelerometer gyroscope module": "mpu6050-3-axis-accelerometer-gyroscope-module",
+    "mpu9250 9-axis imu sensor module": "mpu9250-9-axis-imu-module",
+    "acs712 20a current sensor module": "acs712-20a-current-sensor-module",
+    "acs712 5a current sensor module": "acs712-5a-current-sensor-module",
+    "acs712 30a current sensor module": "acs712-30a-current-sensor-module",
+    "ultrasonic sensor hc-sr04 distance measuring module": "ultrasonic-sensor-hc-sr04",
+    "hc-sr04 ultrasonic distance sensor": "ultrasonic-sensor-hc-sr04",
+    "active buzzer 5v for arduino": "active-buzzer-5v-for-arduino",
+    "passive buzzer 5v for arduino": "passive-buzzer-5v-for-arduino",
+    "5v relay module for arduino": "5v-relay-module-for-arduino",
+    "5v 4 channel relay module for arduino": "5v-4-channel-relay-module-for-arduino",
+    "sg90 micro servo motor for arduino": "sg90-micro-servo-motor-for-arduino",
+    "sg90 9g micro servo motor": "sg90-9g-micro-servo-motor",
+    "mg996r metal gear servo motor": "mg996r-metal-gear-servo-motor",
+    "nema 17 stepper motor": "nema-17-stepper-motor",
+    "nema 17 bipolar stepper motor 42bygh47": "nema-17-stepper-motor",
+    "a4988 stepper motor driver module": "a4988-stepper-motor-driver-module",
+    "ir proximity sensor module": "ir-proximity-sensor-module",
+    "infrared obstacle avoidance sensor module": "infrared-obstacle-avoidance-sensor-module",
+    "ir sensor module": "ir-sensor-module",
+    "potentiometer 10k ohm": "potentiometer-10k",
+    "10k ohm linear potentiometer": "potentiometer-10k",
+    "jog wheel encoder module": "jog-wheel-encoder-module",
+    "rotary encoder module": "rotary-encoder-module",
+    "capacitive soil moisture sensor v1.2": "capacitive-soil-moisture-sensor-v1-2",
+    "soil moisture sensor module": "soil-moisture-sensor-module",
+    "hall effect sensor module a3144": "a3144-hall-effect-sensor-module",
+    "light sensor module bh1750": "bh1750-light-sensor-module",
+    "bh1750 ambient light sensor module": "bh1750-light-sensor-module",
+    "tcs34725 color sensor module": "tcs34725-color-sensor-module",
+    "analog joystick module for arduino": "analog-joystick-module",
+    "laser sensor module": "laser-sensor-module",
+    "laser diode module 650nm": "laser-diode-module-650nm",
+    "thermocouple module max6675": "max6675-thermocouple-module",
+    "max31855 thermocouple module": "max31855-thermocouple-module",
+    "reed switch module": "reed-switch-module",
+    "tilt sensor module": "tilt-sensor-module",
+    "flex sensor 4.5 inch": "flex-sensor-4-5-inch",
+    "water level sensor module": "water-level-sensor-module",
+    "air quality sensor mq135": "mq135-air-quality-sensor",
+    "mq2 gas sensor module": "mq2-gas-sensor-module",
+    "mq135 gas sensor module": "mq135-gas-sensor-module",
+    "current sensor module": "acs712-5a-current-sensor-module",
+    "fuel level sensor": "fuel-level-sensor",
+    "ecg sensor module ad8232": "ad8232-ecg-sensor-module",
+    "ad8232 ecg heart rate monitor sensor": "ad8232-ecg-sensor-module",
+    "ultrasonic distance sensor hc-sr04": "ultrasonic-sensor-hc-sr04",
+    "infrared proximity sensor": "ir-proximity-sensor-module",
+    "infrared sensor module": "ir-sensor-module",
+    "ambient light sensor module": "bh1750-light-sensor-module",
+    "colour sensor module tcs3200": "tcs3200-color-sensor-module",
+    "color detection sensor tcs34725": "tcs34725-color-sensor-module",
+    "soil humidity sensor": "soil-moisture-sensor-module",
+    "magnetic hall sensor": "a3144-hall-effect-sensor-module",
+    "gyroscope sensor mpu6050": "mpu6050-3-axis-accelerometer-gyroscope-module",
+    "accelerometer sensor adxl345": "adxl345-accelerometer-sensor-module",
+    "pressure sensor bmp280": "bmp280-digital-temperature-pressure-sensor",
+    "temperature sensor lm35": "lm35-temperature-sensor",
+    "load cell 1kg": "load-cell-1kg",
+    "load cell 5kg": "load-cell-5kg",
+    "load cell 10kg": "load-cell-10kg",
+    "load cell 50kg": "load-cell-50kg",
+    "holographic display module": "holographic-display-module",
+    "waterproof temperature sensor ds18b20": "ds18b20-waterproof-temperature-sensor"
+  },
+  "unknownProducts": [
+    {
+      "name": "Buzzer Large 9v -12v",
+      "slug": "buzzer-large-9v-12v",
+      "category": "Accesories & Cables"
+    },
+    {
+      "name": "Servo Tester 5v Module",
+      "slug": "servo-tester-5v-module",
+      "category": "Accesories & Cables"
+    },
+    {
+      "name": "Combo – 100K Potentiometer (5 Pieces) – Variable Resistors",
+      "slug": "combo-100k-potentiometer-5-pieces-variable-resistors",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – 10K Potentiometer (5 Pieces) – Variable Resistors",
+      "slug": "combo-10k-potentiometer-5-pieces-variable-resistors",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – Relay 1 Channel 5V for Arduino/Raspberry Pi (2 Pieces)",
+      "slug": "combo-relay-1-channel-5v-for-arduinoraspberry-pi-2-pieces",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – Relay 2 Channel 5V for Arduino/Raspberry PI (2 Pieces)",
+      "slug": "combo-relay-2-channel-5v-for-arduinoraspberry-pi-2-pieces",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – Relay 4 Channel 5V for Arduino/Raspberry Pi (2 Pieces)",
+      "slug": "combo-relay-4-channel-5v-for-arduinoraspberry-pi-2-pieces",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – SG 90 Tower Pro Servo Motor (2 Pieces)",
+      "slug": "combo-sg-90-tower-pro-servo-motor-2-pieces",
+      "category": "Combo Products"
+    },
+    {
+      "name": "Combo – SG 90 Tower Pro Servo Motor (4 Pieces)",
+      "slug": "combo-sg-90-tower-pro-servo-motor-4-pieces",
+      "category": "Combo Products"
+    },
+    {
+      "name": "5mm LDR Sensor | Light Dependent Resistor",
+      "slug": "5mm-ldr-sensor-light-dependent-resistor",
+      "category": "Display Board & LED"
+    },
+    {
+      "name": "laser Red 650nm",
+      "slug": "laser-red-650nm",
+      "category": "Display Board & LED"
+    },
+    {
+      "name": "RTC Timer Relay Module – Real Time Clock 24H Programmable Timer Controller (Copy)",
+      "slug": "rtc-timer-relay-module-real-time-clock-24h-programmable-timer-controller-copy",
+      "category": "Display Board & LED"
+    },
+    {
+      "name": "SOIL NPK Sensor RS485",
+      "slug": "soil-npk-sensor-rs485",
+      "category": "Display Board & LED"
+    },
+    {
+      "name": "A4988 Stepper Motor Driver",
+      "slug": "a4988-stepper-motor-driver",
+      "category": "Motor Driver & Shield"
+    },
+    {
+      "name": "Drv8825 Stepper Motor module",
+      "slug": "drv8825-stepper-motor-module",
+      "category": "Motor Driver & Shield"
+    },
+    {
+      "name": "L298N Dual H-Bridge Motor Driver Module | DC & Stepper Motor Controller for Arduino & Raspberry Pi",
+      "slug": "l298n-dual-h-bridge-motor-driver-module-dc-stepper-motor-controller-for-arduino-raspberry-pi",
+      "category": "Motor Driver & Shield"
+    },
+    {
+      "name": "PCA9685 16-Channel Servo Motor Driver – I2C PWM Module for Arduino & Raspberry Pi",
+      "slug": "pca9685-16-channel-servo-motor-driver-i2c-pwm-module-for-arduino-raspberry-pi",
+      "category": "Motor Driver & Shield"
+    },
+    {
+      "name": "TowerPro MG995 Metal Gear Servo Motor 180 Degree Rotation",
+      "slug": "towerpro-mg995-metal-gear-servo-motor-180-degree-rotation",
+      "category": "Motors & Actuators"
+    },
+    {
+      "name": "TowerPro SG90 180 Servo Motor Ideal for Arduino, Robots & DIY Projects",
+      "slug": "towerpro-sg90-180-servo-motor-ideal-for-arduino-robots-diy-projects",
+      "category": "Motors & Actuators"
+    },
+    {
+      "name": "TowerPro SG92R Mini Servo Motor 180 Degree",
+      "slug": "towerpro-sg92r-mini-servo-motor-180-degree",
+      "category": "Motors & Actuators"
+    },
+    {
+      "name": "1 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",
+      "slug": "1-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers",
+      "category": "Relays"
+    },
+    {
+      "name": "2 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",
+      "slug": "2-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers",
+      "category": "Relays"
+    },
+    {
+      "name": "4 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",
+      "slug": "4-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers",
+      "category": "Relays"
+    },
+    {
+      "name": "Relay 1 Channel 12v",
+      "slug": "relay-1-channel-12v",
+      "category": "Relays"
+    },
+    {
+      "name": "Relay 2 Channel 12v",
+      "slug": "relay-2-channel-12v",
+      "category": "Relays"
+    },
+    {
+      "name": "RTC Timer Relay Module – Real Time Clock 24H Programmable Timer Controller",
+      "slug": "rtc-timer-relay-module-real-time-clock-24h-programmable-timer-controller",
+      "category": "Relays"
+    },
+    {
+      "name": "Timer Relay Module",
+      "slug": "timer-relay-module",
+      "category": "Relays"
+    },
+    {
+      "name": "100k Potentiometer – Pack of 5 Pieces",
+      "slug": "100k-potentiometer-pack-of-5-pieces",
+      "category": "Resistor & Capacitors"
+    },
+    {
+      "name": "10k Potentiometer – Pack of 5 Pieces",
+      "slug": "10k-potentiometer-pack-of-5-pieces",
+      "category": "Resistor & Capacitors"
+    },
+    {
+      "name": "10 KG Load Cell",
+      "slug": "10-kg-load-cell",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "27mm Piezoelectric Disc – Piezo Ceramic Transducer & Sound Sensor",
+      "slug": "27mm-piezoelectric-disc-piezo-ceramic-transducer-sound-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "37 IN ONE SENSOR KIT FOR ARDUINO RASPBERRY PI ESP32",
+      "slug": "37-in-one-sensor-kit-for-arduino-raspberry-pi-esp32",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "3mm LDR Sensor Light Dependent Resistor",
+      "slug": "3mm-ldr-sensor-light-dependent-resistor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "5 KG Load Cell",
+      "slug": "5-kg-load-cell",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "ADXL345 Triple Axis Digital Accelerometer Module",
+      "slug": "adxl345-triple-axis-digital-accelerometer-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Analog Joystick Module",
+      "slug": "analog-joystick-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "BH1750 Ambient Light Sensor Module Digital Lux Meter with I²C Interface",
+      "slug": "bh1750-ambient-light-sensor-module-digital-lux-meter-with-ic-interface",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "BME280 Temperature, Humidity, and Pressure Sensor Module",
+      "slug": "bme280-temperature-humidity-and-pressure-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "BMP180 Digital Barometric Pressure Sensor Module",
+      "slug": "bmp180-digital-barometric-pressure-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "BMP280 Temperature and Pressure Sensor – Digital Barometric Sensor Module",
+      "slug": "bmp280-temperature-and-pressure-sensor-digital-barometric-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Buzzer Small – 5V Piezo Beeper",
+      "slug": "buzzer-small-5v-piezo-beeper",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "capacitive soil moisture V2.0",
+      "slug": "capacitive-soil-moisture-v20",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Current Sensor Module for Arduino & Raspberry Pi | ACS712",
+      "slug": "current-sensor-module-for-arduino-raspberry-pi-acs712",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "DHT 22 Temperature and Humidity Sensor",
+      "slug": "dht-22-temperature-and-humidity-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "DHT11 Temperature and Humidity Sensor Module",
+      "slug": "dht11-temperature-and-humidity-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "EMG Sensor Kit",
+      "slug": "emg-sensor-kit",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Eye Blink Sensor",
+      "slug": "eye-blink-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Flame Sensor Module for Fire Detection & Safety Systems",
+      "slug": "flame-sensor-module-for-fire-detection-safety-systems",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Flex Sensor 2.2Inches",
+      "slug": "flex-sensor-22inches",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Flex Sensor 4.5Inches",
+      "slug": "flex-sensor-45inches",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Float Sensor",
+      "slug": "float-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Force Sensor Circle Shape",
+      "slug": "force-sensor-circle-shape",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Force Sensor Square Shape",
+      "slug": "force-sensor-square-shape",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "GP2Y1010AU0F Optical Dust Sensor",
+      "slug": "gp2y1010au0f-optical-dust-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Hall effect sensor module",
+      "slug": "hall-effect-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "HC-SR04 Ultrasonic sensor for Arduino/Raspberry Pi",
+      "slug": "hc-sr04-ultrasonic-sensor-for-arduinoraspberry-pi",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Hx710B Air Pressure Sensor",
+      "slug": "hx710b-air-pressure-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "HX711 Dual-Channel 24 Bit Precision A/D weight Pressure Sensor",
+      "slug": "hx711-dual-channel-24-bit-precision-ad-weight-pressure-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "IR Infrared Obstacle Avoidance Sensor Module for Robotics & Automation",
+      "slug": "ir-infrared-obstacle-avoidance-sensor-module-for-robotics-automation",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Laser Diode Module 5mw 650nm 5V",
+      "slug": "laser-diode-module-5mw-650nm-5v",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "LDR Light Sensor Module for Arduino, Raspberry Pi & Smart Lighting Projects",
+      "slug": "ldr-light-sensor-module-for-arduino-raspberry-pi-smart-lighting-projects",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "LM 35 Temperature Sensor",
+      "slug": "lm-35-temperature-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Magnet Door Sensor Reed Switch",
+      "slug": "magnet-door-sensor-reed-switch",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MAX30100 Pulse Oximeter Heart Rate Sensor Module",
+      "slug": "max30100-pulse-oximeter-heart-rate-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MAX30102 Pulse Oximeter Heart Rate Sensor Module",
+      "slug": "max30102-pulse-oximeter-heart-rate-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Microphone Sound Sensor Module for Arduino & Raspberry Pi | Audio Detection Module",
+      "slug": "microphone-sound-sensor-module-for-arduino-raspberry-pi-audio-detection-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MLX90614 temprature sensor",
+      "slug": "mlx90614-temprature-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MPR121 Capacitive Touch Sensor Module",
+      "slug": "mpr121-capacitive-touch-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MPU 6050 6 axis Accelerometer & Gyroscope",
+      "slug": "mpu-6050-6-axis-accelerometer-gyroscope",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MPU 9250 6-Axis Attitude Gyro and Accelero Sensor Module",
+      "slug": "mpu-9250-6-axis-attitude-gyro-and-accelero-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MQ 7 Gas Sensor for Arduino/Raspberry Pi",
+      "slug": "mq-7-gas-sensor-for-arduinoraspberry-pi",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MQ135 Gas Sensor for Arduino/Raspberry Pi",
+      "slug": "mq135-gas-sensor-for-arduinoraspberry-pi",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "MQ2 Gas Sensor for Arduino/Raspberry Pi",
+      "slug": "mq2-gas-sensor-for-arduinoraspberry-pi",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "PIR Motion Detector Sensor Module for Arduino, Raspberry Pi & IoT Projects",
+      "slug": "pir-motion-detector-sensor-module-for-arduino-raspberry-pi-iot-projects",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Pulse Rate & Heartbeat Sensor Module for Arduino & Raspberry Pi | Optical Detection",
+      "slug": "pulse-rate-heartbeat-sensor-module-for-arduino-raspberry-pi-optical-detection",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "R305 Fingerprint Sensor Module for Arduino & Raspberry Pi | Biometric Access Control",
+      "slug": "r305-fingerprint-sensor-module-for-arduino-raspberry-pi-biometric-access-control",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Rain Drop Sensor",
+      "slug": "rain-drop-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Reed Sensor Magnetic Switch Module",
+      "slug": "reed-sensor-magnetic-switch-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Soil Moisture Sensor Module for Arduino, Raspberry Pi & Smart Farming Projects",
+      "slug": "soil-moisture-sensor-module-for-arduino-raspberry-pi-smart-farming-projects",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Soil pH Sensor with Probe – Industrial Grade Soil Acidity Transducer",
+      "slug": "soil-ph-sensor-with-probe-industrial-grade-soil-acidity-transducer",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Stepper Motor(28YBJ-48)",
+      "slug": "stepper-motor28ybj-48",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Stepper Motor(28YBJ-48) ULN2003 Driver Board",
+      "slug": "stepper-motor28ybj-48-uln2003-driver-board",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Stepper Motor(28YBJ-48) with ULN2003 Driver Board",
+      "slug": "stepper-motor28ybj-48-with-uln2003-driver-board",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "SW-420 Vibration Sensor Module",
+      "slug": "sw-420-vibration-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "TCS3200 Color Sensor Module for Arduino | RGB Color Detection for MCU Projects",
+      "slug": "tcs3200-color-sensor-module-for-arduino-rgb-color-detection-for-mcu-projects",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "TDS Sensor Module",
+      "slug": "tds-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Touch Sensor",
+      "slug": "touch-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Turbidity Sensor",
+      "slug": "turbidity-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Ultrasonic Holder",
+      "slug": "ultrasonic-holder",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Ultrasonic Mist Maker Humidifier",
+      "slug": "ultrasonic-mist-maker-humidifier",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "VL53L0X Time-of-Flight (ToF) Laser Distance Sensor Module",
+      "slug": "vl53l0x-time-of-flight-tof-laser-distance-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Voltage Sensor Module for Arduino & Raspberry Pi | 0-25V DC Voltage Detection",
+      "slug": "voltage-sensor-module-for-arduino-raspberry-pi-0-25v-dc-voltage-detection",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Water flow Sensor – YFS201",
+      "slug": "water-flow-sensor-yfs201",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Water flow Sensor – YFS401",
+      "slug": "water-flow-sensor-yfs401",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Water Level Sensor",
+      "slug": "water-level-sensor",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "Waterproof Ultrasonic Sensor with Probe",
+      "slug": "waterproof-ultrasonic-sensor-with-probe",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "ZMCT103C AC Current Sensor Module",
+      "slug": "zmct103c-ac-current-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "ZMPT101B AC voltage sensor Module",
+      "slug": "zmpt101b-ac-voltage-sensor-module",
+      "category": "Sensors & Modules"
+    },
+    {
+      "name": "NE555 TIMER RELAY MODULE",
+      "slug": "ne555-timer-relay-module",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "TURBIDITY SENSOR",
+      "slug": "turbidity-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "DHT22 CHIP",
+      "slug": "dht22-chip",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE-5V8CH",
+      "slug": "relay-module-5v8ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "PRESSURE SENSOR-HX710 MODULE",
+      "slug": "pressure-sensor-hx710-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE T90 - 5V1CH",
+      "slug": "relay-module-t90-5v1ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "ARDUINO SENSOR SHIELD",
+      "slug": "arduino-sensor-shield",
+      "category": "Development Boards & Microcontrollers"
+    },
+    {
+      "name": "BUZZER MODULE",
+      "slug": "buzzer-module",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "LINE FOLLOW SENSOR ARRAY-8WAY",
+      "slug": "line-follow-sensor-array-8way",
+      "category": "Sensors"
+    },
+    {
+      "name": "LUMINITY SENSOR MODULE TSC2561",
+      "slug": "luminity-sensor-module-tsc2561",
+      "category": "Sensors"
+    },
+    {
+      "name": "PH SENSOR MODULE",
+      "slug": "ph-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE-5V16CH",
+      "slug": "relay-module-5v16ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "MG996R-SERVO MOTOR",
+      "slug": "mg996r-servo-motor",
+      "category": "Motors & Robotics"
+    },
+    {
+      "name": "BUZZER MODULE-ANU",
+      "slug": "buzzer-module-anu",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "CURRENT TO VOLTAGE SENSOR",
+      "slug": "current-to-voltage-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE- 5V1CH",
+      "slug": "relay-module-5v1ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "NPK SENSOR MODULE - 5V",
+      "slug": "npk-sensor-module-5v",
+      "category": "Sensors"
+    },
+    {
+      "name": "COLOUR SENSOR MODULE",
+      "slug": "colour-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "METAL SERVO 40KG DS3240MG",
+      "slug": "metal-servo-40kg-ds3240mg",
+      "category": "Motors & Robotics"
+    },
+    {
+      "name": "ROTARY ENCODER",
+      "slug": "rotary-encoder",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "SOUND SENSOR MODULE",
+      "slug": "sound-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE 5V8CH",
+      "slug": "relay-module-5v8ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "PH SENSOR SET",
+      "slug": "ph-sensor-set",
+      "category": "Sensors"
+    },
+    {
+      "name": "DHT11 MODULE",
+      "slug": "dht11-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "ROTARY ENCODER-BLUE",
+      "slug": "rotary-encoder-blue",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "TOUCH SENSOR 8WAY TP228",
+      "slug": "touch-sensor-8way-tp228",
+      "category": "Sensors"
+    },
+    {
+      "name": "5V 1CH RELAYMODULE WITH OPTO",
+      "slug": "5v-1ch-relaymodule-with-opto",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "RELAY MODULE 12V4CH MODULE",
+      "slug": "relay-module-12v4ch-module",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "BMP180-MODULE",
+      "slug": "bmp180-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "SENSOR KIT-37",
+      "slug": "sensor-kit-37",
+      "category": "Sensors"
+    },
+    {
+      "name": "LOAD CELL-10KG SMALL",
+      "slug": "load-cell-10kg-small",
+      "category": "Sensors"
+    },
+    {
+      "name": "ACS758 CURRENT SENSOR",
+      "slug": "acs758-current-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "TCST1300 SENSOR",
+      "slug": "tcst1300-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "DHT21 AM2301-MODULE",
+      "slug": "dht21-am2301-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "JOYSTICK MODULE",
+      "slug": "joystick-module",
+      "category": "Switches & Input Devices"
+    },
+    {
+      "name": "TCS3200 COLOUR SENSOR",
+      "slug": "tcs3200-colour-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "ULTRASONIC DISTANCE MEASUREMENT",
+      "slug": "ultrasonic-distance-measurement",
+      "category": "Sensors"
+    },
+    {
+      "name": "PIR SENSOR",
+      "slug": "pir-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "TOUCH SENSOR-1W-RED",
+      "slug": "touch-sensor-1w-red",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE T90-5V2CH",
+      "slug": "relay-module-t90-5v2ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "WCS1800 CURRENT SENSOR",
+      "slug": "wcs1800-current-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "ACS712-30AMPS MODULE",
+      "slug": "acs712-30amps-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "LASER DIODE MODULE",
+      "slug": "laser-diode-module",
+      "category": "Electronic Components"
+    },
+    {
+      "name": "ECG MODULE-AD8232",
+      "slug": "ecg-module-ad8232",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "LOAD CELL-5KG",
+      "slug": "load-cell-5kg",
+      "category": "Sensors"
+    },
+    {
+      "name": "BUMP SENSOR",
+      "slug": "bump-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "MPU9250-MODULE",
+      "slug": "mpu9250-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RAINDROP SENSOR",
+      "slug": "raindrop-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "SOLID STATE RELAY MODULE-5V1C",
+      "slug": "solid-state-relay-module-5v1c",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "ULTRASONIC CASE",
+      "slug": "ultrasonic-case",
+      "category": "Sensors"
+    },
+    {
+      "name": "VOLTAGE SENSOR MODULE",
+      "slug": "voltage-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "FLAME SENSOR-MODULE",
+      "slug": "flame-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "LIGHT SENSOR BH1750",
+      "slug": "light-sensor-bh1750",
+      "category": "Sensors"
+    },
+    {
+      "name": "WEIGHT SENSOR",
+      "slug": "weight-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "HALL EFFECT SENSOR MODULE",
+      "slug": "hall-effect-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "WATER LEVEL INDICATOR",
+      "slug": "water-level-indicator",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "MIRROR SENSOR SWITCH - 12V3A",
+      "slug": "mirror-sensor-switch-12v3a",
+      "category": "Sensors"
+    },
+    {
+      "name": "WATER LEVEL SENSORMODULE-RED",
+      "slug": "water-level-sensormodule-red",
+      "category": "Sensors"
+    },
+    {
+      "name": "E18 D80NK IR SENSOR MODULE-YELLOW",
+      "slug": "e18-d80nk-ir-sensor-module-yellow",
+      "category": "Sensors"
+    },
+    {
+      "name": "ACS712-5AMPS",
+      "slug": "acs712-5amps",
+      "category": "Sensors"
+    },
+    {
+      "name": "ULTRASONIC WATERPROOF MODULE",
+      "slug": "ultrasonic-waterproof-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "ULTRASONIC SENSOR HC-SR04",
+      "slug": "ultrasonic-sensor-hc-sr04",
+      "category": "Sensors"
+    },
+    {
+      "name": "VOLTAGE TO CURRENT SENSOR",
+      "slug": "voltage-to-current-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "RAINDROP-SENSOR",
+      "slug": "raindrop-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "LOAD CELL 20KG",
+      "slug": "load-cell-20kg",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE-12V1CH",
+      "slug": "relay-module-12v1ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "HX711-MODULE",
+      "slug": "hx711-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE-5V2CH",
+      "slug": "relay-module-5v2ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "PRESSURE SENSOR HX710 WITH MODULE",
+      "slug": "pressure-sensor-hx710-with-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "TB6600-STEPPER MOTOR DRIVER",
+      "slug": "tb6600-stepper-motor-driver",
+      "category": "Motors & Robotics"
+    },
+    {
+      "name": "HEART BEAT SENSOR-KY0319",
+      "slug": "heart-beat-sensor-ky0319",
+      "category": "Sensors"
+    },
+    {
+      "name": "AC VOLTAGE SENSOR ZMBT101B",
+      "slug": "ac-voltage-sensor-zmbt101b",
+      "category": "Sensors"
+    },
+    {
+      "name": "BH1750-LIGHT SENSOR",
+      "slug": "bh1750-light-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "MAX44009 LIGHT SENSOR MODULE",
+      "slug": "max44009-light-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "EMG SENSOR MODULE",
+      "slug": "emg-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "PULSE SENSOR",
+      "slug": "pulse-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "BMP280 MODULE",
+      "slug": "bmp280-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "DHT22 MODULE",
+      "slug": "dht22-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODLUE- 5V1CH",
+      "slug": "relay-modlue-5v1ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "RELAY MODULE-5V 4CH",
+      "slug": "relay-module-5v-4ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "RELAY MODULE 5V 4CH",
+      "slug": "relay-module-5v-4ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "DHT-11 CHIP",
+      "slug": "dht-11-chip",
+      "category": "Sensors"
+    },
+    {
+      "name": "CAPACITIVE SOIL MOISTURE",
+      "slug": "capacitive-soil-moisture",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "LINE SENSOR 4 IN 1 INFRARED DETECTOR",
+      "slug": "line-sensor-4-in-1-infrared-detector",
+      "category": "Sensors"
+    },
+    {
+      "name": "SOLID STATE RELAY MODULE-5V2C",
+      "slug": "solid-state-relay-module-5v2c",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "SERVO TESTER MODULE",
+      "slug": "servo-tester-module",
+      "category": "Motors & Robotics"
+    },
+    {
+      "name": "DHT21 AM2301",
+      "slug": "dht21-am2301",
+      "category": "Sensors"
+    },
+    {
+      "name": "MICROW SW SENSOR MODULE",
+      "slug": "microw-sw-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "LASER DIODE-WITHWIRE",
+      "slug": "laser-diode-withwire",
+      "category": "Electronic Components"
+    },
+    {
+      "name": "MPU6050",
+      "slug": "mpu6050",
+      "category": "Sensors"
+    },
+    {
+      "name": "SOIL MOISTURE SENSOIR MODULE",
+      "slug": "soil-moisture-sensoir-module",
+      "category": "Electronic Components & Modules"
+    },
+    {
+      "name": "VL53LOX-LASER RANGE MODULE",
+      "slug": "vl53lox-laser-range-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "TCRT5000-SENSOR",
+      "slug": "tcrt5000-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "GSR SKIN CURRENT SENSOR MODULE",
+      "slug": "gsr-skin-current-sensor-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "ACS712-20AMPS MODULE",
+      "slug": "acs712-20amps-module",
+      "category": "Sensors"
+    },
+    {
+      "name": "RELAY MODULE-12V 2CH",
+      "slug": "relay-module-12v-2ch",
+      "category": "Relay Modules"
+    },
+    {
+      "name": "HB100 MICROWAVE SENSOR",
+      "slug": "hb100-microwave-sensor",
+      "category": "Sensors"
+    },
+    {
+      "name": "VIBRATION SENSOR MODULE-BLUE",
+      "slug": "vibration-sensor-module-blue",
+      "category": "Sensors"
+    },
+    {
+      "name": "PCA9685-16 CHA SERVO DRIVER",
+      "slug": "pca9685-16-cha-servo-driver",
+      "category": "Motors & Robotics"
+    }
+  ]
+}

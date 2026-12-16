@@ -1,0 +1,35 @@
+{
+  "total_messages": 2,
+  "messages": [
+    {
+      "id": "m6YjAOR0Fyf6hRiUQS1l",
+      "orderId": "0P0SF0YolALtRpqRxZsu",
+      "senderRole": "customer",
+      "senderUid": "9pJIYFw4gEVHfm1MVVWLhBz73dk2",
+      "senderAlias": "Customer",
+      "text": "hiii",
+      "original": "hiii",
+      "imageUrl": "",
+      "en": "hiii",
+      "lang": "unknown",
+      "needsTranslation": true,
+      "createdAt": "2026-11-21T11:32:38.557000+00:00",
+      "kind": null
+    },
+    {
+      "id": "vq1lSljQTix7OXGz3pNF",
+      "orderId": "0P0SF0YolALtRpqRxZsu",
+      "senderRole": "system",
+      "senderUid": "",
+      "senderAlias": "ELECTRODY",
+      "text": "You're connected with the ELECTRODY team about order ETD-0P0SF0. Ask anything here — messages are translated automatically and no phone numbers are shared in this chat.",
+      "original": "You're connected with the ELECTRODY team about order ETD-0P0SF0. Ask anything here — messages are translated automatically and no phone numbers are shared in this chat.",
+      "imageUrl": "",
+      "en": "You're connected with the ELECTRODY team about order ETD-0P0SF0. Ask anything here — messages are translated automatically and no phone numbers are shared in this chat.",
+      "lang": "en",
+      "needsTranslation": false,
+      "createdAt": "2026-11-21T11:32:38.557000+00:00",
+      "kind": null
+    }
+  ]
+}

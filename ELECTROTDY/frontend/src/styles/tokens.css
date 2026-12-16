@@ -1,0 +1,484 @@
+/* ==========================================================================
+   ELECTRODY — ROYAL VIOLET LUXURY design system
+
+   Composition target, roughly:
+     35%  deep royal violet   (#5B21B6)  — signature surfaces
+     30%  near-black          (#100D14)  — navigation, depth, authority
+     25%  soft white          (#F5F2F8)  — shopping surfaces, readability
+     10%  pure white + tints             — product imagery, selected states
+
+   Violet is the signature, not an accent sprinkled on a white shop. White is
+   spent deliberately and where it earns its keep: product imagery needs a
+   neutral field so hardware colours stay true, and dense catalogue UI needs a
+   quiet ground to stay readable. Everything else is violet or black.
+
+   Loaded after App.css, so every token here wins over the legacy emerald/cyan
+   defaults without touching ~6,000 lines of component CSS. The legacy accent
+   variable names (--emerald, --cyan) are deliberately re-pointed at violet:
+   the existing stylesheet uses them in ~200 places, so recolouring through the
+   token layer converts the entire site coherently and reversibly.
+   ========================================================================== */
+
+:root {
+  /* ── Brand: the locked Royal Violet Luxury palette ────────────────────── */
+  --royal:      #5B21B6;  /* dominant — hero, promo bands, signature sections */
+  --vivid:      #7C3AED;  /* primary actions, active filters, focus, highlights  */
+  --black:      #100D14;  /* navigation, footer, dark sections, body type        */
+  --soft-white: #F5F2F8;  /* main shopping surfaces and reading panels          */
+  --pure-white: #FFFFFF;  /* product imagery fields, selected cards, form inputs*/
+
+  /* ── Violet accent scale (the full ramp the brand colours sit inside) ─── */
+  --violet-50:  #F5F2F8;
+  --violet-100: #EDE7F9;
+  --violet-200: #D9C9F5;
+  --violet-300: #BCA2EE;
+  --violet-400: #9F79E2;
+  --violet-500: var(--vivid);
+  --violet-600: var(--royal);
+  --violet-700: #4C1D95;
+  --violet-800: #3B1378;
+  --violet-900: #2A0E58;
+
+  /* Tinted derivatives of the brand violet, for borders, washes and glows.
+     Mixed rather than raw so they never read as a different brand. */
+  --royal-wash:  rgba(91, 33, 182, 0.06);
+  --royal-wash-2:rgba(91, 33, 182, 0.12);
+  --royal-line:  rgba(91, 33, 182, 0.18);
+  --royal-glow:  rgba(124, 58, 237, 0.32);
+  --royal-deep:  #4C1D95;
+
+  /* ── Neutrals — tuned off pure grey toward the violet family so nothing
+        on the page looks like a different product ────────────────────────── */
+  --white:      #FFFFFF;
+  --off-white:  #FAF8FC;
+  --off-white-2:#F2EFF6;
+  --ink-900:    #0B0910;  /* deepest — footer base, vignette                    */
+  --ink-800:    #100D14;  /* the brand near-black                             */
+  --ink-700:    #191424;
+  --ink-600:    #241D33;
+  --grey-500:   #6B6478;
+  --grey-400:   #8E8799;
+  --grey-300:   #B6AFC0;
+  --line:       #E7E1EE;
+  --line-soft:  #F0EBF5;
+  --line-dark:  rgba(255, 255, 255, 0.12);
+  --line-dark-strong: rgba(255, 255, 255, 0.20);
+
+  /* Text on dark surfaces — pure white is harsh on black, these step down. */
+  --on-dark:      rgba(255, 255, 255, 0.96);
+  --on-dark-soft: rgba(255, 255, 255, 0.72);
+  --on-dark-mute: rgba(255, 255, 255, 0.54);
+
+  /* ── Status ──────────────────────────────────────────────────────────── */
+  --ok:   #0F6B33;
+  --ok-bg:#EAF7EE;
+  --danger:#DC2626;
+  --danger-bg:#FEF2F2;
+  --warn:#B45309;
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  /* Plus Jakarta Sans carries display AND body. It has a tall x-height and
+     geometric-humanist forms that read as considered rather than default at
+     display sizes, and using one family for both roles keeps the page from
+     looking assembled out of parts. Inter stays loaded as the fallback. */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:    'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Modular type scale — restrained. The catalogue is dense and the brand is
+     confident; oversized type everywhere is the main thing that makes a shop
+     look like a template. Display sizes are used in exactly three places. */
+  --fs-2xs: 0.6875rem;  /* 11 */
+  --fs-xs:  0.75rem;    /* 12 */
+  --fs-sm:  0.8125rem;  /* 13 */
+  --fs-base:0.875rem;   /* 14 */
+  --fs-md:  0.9375rem;  /* 15 */
+  --fs-lg:  1.0625rem;  /* 17 */
+  --fs-xl:  1.1875rem;  /* 19 */
+  --fs-2xl: 1.375rem;   /* 22 */
+  --fs-3xl: 1.75rem;    /* 28 */
+  --fs-4xl: 2.25rem;    /* 36 */
+  --fs-5xl: 3rem;       /* 48 */
+  --fs-6xl: 3.75rem;    /* 60 */
+
+  --lh-tight: 1.06;
+  --lh-snug:  1.22;
+  --lh-normal:1.5;
+  --lh-relaxed:1.65;
+
+  --tracking-tight: -0.035em;  /* display sizes only */
+  --tracking-snug:  -0.02em;
+  --tracking-wide:  0.16em;    /* eyebrow / label caps */
+  --tracking-wider: 0.22em;
+
+  /* ── Spacing — 4px base ──────────────────────────────────────────────── */
+  --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+  --sp-5: 1.25rem;  --sp-6: 1.5rem;   --sp-8: 2rem;     --sp-10: 2.5rem;
+  --sp-12: 3rem;    --sp-16: 4rem;     --sp-20: 5rem;    --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  /* Section rhythm — the vertical cadence that makes a long page feel
+     composed rather than tiled. */
+  --section-y: clamp(3.5rem, 6vw, 6.5rem);
+  --section-head-gap: clamp(1.5rem, 2.6vw, 2.5rem);
+
+  /* ── Radii ───────────────────────────────────────────────────────────── */
+  /* Deliberately restrained. Large radii everywhere is the single clearest
+     "generated template" tell, so the scale tops out at 20px and the default
+     card radius sits at 14. */
+  --r-xs: 3px;   --r-sm: 6px;   --r-md: 9px;   --r-lg: 14px;
+  --r-xl: 20px;  --r-2xl: 28px; --r-full: 999px;
+
+  /* ── Elevation: violet-tinted, never muddy, and used sparingly ────────── */
+  --sh-xs: 0 1px 2px rgba(16, 13, 20, 0.05);
+  --sh-sm: 0 1px 3px rgba(16, 13, 20, 0.06), 0 1px 2px rgba(16, 13, 20, 0.04);
+  --sh-md: 0 4px 14px rgba(16, 13, 20, 0.07), 0 1px 3px rgba(16, 13, 20, 0.04);
+  --sh-lg: 0 14px 36px rgba(16, 13, 20, 0.10), 0 2px 8px rgba(16, 13, 20, 0.04);
+  --sh-xl: 0 28px 68px rgba(16, 13, 20, 0.16);
+  --sh-royal: 0 10px 30px rgba(91, 33, 182, 0.24);
+  --sh-vivid: 0 6px 20px rgba(124, 58, 237, 0.30);
+  --sh-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 0.14s var(--ease-out);
+  --t-base: 0.22s var(--ease-out);
+  --t-slow: 0.38s var(--ease-out);
+
+  /* ── Layering ────────────────────────────────────────────────────────── */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-bottomnav: 210;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --shell-max: 1440px;
+  --shell-pad: clamp(1rem, 3vw, 2.25rem);
+  --header-h: 68px;
+  --announce-h: 38px;
+}
+
+/* Honour the OS setting. Every transition in the system collapses to a near
+   instant state change rather than simply stopping, so layout-dependent
+   affordances (hover-only reveals, focus rings) still appear. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0.01ms linear;
+    --t-base: 0.01ms linear;
+    --t-slow: 0.01ms linear;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LIGHT — the primary experience.
+
+   Note what this is NOT: an all-white shop with purple buttons. The page
+   ground is soft white so 3,462 product cards stay readable, but the chrome
+   above them (announcement bar, header, footer) and every major band are
+   near-black or royal violet, so violet reads as the brand rather than as an
+   accent colour.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-main:        var(--soft-white);
+  --bg-surface:     var(--pure-white);
+  --bg-card:        var(--pure-white);
+  --bg-card-hover:  #FDFCFF;
+  --bg-input:       #FBFAFD;
+  --bg-glass:       rgba(255, 255, 255, 0.90);
+  --bg-glass-heavy: rgba(255, 255, 255, 0.97);
+  --bg-img:         var(--pure-white);
+
+  /* Chrome surfaces are near-black in both themes, which is what gives the
+     brand its weight. */
+  --bg-chrome:      var(--black);
+  --bg-chrome-soft: #1C1726;
+  --bg-brand:       var(--royal);
+  --bg-brand-deep:  var(--royal-deep);
+  --bg-brand-soft:  #F4F0FD;
+
+  --border-subtle: var(--line);
+  --border-card:   var(--line);
+  --border-hover:  rgba(124, 58, 237, 0.5);
+
+  --text-primary:   var(--black);
+  --text-secondary: #524A61;
+  --text-muted:     var(--grey-500);
+  --text-inverse:   var(--pure-white);
+  --text-on-brand:  var(--pure-white);
+  --text-on-brand-soft: rgba(255, 255, 255, 0.80);
+
+  /* Chips, badges and counts sit ON a surface, so their colour has to change
+     with the surface. The fixed values below were tuned for white cards and
+     went invisible on the dark ones. */
+  --chip-ink:   var(--royal);
+  --chip-wash:  rgba(91, 33, 182, 0.06);
+  --chip-line:  rgba(91, 33, 182, 0.18);
+  --count-ink:  var(--grey-500);
+  --ok-ink:     #0F6B33;
+  --accent-ink: var(--royal);
+
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+  --shadow-glow: var(--sh-vivid);
+
+  --hero-glow-1: rgba(91, 33, 182, 0.16);
+  --hero-glow-2: rgba(124, 58, 237, 0.10);
+  --hero-grid-color: rgba(255, 255, 255, 0.045);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   DARK — the same Royal Violet identity on a black ground, so the toggle
+   feels like one brand in two lights rather than two different products.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg-main:        #0A0810;
+  --bg-surface:     var(--ink-800);
+  --bg-card:        var(--ink-700);
+  --bg-card-hover:  var(--ink-600);
+  --bg-input:       #1E1930;
+  --bg-glass:       rgba(16, 13, 20, 0.84);
+  --bg-glass-heavy: rgba(11, 9, 16, 0.95);
+  --bg-img:         #14101C;
+
+  --bg-chrome:      #06050A;
+  --bg-chrome-soft: #100D14;
+  --bg-brand:       var(--royal);
+  --bg-brand-deep:  #3B1378;
+  --bg-brand-soft:  #1A1230;
+
+  --border-subtle: var(--line-dark);
+  --border-card:   var(--line-dark);
+  --border-hover:  rgba(188, 162, 238, 0.55);
+
+  --text-primary:   #F7F5FB;
+  --text-secondary: #BAB3C8;
+  --text-muted:     #8B84A0;
+  --text-inverse:   var(--black);
+  --text-on-brand:  var(--pure-white);
+  --text-on-brand-soft: rgba(255, 255, 255, 0.82);
+
+  /* Same chips on the dark surface: light violet on a violet wash, not deep
+     violet on near-black. */
+  --chip-ink:   var(--violet-300);
+  --chip-wash:  rgba(188, 162, 238, 0.14);
+  --chip-line:  rgba(188, 162, 238, 0.30);
+  --count-ink:  var(--grey-300);
+  --ok-ink:     #5BD98A;
+  --accent-ink: var(--violet-300);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 14px 38px rgba(0, 0, 0, 0.65);
+  --shadow-glow: var(--sh-vivid);
+
+  --hero-glow-1: rgba(124, 58, 237, 0.22);
+  --hero-glow-2: rgba(139, 92, 246, 0.08);
+  --hero-grid-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Re-point the legacy accent names at violet. This is the single switch that
+   recolours every existing emerald/cyan usage across the legacy stylesheet. */
+:root {
+  --emerald:       var(--violet-600);
+  --emerald-light: var(--violet-400);
+  --emerald-glow:  rgba(109, 40, 217, 0.14);
+  --cyan:          var(--violet-500);
+  --cyan-light:    var(--violet-300);
+  --cyan-glow:     rgba(139, 92, 246, 0.12);
+  --indigo:        var(--violet-700);
+  --indigo-glow:   rgba(109, 40, 217, 0.14);
+}
+
+/* ── Base element polish ────────────────────────────────────────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--sp-6));
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--text-primary);
+  background: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'cv11' 1;
+  overflow-x: clip;
+}
+
+/* Numeric data should never jitter as prices change. */
+.tabular, .price-val, .modal-price-val, .pro-price-current,
+.admin-price, .clear-cat-count, .cat-pill-count, .qty-val {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--lh-tight);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--violet-200); color: var(--ink-900); }
+
+/* One consistent, always-visible focus treatment. Never remove it. */
+:focus-visible {
+  outline: 2px solid var(--violet-600);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* Scrollbars.
+
+   Page content is full-bleed to `clientWidth`, but the scrollbar occupies the
+   last ~11px of the window. The old track was transparent, so that gutter
+   showed the page background and read as a white strip running beside the
+   violet hero. A thin dark rail makes it look like deliberate chrome. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.6) var(--ink-800);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-800); }
+::-webkit-scrollbar-thumb {
+  background: var(--violet-500);
+  border-radius: var(--r-full);
+  border: 2px solid var(--ink-800);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--violet-400); }
+::-webkit-scrollbar-corner { background: var(--ink-800); }
+
+/* Shared button primitives ---------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast),
+              color var(--t-fast), box-shadow var(--t-base), transform var(--t-fast);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-violet {
+  background: var(--violet-600);
+  color: var(--white);
+  box-shadow: var(--sh-xs);
+}
+.btn-violet:hover:not(:disabled) {
+  background: var(--violet-700);
+  box-shadow: var(--sh-violet);
+}
+
+.btn-ink {
+  background: var(--ink-800);
+  color: var(--white);
+}
+[data-theme="dark"] .btn-ink { background: var(--white); color: var(--ink-800); }
+.btn-ink:hover:not(:disabled) { background: var(--ink-900); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-primary);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--ink-800);
+  background: var(--bg-surface);
+}
+[data-theme="dark"] .btn-ghost:hover:not(:disabled) {
+  border-color: var(--violet-400);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.btn-sm { height: 36px; padding: 0 var(--sp-4); font-size: var(--fs-sm); }
+.btn-lg { height: 52px; padding: 0 var(--sp-8); font-size: var(--fs-md); }
+
+/* Badges --------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 22px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-xs);
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-violet { background: var(--violet-50); color: var(--violet-700); }
+.badge-ink { background: var(--ink-800); color: var(--white); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); }
+
+/* Section rhythm ------------------------------------------------------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-6);
+}
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--violet-600);
+  margin: 0 0 var(--sp-2);
+}
+.section-title {
+  font-size: var(--fs-2xl);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+.section-sub {
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+  margin: var(--sp-2) 0 0;
+}
+
+/* Accessibility: honour the OS preference without stripping affordance. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

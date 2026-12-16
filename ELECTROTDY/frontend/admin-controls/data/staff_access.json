@@ -1,0 +1,40 @@
+{
+ "accounts": [
+  {
+   "email": "faheemabd1404@gmail.com",
+   "name": "Faheem (Owner)",
+   "role": "Owner",
+   "superAdmin": true,
+   "deskAccess": true,
+   "coordinatorAccess": true,
+   "active": true
+  },
+  {
+   "email": "faheemofficial1404@gmail.com",
+   "name": "Faheem Official",
+   "role": "Staff",
+   "superAdmin": false,
+   "deskAccess": false,
+   "coordinatorAccess": false,
+   "active": true
+  },
+  {
+   "email": "electrotdy@gmail.com",
+   "name": "Electrody Main",
+   "role": "Admin",
+   "superAdmin": true,
+   "deskAccess": true,
+   "coordinatorAccess": true,
+   "active": true
+  },
+  {
+   "email": "adithiayamuruganks@gmail.com",
+   "name": "Adithiya Murugan",
+   "role": "Staff",
+   "superAdmin": false,
+   "deskAccess": false,
+   "coordinatorAccess": false,
+   "active": false
+  }
+ ]
+}

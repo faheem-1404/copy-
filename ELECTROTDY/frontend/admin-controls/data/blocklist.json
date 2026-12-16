@@ -1,0 +1,1285 @@
+{
+ "version": 1,
+ "updated": "2026-10-17",
+ "note": "IDs hidden from the storefront. Managed by manage/block.py",
+ "items": [
+  {
+   "id": "gorobo-100",
+   "reason": "duplicate of gorobo-99 (ESP32-S3-WROOM-1U-N16 official Espressif System-on-Module Ch, Rs.546)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-101",
+   "reason": "duplicate of rc-nodemcu-esp8266-amica-cp2102-wifi-develo (NodeMCU ESP8266 AMICA CP2102 WiFi Development Board, Rs.266)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-106",
+   "reason": "duplicate of rc-arduino-l293d-motor-driver-shield (Arduino L293D Motor Driver shield, Rs.139)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-112",
+   "reason": "duplicate of rc-tb6612fng-dual-dc-motor-driver (TB6612FNG Dual DC Motor Driver, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-124",
+   "reason": "duplicate of rc-mg995-high-speed-servo-motor-180-degree (MG995 High Speed Servo Motor (180 Degree), Rs.284)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-153",
+   "reason": "duplicate of gorobo-154 (TP4056 type C 1 cell Lithium Ion Battery BMS, Rs.52)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-157",
+   "reason": "duplicate of rc-xt60-connector-male-female-pair (XT60 Connector Male Female Pair, Rs.29)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-207",
+   "reason": "duplicate of rc-bmp180-pressure-sensor-module (BMP180 Pressure Sensor Module, Rs.31)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-213",
+   "reason": "duplicate of rc-ch340g-usb-to-serial-converter (CH340G USB to Serial Converter, Rs.67)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-217",
+   "reason": "duplicate of rc-dht11-humidity-temperature-sensor-module (DHT11 Humidity Temperature Sensor Module, Rs.51)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-236",
+   "reason": "duplicate of om-jDo54AxLlCMIcyR7fnuU (HC-SR04 Ultrasonic Distance Sensor Module, Rs.78)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-26",
+   "reason": "duplicate of gorobo-20 (Female to Female Connecting Wires – 20CM, Rs.90)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-260",
+   "reason": "duplicate of rc-nrf24l01-adapter-board (NRF24L01 Adapter Board, Rs.32)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-276",
+   "reason": "duplicate of rc-sim900a-gsm-gprs-module (SIM900A GSM/GPRS Module, Rs.540)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-28",
+   "reason": "duplicate of gorobo-20 (Female to Female Connecting Wires – 20CM, Rs.90)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-281",
+   "reason": "duplicate of rc-uln2003-stepper-motor-driver-module (ULN2003 Stepper Motor Driver Module, Rs.48)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-44",
+   "reason": "hidden by owner: Arduino Uno SMD R3 Compaitable",
+   "date": "2026-10-11",
+   "auto": false
+  },
+  {
+   "id": "gorobo-89",
+   "reason": "hidden by owner: ESP32 C3- Super Mini",
+   "date": "2026-10-11",
+   "auto": false
+  },
+  {
+   "id": "om-0RRXnLV2itDeBomuxftz",
+   "reason": "duplicate of om-060bHMbY1VoCEjZ2Fo3z (Lm1117 3.3V Ch-SMD, Rs.22)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-0SRghYW6h7Z2ItRqO2VP",
+   "reason": "duplicate of rc-max7219-8x8-led-dot-matrix-display-modul (MAX7219 8x8 LED Dot Matrix Display Module, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-19bv2V4fmXmNd7PxliVK",
+   "reason": "duplicate of om-w4s9HyMISflsoWhqJPPK (DS3231 RTC Module, Rs.160)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-25Lf9MiDUtc6czlI36Uu",
+   "reason": "duplicate of gorobo-90 (ESP32 CAM WiFi Module Programmer board, Rs.632)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-3VeuTSPzp0gxxvIhOkwS",
+   "reason": "duplicate of om-xWwzeW6BnIZLLFpvLIF4 (Esp32Wroom32 (30Pins) B Type, Rs.330)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-5KTZh1zNiRX631wCrQes",
+   "reason": "duplicate of rc-max7219-8x8-led-dot-matrix-display-modul (MAX7219 8x8 LED Dot Matrix Display Module, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-6UgIfqwWjqTZ0pG4SBDJ",
+   "reason": "duplicate of gorobo-43 (Arduino Uno R3 ATmega328p Compaitable DIP Version, Rs.220)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-8pyhTRAVdLAeYXmxYmYr",
+   "reason": "duplicate of om-et3HAkxEnGghJs2W0gHi (ESP32-Expansion Board-30P, Rs.150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-AKNmQy2Fm6nHWd61KP9Q",
+   "reason": "duplicate of gorobo-145 (LM2596 Buck Converter Module DC-DC Step Down Power Supply, Rs.76)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-axBcztLYWkllsbD2p8lQ",
+   "reason": "duplicate of om-80dyDttGZNG6hb8tQ4IS (Gsm A7670C, Rs.1,265)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-bloI340ejdmZLLbiau5C",
+   "reason": "duplicate of om-8HCOf2OCLHM4m863gekM (Arduino Mega 2560 R3 Development Board (CH340G USB), Rs.1,265)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-BmgfzDK99LKPIDvJKfiJ",
+   "reason": "duplicate of om-koXDKz7HDwEB0LUr4WV1 (ESP32 Camera, Rs.632)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-c5pKsbzottNZ1xu1PwaQ",
+   "reason": "duplicate of rc-max7219-8x8-led-dot-matrix-display-modul (MAX7219 8x8 LED Dot Matrix Display Module, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-Chp63sTlYzmIkfOUDx9n",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-CLjR1CGy63yFJU1kJam9",
+   "reason": "duplicate of om-7JRTORUKUqO6NihpkJuF (Motor-12V-100Rpm, Rs.130)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-ddRJt1JI3yANHE1jUkbU",
+   "reason": "duplicate of rc-e18-d80nk-infrared-sensor-module (E18-D80NK Infrared Sensor Module, Rs.145)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-djJVrIKrRXLmUDJMfJVa",
+   "reason": "duplicate of rc-lm324 (LM324, Rs.13)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-DOeDBQC6DJm2fFy3AeJl",
+   "reason": "duplicate of rc-at24c256-i2c-eeprom-memory-module (AT24C256 I2C EEPROM Memory Module, Rs.57)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-dqgUdxpe5iSQk7BMQ51N",
+   "reason": "duplicate of om-et3HAkxEnGghJs2W0gHi (ESP32-Expansion Board-30P, Rs.150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-e24CH0fBsL9jhaDFMGvd",
+   "reason": "duplicate of om-f1mo4qegZtmOFEbSitwo (LM317-Hvt, Rs.35)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-gVSXNjOunGlpF9TXX9HC",
+   "reason": "duplicate of rc-atmega128-303 (ATmega128 (303), Rs.370)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-HdLR5erJ02z9YLPxSHdp",
+   "reason": "duplicate of rc-lm317-adjustable-voltage-regulator-ic (LM317 Adjustable Voltage Regulator IC, Rs.20)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-HwfvqyE4GGbQw9iaoZUX",
+   "reason": "duplicate of om-O3jxYr5tDG0fllSNBPkj (ESP32- Chip Org, Rs.282)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-Jn3Mzrzr5qD9T6HCczWs",
+   "reason": "duplicate of om-PFY81B0npIDFIK6mA2yU (Rasp Pi Pico H, Rs.330)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-jsYyIISTJD321KNdbCJ1",
+   "reason": "duplicate of rc-20kg-load-cell (20Kg Load Cell, Rs.101)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-k9LXE9ULhulGlJXXhyNS",
+   "reason": "duplicate of om-f1mo4qegZtmOFEbSitwo (LM317-Hvt, Rs.35)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-KX10B1ax5xE0O5cvuHaf",
+   "reason": "duplicate of om-fkZFKIYxr3Fpho4DH2VL (Raspberry Pi5-16Gb, Rs.14,999)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-l1HZTE6Cumf2iPL9IDLU",
+   "reason": "duplicate of rc-xl6009-boost-module (XL6009 Boost Module, Rs.63)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-L2iLi263vQ7blhmSoPgY",
+   "reason": "duplicate of om-028TJhmHmcKKOCf4uNq4 (LM317 Dpack St-SMD, Rs.35)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-MaGpKJUUSLYHJuAZ1IPN",
+   "reason": "duplicate of om-56bJkCcqtiQnkN3RkCz8 (Breadboard mb102, Rs.66)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-mcjcHLOFvX9Xde8MWHzn",
+   "reason": "duplicate of gorobo-43 (Arduino Uno R3 ATmega328p Compaitable DIP Version, Rs.220)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-msBKhKw3UKajDi9cu3HG",
+   "reason": "duplicate of rc-7semi-ws2812b-digital-rgb-led-module (7Semi WS2812B Digital RGB LED Module, Rs.62)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-nkUJBJ3bBMs4bP2UXC9y",
+   "reason": "duplicate of gorobo-44 (Arduino Uno SMD R3 Compaitable, Rs.209)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-OC09IpPXyZ23KVuYTK2b",
+   "reason": "duplicate of om-u4vAuuRmruHKYAcMdWjK (RFID-Nfc Pn532, Rs.310)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-OeuDYDHtvLPk8neBwak8",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-OoJsVqieDjVj73ruA2ht",
+   "reason": "duplicate of om-iajbYJJp8NKX9vA2uNWz (RFID-Rc522, Rs.92)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-op6RL689McqJegxRHK81",
+   "reason": "duplicate of rc-max7219-8x8-led-dot-matrix-display-modul (MAX7219 8x8 LED Dot Matrix Display Module, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-QDM9n2Ah6rUB89UXRdF8",
+   "reason": "duplicate of gorobo-44 (Arduino Uno SMD R3 Compaitable, Rs.209)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-QeOWZxKKTjVZb1fMeneg",
+   "reason": "duplicate of om-UdNApluvAip8QsovPzKf (Raspberry Pi Pico W Wireless Microcontroller Board (RP2040), Rs.590)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-qsKacNfzzdeBVpEXHZGo",
+   "reason": "duplicate of rc-xl6009-boost-module (XL6009 Boost Module, Rs.63)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-qUX4sGPqXi3sdjNNrGNz",
+   "reason": "duplicate of om-et3HAkxEnGghJs2W0gHi (ESP32-Expansion Board-30P, Rs.150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-rZjMyNslfI7EF5y9DmyU",
+   "reason": "duplicate of om-2hAP2DhCa3Ro85EK3Oyc (DHT22 Chip, Rs.150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-sdfEojmds402cmov1tug",
+   "reason": "duplicate of om-et3HAkxEnGghJs2W0gHi (ESP32-Expansion Board-30P, Rs.150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-t6v8XT0Osr6zeEJ3uNMx",
+   "reason": "duplicate of om-dTs7NLKq1roQc7ZwEA9i (TP4056-C Type Module, Rs.25)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-thSzXsu9N5JRb33JDdXm",
+   "reason": "duplicate of rc-lm358 (LM358, Rs.11)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-TINCLmKBzuY4IqsWNQ8g",
+   "reason": "duplicate of om-JLCrntOXZ4xzX0wBiXtr (Mega 2560, Rs.1,035)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-TJdLE4hvaEo512vnecMv",
+   "reason": "duplicate of om-eG0MIVHjDQ4rXyLtQ44B (Uln2003-Utc, Rs.28)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-VREPjZ7mCyeth9FmUjzo",
+   "reason": "duplicate of om-FdiV8CNVWtKHP1bHLfD0 (Hte Motor-12V-300Rpm, Rs.130)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-WEcJ3A4DtmjQLsqDL3hb",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-X8flfvoG0NpOp95Wr4Yy",
+   "reason": "duplicate of rc-l293d-motor-driver-ic (L293D Motor Driver IC, Rs.26)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-XjevnuKzbZrBcajQfUHw",
+   "reason": "duplicate of rc-ethernet-lan-module-enc28j60 (Ethernet LAN Module ENC28J60, Rs.336)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-yAqzShUj8HZlAJT1pJW8",
+   "reason": "duplicate of rc-l293d-motor-driver-ic (L293D Motor Driver IC, Rs.26)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-YCZUBNo6gvuPqoOZqgRo",
+   "reason": "duplicate of rc-xt60-connector-male-female-pair (XT60 Connector Male Female Pair, Rs.29)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "om-zeqOAkoT3U6EscRJ0gPZ",
+   "reason": "duplicate of om-O3jxYr5tDG0fllSNBPkj (ESP32- Chip Org, Rs.282)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-100rpm-12v-dc-motor",
+   "reason": "duplicate of om-7JRTORUKUqO6NihpkJuF (Motor-12V-100Rpm, Rs.130)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-11-1v-2200mah-li-ion-battery-305",
+   "reason": "duplicate of rc-11-1v-2200mah-li-ion-pack (11.1V 2200mAh Li-ion Pack, Rs.512)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-300mm-micro-bit-usb-2-0-type-a-to-micro",
+   "reason": "duplicate of rc-micro-bit-usb-2-0-micro-b-cable-300mm-hi (Micro:bit USB 2.0 Micro B Cable 300mm High-Speed Data Cable , Rs.172)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-3m-usb-to-micro-usb-cable-black",
+   "reason": "duplicate of gorobo-30 (Micro USB type B cable for esp32, Rs.95)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-40x2-pin-2-54mm-pitch-male-berg-strip",
+   "reason": "duplicate of rc-40x1-pin-2-54mm-pitch-male-berg-strip (40x1 Pin 2.54mm Pitch Male Berg Strip, Rs.6)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-65mm-tt-bo-motor-robot-rubber-wheel",
+   "reason": "duplicate of rc-65mm-rubber-wheel-for-bo-motor (65mm Rubber Wheel for BO Motor, Rs.25)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-1-27mm-pitch-sht41-temperature-hum",
+   "reason": "duplicate of rc-7semi-sht40-temperature-humidity-sensor-3 (7Semi SHT40 Temperature & Humidity Sensor Breakout Board wit, Rs.164)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-bme680-temperature-humidity-pressu",
+   "reason": "duplicate of rc-bme680-digital-humidity-temperature-pres (BME680 Digital Humidity Temperature Pressure High Altitude S, Rs.829)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-bme688-environmental-sensor-breako",
+   "reason": "duplicate of rc-smartelex-bme688-environmental-sensor-br (SmartElex BME688 Environmental Sensor Breakout Board Measure, Rs.988)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-bme688-environmental-sensor-nano-b",
+   "reason": "duplicate of rc-7semi-sht40-temperature-humidity-sensor (7Semi SHT40 Temperature & Humidity Sensor Nano Breakout 2.54, Rs.170)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-bme688-environmental-sensor-probe",
+   "reason": "duplicate of rc-7semi-bme688-environmental-sensor-probe-2 (7Semi BME688 Environmental Sensor Probe with Gas, Pressure, , Rs.1,615)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-bme690-i2c-2-54mm-digital-sensor-n",
+   "reason": "duplicate of rc-7semi-sht40-temperature-humidity-sensor (7Semi SHT40 Temperature & Humidity Sensor Nano Breakout 2.54, Rs.170)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-ch343-usb-c-to-uart-board-high-spe",
+   "reason": "duplicate of rc-7semi-ch343-usb-a-to-uart-serial-convert (7Semi CH343 USB-A to UART Serial Converter Module, Rs.185)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-esp32-devkit-d-esp32-wifi-ble-deve",
+   "reason": "duplicate of rc-7semi-esp32-devkit-e-esp32-wifi-ble-deve (7Semi ESP32-DEVKIT-E – ESP32 WiFi BLE Development Board with, Rs.686)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-esp32-devkit-e-n16-wifi-ble-develo",
+   "reason": "duplicate of rc-7semi-esp32-devkit-e-esp32-wifi-ble-deve (7Semi ESP32-DEVKIT-E – ESP32 WiFi BLE Development Board with, Rs.686)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-esp32-devkit-ie-esp32-development",
+   "reason": "duplicate of rc-7semi-esp32-devkit-e-esp32-wifi-ble-deve (7Semi ESP32-DEVKIT-E – ESP32 WiFi BLE Development Board with, Rs.686)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-esp32-devkitc-esp32-wrover-wi-fi-b",
+   "reason": "duplicate of rc-7semi-esp32-devkitc-esp32-wroom-wi-fi-bt (7Semi ESP32-DevKitC ESP32-WROOM Wi-Fi & BT/Bluetooth LE Deve, Rs.690)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-ft232-usb-c-to-uart-ttl-communicat",
+   "reason": "duplicate of rc-7semi-compact-ft232-usb-c-uart-ttl-commu (7Semi Compact FT232 USB-C UART (TTL) Communication Module, Rs.488)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-ild213t-opto-isolator-breakout-mod",
+   "reason": "duplicate of rc-smartelex-ild213t-opto-isolator-breakout (SmartElex ILD213T Opto-isolator Breakout Board, Rs.111)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-max17048-lipoly-liion-battery-fuel",
+   "reason": "duplicate of rc-max17048-li-poly-li-ion-fuel-gauge-break (MAX17048 Li-Poly Li-Ion Fuel Gauge Breakout Board Mini - 7Se, Rs.372)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-pt100-rtd-3-wire-temperature-senso",
+   "reason": "duplicate of rc-7semi-pt100-rtd-temperature-sensor-probe (7SEMI PT100 RTD Temperature Sensor Probe 2-wire 1m -70~300C, Rs.420)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-pt1000-rtd-2-wire-temperature-sens",
+   "reason": "duplicate of rc-7semi-max31865-pt1000-rtd-3-wire-tempera (7Semi MAX31865 PT1000 RTD 3-Wire Temperature Sensor Amplifie, Rs.494)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp40-voc-air-quality-sensor-break",
+   "reason": "duplicate of rc-7semi-i2c-qwiic-sht40-temperature-humidi (7Semi I2C Qwiic SHT40 Temperature & Humidity Sensor mini–Bre, Rs.167)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp40-voc-air-quality-sensor-probe",
+   "reason": "duplicate of rc-sht40-i2c-humidity-and-temperature-senso (SHT40 I2C Humidity and Temperature Sensor Probe (Plastic) -7, Rs.692)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp40-voc-sensor-breakout-board-1",
+   "reason": "duplicate of rc-7semi-sht40-temperature-humidity-sensor-3 (7Semi SHT40 Temperature & Humidity Sensor Breakout Board wit, Rs.164)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp40-voc-sensor-breakout-for-indo",
+   "reason": "duplicate of rc-7semi-i2c-qwiic-sht40-temperature-humidi (7Semi I2C Qwiic SHT40 Temperature & Humidity Sensor mini–Bre, Rs.167)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp40-voc-sensor-breakout-for-indo-2",
+   "reason": "duplicate of rc-7semi-sht41-temperature-humidity-sensor-2 (7Semi SHT41 Temperature Humidity Sensor Breakout Module 2.54, Rs.248)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp41-1-27mm-pitch-voc-and-nox-sen",
+   "reason": "duplicate of rc-7semi-sht40-temperature-humidity-sensor-3 (7Semi SHT40 Temperature & Humidity Sensor Breakout Board wit, Rs.164)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sgp41-voc-sensor-breakout-board-fo",
+   "reason": "duplicate of rc-7semi-i2c-qwiic-sht40-temperature-humidi (7Semi I2C Qwiic SHT40 Temperature & Humidity Sensor mini–Bre, Rs.167)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sht20-mrs-type-i2c-humidity-and-te",
+   "reason": "duplicate of rc-sht20-i2c-humidity-and-temperature-senso (SHT20 I2C Humidity and Temperature Sensor Probe (Plastic) -7, Rs.723)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sht40-temperature-humidity-sensor-2",
+   "reason": "duplicate of rc-7semi-i2c-qwiic-sht40-temperature-humidi (7Semi I2C Qwiic SHT40 Temperature & Humidity Sensor mini–Bre, Rs.167)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-sht41-temperature-humidity-sensor-3",
+   "reason": "duplicate of rc-7semi-i2c-qwiic-sht40-temperature-humidi (7Semi I2C Qwiic SHT40 Temperature & Humidity Sensor mini–Bre, Rs.167)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-7semi-tb6612fng-motor-driver-breakout-bo",
+   "reason": "duplicate of rc-tb6612fng-dual-dc-motor-driver (TB6612FNG Dual DC Motor Driver, Rs.131)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-9-0-9-500ma-transformer",
+   "reason": "duplicate of rc-12-0-12-transformer-500ma (12-0-12 Transformer-500mA, Rs.115)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-a2212-1000kv-bldc-motor-for-rc-drones-an",
+   "reason": "duplicate of om-b1hLYWT4Qo7Cw2m4z0v1 (A2212 1000KV Brushless BLDC Outrunner Motor for Drones, Rs.411)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-a2212-1400kv-bldc-brushless-motor",
+   "reason": "duplicate of rc-a2212-1400kv-brushless-motor (A2212 1400KV Brushless Motor, Rs.429)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-a2212-1400kv-bldc-motor-and-simonk-30a-e",
+   "reason": "duplicate of rc-a2212-1400kv-bldc-motor-and-simonk-30a-e-2 (A2212 1400KV BLDC Motor and Simonk 30A ESC with 1045 Propell, Rs.804)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-acebott-esp32-smart-farm-iot-starter-kit",
+   "reason": "duplicate of rc-acebott-qe001-esp32-smart-home-iot-start (ACEBOTT QE001 ESP32 Smart Home IoT Starter Kit with ArduinoI, Rs.5,908)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-mega-2560-atmel-r3-compatible-bo",
+   "reason": "duplicate of om-JLCrntOXZ4xzX0wBiXtr (Mega 2560, Rs.1,035)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-mega-2560-pro-atmega2560-compati",
+   "reason": "duplicate of om-JLCrntOXZ4xzX0wBiXtr (Mega 2560, Rs.1,035)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-mega-2560-wifi-r3-atmega2560-nod",
+   "reason": "duplicate of om-JLCrntOXZ4xzX0wBiXtr (Mega 2560, Rs.1,035)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-micro-with-headers-a000053",
+   "reason": "duplicate of om-sYVY00NbpeE0mG4omXhk (Arduino Pro Micro-C Type, Rs.399)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-nano-every-with-headers-abx00033",
+   "reason": "duplicate of rc-arduino-nano-every-without-headers-abx00 (Arduino Nano Every without Headers - ABX00028, Rs.1,159)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-nano-original-a000005",
+   "reason": "duplicate of rc-arduino-nano-r3-development-board-compat (Arduino Nano R3 Development Board Compatible, Rs.245)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-uno-r3-board-compatible",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-uno-r3-board-transparent-acrylic",
+   "reason": "duplicate of rc-arduino-uno-r3-transparent-plastic-case (Arduino UNO R3 Transparent Plastic Case, Rs.37)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-uno-r3-original",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-arduino-uno-r3-smd-atmega328p-compatible",
+   "reason": "duplicate of gorobo-44 (Arduino Uno SMD R3 Compaitable, Rs.209)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-asair-am2302-digital-temperature-humidit",
+   "reason": "duplicate of rc-dht22-humidity-and-temperature-sensor-mo (DHT22 Humidity and Temperature Sensor Module (AM2302), Rs.104)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-atmega16-324",
+   "reason": "duplicate of om-JImIPFaL16jcDWTE5gnb (ATmega16, Rs.160)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-10amp-5v-30v-dual-channel-dc-moto",
+   "reason": "duplicate of rc-cytron-10amp-5v-30v-dc-motor-driver (Cytron 10Amp 5V-30V DC Motor Driver, Rs.1,299)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-10amp-7v-30v-dual-channel-dc-moto",
+   "reason": "duplicate of rc-cytron-10amp-7v-30v-switch-control-poten (Cytron 10Amp 7V-30V Switch Control Potentiometer with DC Mot, Rs.1,363)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-maker-uno-plus-arduino-compatible",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-maker-uno-rp2040-development-boar",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-maker-uno-x-arduino-compatible-de",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-motion-bit-robotics-expansion-boa",
+   "reason": "duplicate of rc-cytron-reka-bit-expansion-board-for-robo (Cytron REKA:BIT Expansion Board for Robotics (without micro:, Rs.2,057)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-cytron-uno-arduino-uno-compatible-board",
+   "reason": "duplicate of rc-arduino-uno-r3-ch340g-development-compat (Arduino Uno R3 CH340G Development compatible Board with Micr, Rs.293)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-dfrobot-firebeetle-2-esp32-e-iot-microco",
+   "reason": "duplicate of rc-dfrobot-firebeetle-2-esp32-c6-iot-develo (DFRobot FireBeetle 2 ESP32 C6 IoT Development Board - Suppor, Rs.979)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-dht11-humidity-and-temperature-sensor",
+   "reason": "duplicate of rc-dht11-humidity-temperature-sensor-module (DHT11 Humidity Temperature Sensor Module, Rs.51)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-dht11-humidity-and-temperature-sensor-mo",
+   "reason": "duplicate of rc-dht11-humidity-temperature-sensor-module (DHT11 Humidity Temperature Sensor Module, Rs.51)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-dht22-temperature-sensor",
+   "reason": "duplicate of rc-dht22-humidity-and-temperature-sensor-mo (DHT22 Humidity and Temperature Sensor Module (AM2302), Rs.104)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-dm002-fpv-rc-diy-quadcopter-kit-with-man",
+   "reason": "duplicate of rc-dm002-diy-quadcopter-kit (DM002 DIY Quadcopter Kit, Rs.2,536)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-ds1307-real-time-clock-module",
+   "reason": "duplicate of rc-ds1307-rtc-ic-real-time-clock (DS1307 RTC IC (Real Time Clock), Rs.41)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-ds18b20-waterproof-temperature-sensor-pr",
+   "reason": "duplicate of rc-ds18b20-waterproof-digital-temperature-s (DS18B20 Waterproof Digital Temperature Sensor Probe, Rs.62)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-emax-mt2213-935kv-brushless-motor-with-1",
+   "reason": "duplicate of rc-emax-mt2213-935kv-motor-1045-prop-pair (EMAX MT2213 935KV Motor + 1045 Prop (Pair), Rs.1,489)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-emax-nano-series-3s-4s-v2-active-braking",
+   "reason": "duplicate of rc-emax-nano-12a-esc-3s-4s (EMAX Nano 12A ESC 3S-4S, Rs.879)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-enc28j60-ethernet-lan-module",
+   "reason": "duplicate of rc-ethernet-lan-module-enc28j60 (Ethernet LAN Module ENC28J60, Rs.336)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp-01s-dht11-temperature-humidity-senso",
+   "reason": "duplicate of rc-dht11-humidity-temperature-sensor-module (DHT11 Humidity Temperature Sensor Module, Rs.51)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp01-esp8266-wireless-transceiver-modul",
+   "reason": "duplicate of rc-esp12e-esp8266-wireless-transceiver-modu (ESP12E ESP8266 Wireless Transceiver Module, Rs.135)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp32-38-pin-wifi-bluetooth-nodemcu-deve",
+   "reason": "duplicate of rc-esp32-nodemcu-30-pin-wifi-bluetooth-deve (ESP32 NodeMCU 30-Pin WiFi Bluetooth Development Board CP2102, Rs.420)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp32-c6-wroom-1-n8-development-board-wi",
+   "reason": "duplicate of om-O3jxYr5tDG0fllSNBPkj (ESP32- Chip Org, Rs.282)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp32-cam-mb-wifi-bluetooth-development",
+   "reason": "duplicate of gorobo-97 (ESP32-CAM WiFi Bluetooth Module with OV2640 2MP Camera, Rs.632)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-esp32-wroom-chip",
+   "reason": "duplicate of om-O3jxYr5tDG0fllSNBPkj (ESP32- Chip Org, Rs.282)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-flexible-led-filament-24v-1200mm-2200k",
+   "reason": "duplicate of rc-flexible-led-filament-24v-1200mm-blue (Flexible LED Filament (24V 1200mm, Blue), Rs.1,244)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-flexible-led-filament-24v-1200mm-green",
+   "reason": "duplicate of rc-flexible-led-filament-24v-1200mm-blue (Flexible LED Filament (24V 1200mm, Blue), Rs.1,244)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-flexible-led-filament-24v-1200mm-red-344",
+   "reason": "duplicate of rc-flexible-led-filament-24v-1200mm-blue (Flexible LED Filament (24V 1200mm, Blue), Rs.1,244)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-gy-53-vl53l0x-laser-tof-flight-time-rang",
+   "reason": "duplicate of gorobo-294 (VL53L0X Time-of-Flight (ToF) Laser Distance Sensor Module, Rs.180)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-high-quality-gold-plated-xt60-male-femal",
+   "reason": "duplicate of rc-xt60-connector-male-female-pair (XT60 Connector Male Female Pair, Rs.29)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-holybro-micro-m9n-gps-with-case",
+   "reason": "duplicate of rc-holybro-micro-m10-gps-with-case (Holybro Micro M10 GPS With Case, Rs.4,182)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-hqprop-7x3-5x3-light-grey-2cw-2ccw-poly",
+   "reason": "duplicate of rc-hqprop-7x3-5x3-triblade-2cw-2ccw (HQProp 7x3.5x3 Triblade (2CW+2CCW), Rs.341)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-hqprop-7x4x3-light-grey-2cw-2ccw-poly-ca",
+   "reason": "duplicate of rc-hqprop-7x4x3-triblade-2cw-2ccw (HQProp 7x4x3 Triblade (2CW+2CCW), Rs.364)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-l293d-4-channel-dc-motor-driver-module",
+   "reason": "duplicate of rc-l293d-motor-driver-ic (L293D Motor Driver IC, Rs.26)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-lr1302-lorawan-gateway-module-spi-eu868",
+   "reason": "duplicate of rc-lr1302-lorawan-gateway-module-spi-eu868-2 (LR1302 LoRaWAN Gateway Module SPI EU868 SX1302 Long Range Ga, Rs.3,780)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-magjack-rj45-ethernet-connector-breakout",
+   "reason": "duplicate of rc-smartelex-rj45-connector-breakout-board (SmartElex RJ45 Connector Breakout Board, Rs.59)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-micro-bit-usb-c-cable-type-c-to-micro-us",
+   "reason": "duplicate of gorobo-30 (Micro USB type B cable for esp32, Rs.95)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-micro-bit-usb-cable-type-c-to-micro-usb",
+   "reason": "duplicate of gorobo-30 (Micro USB type B cable for esp32, Rs.95)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-micro-hdmi-to-vga-converter-with-audio-c",
+   "reason": "duplicate of rc-hdmi-to-micro-hdmi-cable (HDMI to Micro HDMI Cable, Rs.160)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-mlx90640-ir-thermal-camera-breakout-110",
+   "reason": "duplicate of rc-mlx90640-55-fov-thermal-camera-ir-array (MLX90640 55° FOV Thermal Camera IR Array Breakout Qwiic Comp, Rs.4,447)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-mmwave-c4001-24ghz-human-presence-detect",
+   "reason": "duplicate of rc-seeed-studio-24ghz-mmwave-human-static-p (Seeed Studio 24GHz mmWave Human Static Presence Sensor for X, Rs.678)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-mt2204-2300kv-brushless-motor-black-cw",
+   "reason": "duplicate of rc-mt2204-2300kv-brushless-motor-cw (MT2204 2300KV Brushless Motor (CW), Rs.571)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-mt2204-2300kv-brushless-motor-silver-ccw",
+   "reason": "duplicate of rc-mt2204-2300kv-brushless-motor-ccw (MT2204 2300KV Brushless Motor (CCW), Rs.747)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-neurofly-11-1v-5000mah-3s2p-18650-li-ion",
+   "reason": "duplicate of rc-neurofly-11-1v-5000mah-3s2p-18650-li-ion-2 (NeuroFLY 11.1V 5000mAh 3S2P 18650 Li-ion, Rs.1,590)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-noel-12v-micro-soldering-station",
+   "reason": "duplicate of rc-noel-12v-dc-micro-soldering-iron-pen (Noel 12V DC Micro Soldering Iron Pen, Rs.125)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-noel-soldering-flux-paste-10gm-pack-yell",
+   "reason": "duplicate of rc-noel-solder-paste-flux-10gm-pack-white (Noel Solder Paste (Flux) 10gm Pack - White, Rs.20)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-nvidia-jetson-orin-nano-super-8gb-ram-67",
+   "reason": "duplicate of gorobo-123 (NVIDIA Jetson Orin Super Nano Deployment Kit, Rs.56,150)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-official-arduino-plug-and-make-kit-with",
+   "reason": "duplicate of rc-arduino-uno-robotics-kit-compatible (Arduino UNO Robotics Kit compatible, Rs.650)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-official-arduino-portenta-mid-carrier-de",
+   "reason": "duplicate of rc-official-arduino-portenta-hat-carrier-de (Official Arduino Portenta Hat Carrier Development Board - AS, Rs.4,749)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-official-arduino-portenta-proto-kit-ve-f",
+   "reason": "duplicate of rc-official-arduino-portenta-proto-kit-me-f (Official Arduino Portenta Proto Kit ME for Advanced Prototyp, Rs.28,999)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-official-arduino-uno-q-sbc-4gb-abx00173",
+   "reason": "duplicate of rc-official-arduino-uno-q-sbc-2gb-abx00162 (Official Arduino UNO Q SBC 2GB (ABX00162) AI Development Boa, Rs.6,745)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-official-arduino-uno-r3-smd-microcontrol",
+   "reason": "duplicate of gorobo-44 (Arduino Uno SMD R3 Compaitable, Rs.209)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-original-arduino-micro-without-headers-1",
+   "reason": "duplicate of om-sYVY00NbpeE0mG4omXhk (Arduino Pro Micro-C Type, Rs.399)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-pt100-rtd-3-wire-temperature-sensor-prob",
+   "reason": "duplicate of rc-7semi-pt100-rtd-temperature-sensor-probe (7SEMI PT100 RTD Temperature Sensor Probe 2-wire 1m -70~300C, Rs.420)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-radiolink-r12dse-12-channel-receiver-wit",
+   "reason": "duplicate of rc-radiolink-r12dse-12-channel-receiver (Radiolink R12DSE 12-Channel Receiver, Rs.2,505)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-raspberry-pi-pico",
+   "reason": "duplicate of om-UdNApluvAip8QsovPzKf (Raspberry Pi Pico W Wireless Microcontroller Board (RP2040), Rs.590)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-raspberry-pi-pico-h-pico-with-headers-so",
+   "reason": "duplicate of om-1m9X7ohdGBwt1zta4UVo (Raspberry Pi Pico H Microcontroller with Pre-Soldered Header, Rs.450)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-raspberry-pi-pico-w",
+   "reason": "duplicate of om-UdNApluvAip8QsovPzKf (Raspberry Pi Pico W Wireless Microcontroller Board (RP2040), Rs.590)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-recomputer-j3011-edge-ai-computer-with-n",
+   "reason": "duplicate of rc-recomputer-j3010-edge-ai-computer-with-n (reComputer J3010 Edge AI Computer with NVIDIA Jetson Orinâ„¢, Rs.88,249)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-recomputer-j401-carrier-board-for-jetson",
+   "reason": "duplicate of rc-seeed-studio-recomputer-j101-carrier-boa (Seeed Studio reComputer J101 Carrier Board for NVIDIA Jetson, Rs.6,849)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-recomputer-j401-open-source-carrier-boar",
+   "reason": "duplicate of rc-seeed-studio-recomputer-j101-carrier-boa (Seeed Studio reComputer J101 Carrier Board for NVIDIA Jetson, Rs.6,849)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-recomputer-j4012b-edge-ai-computer-power",
+   "reason": "duplicate of rc-recomputer-j4012-edge-ai-device-with-nvi (reComputer J4012-Edge AI Device with NVIDIA Jetson Orin™ NX , Rs.191,499)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-sandisk-extreme-128gb-a2-micro-sdxc-memo",
+   "reason": "duplicate of rc-sandisk-128-gb-micro-sdxc-memory-card (SanDisk 128 GB Micro SDXC Memory Card, Rs.2,725)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-scd40-i2c-co-temperature-humidity-sensor",
+   "reason": "duplicate of rc-7semi-scd40-co2-temperature-humidity-sen (7Semi SCD40 CO2 Temperature Humidity Sensor Breakout Mini Mo, Rs.2,566)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-scd41-high-accuracy-co2-temperature-and",
+   "reason": "duplicate of rc-7semi-scd41-co2-mini-temperature-and-hum (7Semi SCD41 CO2 Mini Temperature and Humidity Sensor Breakou, Rs.3,121)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-seeed-studio-xiao-nrf52840-module-wio-sx",
+   "reason": "duplicate of rc-seeed-studio-xiao-esp32s3-wio-sx1262-kit (Seeed Studio XIAO ESP32S3 & Wio-SX1262 Kit for Meshtastic & , Rs.1,625)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-sht40-temperature-and-humidity-probe-sen",
+   "reason": "duplicate of rc-sht40-i2c-humidity-and-temperature-senso (SHT40 I2C Humidity and Temperature Sensor Probe (Plastic) -7, Rs.692)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-4-bit-bidirectional-voltage-le",
+   "reason": "duplicate of rc-7semi-bidirectional-voltage-level-transl (7Semi Bidirectional Voltage Level Translator Breakout TXB010, Rs.119)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-acs723-current-sensor-breakout-2",
+   "reason": "duplicate of rc-smartelex-acs723-current-sensor-breakout (SmartElex ACS723 Current Sensor Breakout Board, Rs.508)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-cp2102-type-c-usb-to-uart-ttl",
+   "reason": "duplicate of rc-7semi-cp2102-usb-to-uart-ttl-converter-c (7Semi CP2102 USB to UART TTL Converter Communication Breakou, Rs.375)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-esp32-wroom-32d-n8-wifi-ble-de",
+   "reason": "duplicate of rc-7semi-esp32-devkit-e-esp32-wifi-ble-deve (7Semi ESP32-DEVKIT-E – ESP32 WiFi BLE Development Board with, Rs.686)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-esp32-wroom-c-development-boar",
+   "reason": "duplicate of rc-7semi-esp32-devkit-e-esp32-wifi-ble-deve (7Semi ESP32-DEVKIT-E – ESP32 WiFi BLE Development Board with, Rs.686)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-ft232-type-c-usb-to-uart-ttl-c",
+   "reason": "duplicate of rc-7semi-compact-ft232-usb-c-uart-ttl-commu (7Semi Compact FT232 USB-C UART (TTL) Communication Module, Rs.488)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-ft232rl-usb-to-ttl-converter-h",
+   "reason": "duplicate of gorobo-229 (FT232RL to UART TTL Converter, Rs.170)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-lora-module-ra-02-sx1278-433mh",
+   "reason": "duplicate of gorobo-284 (SX1278 LoRa Module RA02 433MHZ Wireless Spread Spectrum Tran, Rs.550)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-rj45-magjack-connector-breakou",
+   "reason": "duplicate of rc-smartelex-rj45-connector-breakout-board (SmartElex RJ45 Connector Breakout Board, Rs.59)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-spi-or-i2c-bmp280-barometric-p",
+   "reason": "duplicate of gorobo-208 (BMP280 Temperature and Pressure Sensor – Digital Barometric , Rs.115)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-smartelex-usb-to-rs-485-converter-module",
+   "reason": "duplicate of gorobo-229 (FT232RL to UART TTL Converter, Rs.170)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-stepper-motor-28ybj-48-with-uln2003-driv",
+   "reason": "duplicate of rc-uln2003-stepper-motor-driver-module (ULN2003 Stepper Motor Driver Module, Rs.48)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-tcrt5000-ir-sensor-module",
+   "reason": "duplicate of rc-ky033-tcrt5000-sensor (KY033 TCRT5000 Sensor, Rs.41)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-towerpro-sg90-9g-micro-servo-motor-180-f",
+   "reason": "duplicate of om-PaEEV335CV2SpxU9j0vt (TowerPro SG90 9g Micro Servo Motor (180° Rotation), Rs.80)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-tube-type-inductive-proximity-sensor-det",
+   "reason": "duplicate of rc-lj12a3-4-z-by-pnp-dc-6-36v-4mm-tube-type (LJ12A3-4-Z/BY PNP DC 6-36V 4mm Tube Type Inductive Proximity, Rs.148)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-waveshare-industrial-isolated-rs232-rs48",
+   "reason": "duplicate of rc-waveshare-industrial-rs485-to-rj45-ether (Waveshare Industrial RS485 to RJ45 Ethernet Serial Server wi, Rs.2,279)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-waveshare-industrial-rs232-rs485-rs422-t",
+   "reason": "duplicate of rc-waveshare-industrial-grade-usb-to-rs485 (Waveshare Industrial Grade USB to RS485/RS422 Isolated Conve, Rs.1,699)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-waveshare-industrial-serial-server-rs232",
+   "reason": "duplicate of rc-waveshare-industrial-rs485-to-rj45-ether (Waveshare Industrial RS485 to RJ45 Ethernet Serial Server wi, Rs.2,279)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-waveshare-jetson-orin-nano-nx-developmen",
+   "reason": "duplicate of rc-waveshare-official-heatsink-for-jetson-n (Waveshare Official Heatsink for Jetson Nano, Rs.704)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-waveshare-jetson-orin-nano-orin-nx-dual",
+   "reason": "duplicate of rc-waveshare-official-heatsink-for-jetson-n (Waveshare Official Heatsink for Jetson Nano, Rs.704)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "rc-xh-m120-pam8610-amplifier-board",
+   "reason": "duplicate of rc-pam8610-digital-amplifier-board (PAM8610 Digital Amplifier Board, Rs.112)",
+   "date": "2026-10-10",
+   "auto": true
+  },
+  {
+   "id": "gorobo-95",
+   "reason": "duplicate of owner-esp32-nodemcu-38pin-cp2102 (same ESP32-WROOM DevKit V1 30-pin board, Rs.400). Kept the owner-added record: it has a real product photo, the correct 'Development Boards & Microcontrollers' category, and the name customers search for. This listing was filed under 'Kits & Combos'.",
+   "date": "2026-10-17",
+   "auto": false
+  },
+  {
+   "id": "gorobo-96",
+   "reason": "duplicate of owner-esp32-nodemcu-38pin-cp2102 (the single ESP32 DevKit V1, Rs.440) - ESP32 WROOM NodeMCU 38 Pin (Rs.345) - same 38-pin WROOM DevKit V1",
+   "date": "2026-10-17",
+   "auto": false
+  },
+  {
+   "id": "om-qOvDZr1HtztWacJEEx9y",
+   "reason": "duplicate of owner-esp32-nodemcu-38pin-cp2102 (the single ESP32 DevKit V1, Rs.440) - Esp32Wroom32 (38Pins) B Type (Rs.405) - same 38-pin WROOM DevKit V1",
+   "date": "2026-10-17",
+   "auto": false
+  },
+  {
+   "id": "om-xWwzeW6BnIZLLFpvLIF4",
+   "reason": "duplicate of owner-esp32-nodemcu-38pin-cp2102 (the single ESP32 DevKit V1, Rs.440) - Esp32Wroom32 (30Pins) B Type (Rs.330) - same DevKit V1 board",
+   "date": "2026-10-17",
+   "auto": false
+  },
+  {
+   "id": "rc-smartelex-esp32-wroom-32e-devkit-with-he",
+   "reason": "duplicate of owner-esp32-nodemcu-38pin-cp2102 (the single ESP32 DevKit V1, Rs.440) - SmartElex ESP32-WROOM-32E DevKit (Rs.849) - same WROOM DevKit V1",
+   "date": "2026-10-17",
+   "auto": false
+  }
+ ]
+}

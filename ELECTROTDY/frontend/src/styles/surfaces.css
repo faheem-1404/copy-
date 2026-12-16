@@ -1,0 +1,6718 @@
+/* ==========================================================================
+   ELECTRODY — ROYAL VIOLET LUXURY
+   The surface layer. Loaded after tokens.css and App.css, so it owns the
+   appearance of every shared component.
+
+   Section rhythm down the page, which is what stops a long catalogue from
+   reading as one tiled surface:
+
+     announcement   royal violet      ── the first violet the eye meets
+     header         near-black        ── weight, authority, search contrast
+     hero           royal violet      ── the signature statement
+     categories     soft white        ── breathing room
+     catalogue      soft white ground ── the shop: dense, readable, white cards
+     promo band     near-black        ── recovery beat, restores authority
+     footer         near-black        ── close on the dark
+
+   Violet is ~35% of that. White is spent on the catalogue and product imagery
+   only, because that is where neutral ground is functionally required.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SHELL & PAGE GROUND
+   ========================================================================== */
+
+.store-container,
+.bom-page-wrapper {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* The app shell is the page, not a column. Capping it at --shell-max and
+   centring it left soft-white gutters either side of every full-bleed band
+   (black header, violet hero, black trust strip) on wide screens. Width
+   capping belongs to the content wrappers above; the shell just pads. */
+.app-container {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--shell-pad);
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient depth. One restrained violet wash and a faint grid, both fixed so
+   they never scroll as visible objects — the previous version had them as
+   large floating shapes, which read as decoration rather than atmosphere. */
+.ambient-glow-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 620px at 78% -8%, var(--hero-glow-1), transparent 62%),
+    radial-gradient(900px 520px at 6% 4%, var(--hero-glow-2), transparent 60%);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, var(--hero-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-color) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+}
+
+/* ==========================================================================
+   2. ANNOUNCEMENT BAR — royal violet
+   ========================================================================== */
+
+.top-announcement-strip,
+.announcement-left,
+.announcement-right {
+  background: var(--bg-brand);
+}
+
+.top-announcement-strip {
+  background: linear-gradient(90deg, var(--royal) 0%, #6A28C4 50%, var(--royal) 100%);
+  color: var(--text-on-brand);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  z-index: var(--z-header);
+}
+
+.announcement-inner,
+.bom-top-inner {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: 0.375rem var(--shell-pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-4);
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  /* The legacy rule sets flex-wrap:wrap, which split the bar across two rows
+     with the delivery promise orphaned on its own line. This is one bar of
+     information: it stays on one line and scrolls if it has to. */
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.announcement-inner::-webkit-scrollbar,
+.bom-top-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-on-brand-soft);
+  white-space: nowrap;
+  font-size: var(--fs-2xs);
+}
+
+.announcement-right {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+}
+
+.announcement-text {
+  color: var(--text-on-brand-soft);
+}
+
+/* ── The strip, laid out as discrete pills ────────────────────────────────
+   Each item is an independent, unsplittable unit. That is the whole fix for
+   the bar that used to run one long line: flex allowed the right-hand group to
+   shrink, which broke the WhatsApp number at whatever character it landed on
+   ("+91 88254" / "71588") and pushed it past the container edge.
+
+   - flex: 0 0 auto  → a pill never compresses below its own text
+   - white-space: nowrap + nowrap NBSP in the number → no break opportunity
+   - gap instead of a text "•" → the separator cannot be orphaned on its own */
+.announcement-track {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex: 0 0 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.announcement-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.announcement-pill svg {
+  flex: 0 0 auto;
+}
+
+/* The delivery promise leads, so it gets the solid chip and the rest sit on a
+   quieter wash. Order in the bar now matches order of importance. */
+.announcement-pill--dispatch {
+  background: rgba(0, 0, 0, 0.24);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+/* The seven-hour commitment sits at the same weight as the other informational
+   pills, but is allowed to drop its own chip at phone width - the marquee
+   already carries five items there and a fifth bordered box reads as a wall of
+   badges. */
+@media (max-width: 768px) {
+  .announcement-pill--reach {
+    background: transparent;
+    border-color: transparent;
+    padding-inline: 2px;
+  }
+}
+
+.announcement-dot {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  user-select: none;
+}
+
+/* A phone number is one token: keep it glued and give it tabular figures so it
+   does not shimmer as the marquee moves. */
+.announcement-phone {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.announcement-badge,
+.announcement-community-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--r-full);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.01em;
+}
+
+/* The two chips that previously glowed green/cyan now read as the one
+   promoted action on the bar, which is what they are. */
+.announcement-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.announcement-community-link {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  text-decoration: none;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.announcement-community-link:hover {
+  background: rgba(0, 0, 0, 0.34);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.announcement-community-link:focus-visible,
+.announcement-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.announcement-link {
+  color: #fff;
+  text-decoration: none;
+  border-color: rgba(255, 255, 255, 0.34);
+  font-weight: 600;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.announcement-link:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: #fff;
+}
+
+.announcement-separator,
+.ticker-sep {
+  color: rgba(255, 255, 255, 0.74);
+  opacity: 1;
+  user-select: none;
+}
+
+/* ==========================================================================
+   3. HEADER — near-black
+   ========================================================================== */
+
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: var(--bg-chrome);
+  /* The header renders inside .app-container, which pads every side. Cancel
+     that padding so the violet announcement bar and the black nav run the
+     full width of the page rather than floating as an inset panel. The inner
+     .store-container keeps its own padding, so the content stays aligned. */
+  margin-inline: calc(-1 * var(--shell-pad));
+  border-bottom: 1px solid var(--line-dark);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), var(--sh-md);
+  transition: box-shadow var(--t-base);
+}
+
+/* A hairline of brand violet along the bottom edge. At 1px it registers as
+   craft rather than as a coloured bar. */
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.55), transparent);
+}
+
+.header-inner {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  /* Tight enough that the logo, search and actions read as one bar rather
+     than two stacked shelves, with the controls still a comfortable target. */
+  padding: var(--sp-2) var(--shell-pad);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-icon-box {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  background: linear-gradient(145deg, var(--vivid), var(--royal));
+  color: #fff;
+  box-shadow: var(--sh-vivid);
+  flex-shrink: 0;
+}
+
+/* The ZyphraVision mark is a black tile with a white coin in it, so it cannot
+   sit on the violet chip the generic glyph used - the tile reads as a hole and
+   the coin fights the gradient. White ground instead, with the violet kept only
+   as a hairline so the header does not lose its accent. */
+.brand-icon-box--mark {
+  background: #fff;
+  padding: 4px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    var(--sh-vivid);
+}
+
+.brand-mark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+}
+
+.brand-accent {
+  color: var(--violet-300);
+}
+
+.brand-sub {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--on-dark-mute);
+  margin-top: 2px;
+}
+
+/* ── Search: the one bright element in the black bar, so it reads as the
+      primary action the moment the page loads ───────────────────────────── */
+
+.header-search-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 760px;
+}
+
+.header-search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 42px;
+  /* padding: 0, not padding-inline. App.css still sets `padding: 0.45rem 1rem`
+     on this element and only the inline half was being reset, so the box kept
+     7.2px of vertical padding inside a fixed 38px height: a 21.6px content box
+     holding a 22px pill. The pill was taller than the row it sat in and, with
+     no overflow guard, painted straight over the rounded edge. */
+  padding: 0 var(--sp-4);
+  min-width: 0;
+  background: var(--pure-white);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
+  transition: box-shadow var(--t-base), border-color var(--t-base);
+}
+
+.header-search-box.is-active,
+.header-search-box:focus-within {
+  border-color: var(--vivid);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25), var(--sh-md);
+  /* The earlier rule set `background: var(--bg-surface)` on focus, intending a
+     subtle lift. --bg-surface is white in the light theme - where the pill
+     already was, so it looked like nothing - but near-black in the dark theme,
+     where it repainted the white pill black the instant it was clicked. The
+     query went from near-black-on-white to invisible-on-black. The pill stays
+     white in both themes; only the ring changes. */
+  background: var(--pure-white);
+}
+
+/* The query itself is brand violet, not the near-black body colour. On a white
+   pill the old value rendered as an anonymous grey smudge that read as if the
+   field were empty - the one string the visitor typed had the least presence on
+   the page. violet-600 keeps AA contrast on white. */
+.header-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--violet-600);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.header-search-input::placeholder {
+  color: var(--grey-400);
+  font-weight: 400;
+}
+
+.header-search-input::selection {
+  background: var(--violet-200);
+  color: var(--violet-900);
+}
+
+/* The autocomplete (Chrome/Safari) paints its own box on the caret line; without
+   this the selected text flashes white-on-white as the query is dragged. */
+.header-search-input::-webkit-autofill,
+.header-search-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--violet-600);
+  -webkit-box-shadow: 0 0 0 1000px var(--pure-white) inset;
+  caret-color: var(--violet-600);
+}
+
+.search-shortcut-pill {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--soft-white);
+  color: var(--grey-500);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  /* Never let the box squeeze the hint. Without this it was the flex item that
+     gave way, and the pill escaped the white rounded rect and painted over the
+     search icon. It is a decoration: the shortcut still works, the hint is just
+     the first thing to go when space is short (see the narrow rules below). */
+  flex: 0 0 auto;
+}
+
+.search-clear-btn {
+  border: 0;
+  background: none;
+  color: var(--grey-500);
+  cursor: pointer;
+  padding: var(--sp-1);
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+}
+
+.search-clear-btn:hover {
+  background: var(--soft-white);
+  color: var(--black);
+}
+
+/* ── Header actions ─────────────────────────────────────────────────────── */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.btn-rfq,
+.btn-bom-tool,
+.btn-login,
+.theme-toggle,
+.btn-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 38px;
+  padding-inline: var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--on-dark);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--t-fast), border-color var(--t-fast),
+    color var(--t-fast), transform var(--t-fast);
+}
+
+/* Discard a detected BOM line.
+   Defined HERE rather than in App.css on purpose: this file is imported after
+   App.css, and its .btn-action-icon rule (color: var(--on-dark)) wins at equal
+   specificity. An App.css-only rule was silently overridden and the X stayed
+   white-on-white - functionally fine, but visually identical to the neutral
+   button beside it.
+
+   This replaced a trash icon carrying class="text-rose", and no bare .text-rose
+   rule existed anywhere in the stylesheets - only .text-rose:hover - so the icon
+   rendered in the same muted grey as the button next to it, which is why the
+   control was so easy to miss in the Actions column. */
+.btn-action-discard {
+  color: var(--rose);
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.38);
+  /* The shared .btn-action-icon rule in this file assumes a text label and
+     applies padding-inline: var(--sp-3). On a 30px icon-only box that left
+     6px of content space, so the 14px X was flex-shrunk to 4px wide and
+     rendered as a dot. Icon-only actions get their padding back. */
+  width: 30px;
+  height: 30px;
+  padding-inline: 0;
+  gap: 0;
+  flex: 0 0 auto;
+}
+.btn-action-discard svg {
+  flex-shrink: 0;
+}
+.btn-action-discard:hover {
+  color: #fff;
+  background: var(--rose);
+  border-color: var(--rose);
+}
+.btn-action-discard:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* The RFQ button carries a text label, so it must size to its content.
+   Forcing it to an icon-sized box let the label overflow the button and
+   paint over the control next to it. */
+.btn-rfq:hover,
+.btn-bom-tool:hover,
+.btn-login:hover,
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--line-dark-strong);
+}
+
+/* The two calls to action get real brand weight. */
+.btn-rfq {
+  background: var(--vivid);
+  border-color: var(--vivid);
+  color: #fff;
+  box-shadow: var(--sh-vivid);
+}
+
+.btn-rfq:hover {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
+}
+
+.btn-bom-tool.active-view {
+  background: rgba(124, 58, 237, 0.22);
+  border-color: rgba(188, 162, 238, 0.5);
+  color: #fff;
+}
+
+.theme-toggle {
+  width: 38px;
+  padding-inline: 0;
+}
+
+/* Focus: one visible, consistent ring on every interactive element. */
+.site-header :focus-visible,
+.catalog-toolbar :focus-visible,
+.pro-card :focus-visible {
+  outline: 2px solid var(--violet-300);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* ── Cart ──────────────────────────────────────────────────────────────── */
+
+.btn-cart-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 38px;
+  padding-inline: var(--sp-3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-md);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.btn-cart-header:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--line-dark-strong);
+}
+
+.cart-icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--violet-300);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  border-radius: var(--r-full);
+  background: var(--vivid);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--bg-chrome);
+}
+
+.cart-header-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.cart-header-sub {
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--on-dark-mute);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cart-header-total {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Mobile: the action row cannot fit a phone, and the bottom nav already
+   carries Store / Search / Cart / BOM / Login. Keep the brand and the cart,
+   drop the rest, and give search its own full-width row. */
+@media (max-width: 860px) {
+  .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    margin-inline: 0 !important;
+  }
+
+  .site-header .store-container {
+    padding-inline: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: var(--sp-2);
+  }
+
+  .store-container .header-inner {
+    padding-inline: 0 !important;
+    width: 100% !important;
+  }
+
+  .header-search-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+  }
+
+  /* The ⌘K hint is a pointer affordance for a keyboard shortcut nobody can
+     reach on a phone, and it was the element escaping the white box once the
+     row got tight. Hide it here; ⌘K and "/" still work. */
+  .search-shortcut-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .btn-bom-tool,
+  .btn-rfq,
+  .btn-login,
+  .theme-toggle {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .btn-cart-header {
+    gap: 0.4rem;
+    padding-inline: 0.55rem;
+  }
+
+  .btn-cart-header .cart-header-sub {
+    display: none;
+  }
+
+  /* On mobile: keep only the Stocked Hardware SKUs count, centered with perfect alignment */
+  .hero-ticker-bar {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    justify-content: center;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .hero-ticker-bar .ticker-sep,
+  .hero-ticker-bar .ticker-item:not(:first-child) {
+    display: none !important;
+  }
+
+  .hero-ticker-bar .ticker-item:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+}
+
+/* ==========================================================================
+   4. HERO — deep royal violet, the signature statement
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  z-index: var(--z-base);
+  /* Top padding is deliberately thin: the black header sits directly above this
+     band, and a full gutter between the two read as a seam. */
+  padding-block: clamp(0.45rem, 0.8vw, 0.7rem) clamp(1rem, 1.5vw, 1.35rem);
+  /* The hero sits inside .app-container, which pads every side. A colour
+     band that stops short of the page edge reads as a panel rather than a
+     section, so cancel the container padding to run it full-bleed. */
+  margin-inline: calc(-1 * var(--shell-pad));
+  background:
+    radial-gradient(1100px 550px at 15% -10%, rgba(167, 139, 250, 0.45), transparent 65%),
+    linear-gradient(165deg, #5d24ad 0%, #4c1d95 50%, #1f0b3d 100%);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 861px) {
+  .hero-section {
+    min-height: calc(100vh - 84px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .hero-section > .store-container {
+    width: 100%;
+  }
+}
+
+/* A single quiet grid, fading out. Reads as engineered, not decorated. */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 20%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 20%, #000, transparent 75%);
+}
+
+.hero-ticker-bar {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  /* The ticker is a caption on the hero, not a section of its own */
+  margin-bottom: 0.25rem;
+  padding-inline: var(--shell-pad);
+}
+
+.hero-banner-grid {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  margin-bottom: 0;
+  padding-inline: var(--shell-pad);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  align-items: stretch;
+}
+
+.hero-panel,
+.hero-main-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.2rem, 1.8vw, 1.65rem) clamp(1.4rem, 2.2vw, 2.15rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(155deg, rgba(124, 58, 237, 0.42) 0%, rgba(88, 28, 135, 0.52) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgba(35, 10, 75, 0.35);
+}
+
+/* Matches the specificity of the legacy `.hero-main-card.centered` rule */
+.hero-main-card.centered {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.hero-main-card.centered .hero-badge-pill {
+  margin-top: auto;
+  margin-bottom: 0.15rem;
+}
+
+.hero-card-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.15rem;
+  width: 100%;
+  padding-top: 0.75rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.hero-meta-chip svg {
+  color: var(--violet-200);
+  flex-shrink: 0;
+}
+
+.hero-eyebrow,
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+.hero-live-dot,
+.ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--violet-200);
+  box-shadow: 0 0 0 3px rgba(188, 162, 238, 0.28);
+  flex-shrink: 0;
+}
+
+.hero-title,
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 3.45vw, 3.55rem);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-tight);
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-headline-line {
+  display: block;
+}
+
+/* Inside the headline the module is a prominent centerpiece between
+   the two lines of the promise. */
+.hero-headline .hero-spread {
+  width: min(255px, 56%);
+  margin: 0.4rem auto;
+  vertical-align: middle;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-headline .hero-spread::before {
+  content: '';
+  position: absolute;
+  inset: -12px -18px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.34), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-spread-img {
+  position: relative;
+  z-index: 1;
+  max-height: 205px;
+  width: auto;
+  max-width: 270px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 32px rgba(124, 58, 237, 0.65)) drop-shadow(0 0 18px rgba(167, 139, 250, 0.55));
+}
+
+.hero-headline-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.2;
+  background: linear-gradient(90deg, #E9DEFF, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #E9DEFF;
+}
+
+.hero-lede,
+.hero-subtext {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 48ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.hero-actions,
+.hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.btn-hero-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 48px;
+  padding-inline: 1.75rem;
+  border-radius: 12px;
+  background: #7C3AED;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.42);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+}
+
+.btn-hero-explore:hover {
+  background: #6D28D9;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.52);
+}
+
+.btn-hero-explore:active {
+  transform: translateY(0);
+}
+
+.btn-hero-bom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 48px;
+  padding-inline: 1.55rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.btn-hero-bom:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ── Spotlight: near-black card on the violet field.
+      The strongest contrast move on the page, and the reason the violet
+      reads as a signature rather than a wash. ───────────────────────────── */
+
+.hero-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem 0.8rem;
+  border-radius: 24px;
+  background: #0d0718;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.hero-spotlight-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -30%;
+  right: -20%;
+  width: 70%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%);
+}
+
+.spotlight-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: 0.2rem;
+}
+
+.spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--violet-300);
+}
+
+.spotlight-stock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.spotlight-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.spotlight-img-wrap {
+  background: var(--pure-white);
+  border-radius: 16px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin: 0.15rem auto 0.35rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.spotlight-sku {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  display: block;
+  margin-bottom: 1px;
+}
+
+.spotlight-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+  font-weight: 800;
+  color: #fff;
+  margin: 1px 0 0.25rem;
+  text-align: center;
+}
+
+.spotlight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 0.35rem;
+  justify-content: center;
+}
+
+.spec-chip,
+.spec-badge-pill {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.spotlight-pricing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.spotlight-price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.spotlight-price-note {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}
+
+.btn-spotlight-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding-inline: 1.05rem;
+  border-radius: 9px;
+  background: #7C3AED;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.btn-spotlight-add:hover {
+  background: #6D28D9;
+  transform: translateY(-1px);
+}
+
+.spotlight-more-title {
+  display: block;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0.15rem 0 0.2rem;
+}
+
+@media (min-width: 861px) {
+  .spotlight-more {
+    margin-top: 0.35rem;
+  }
+
+  .spotlight-more-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .spotlight-more-row .spotlight-mini {
+    padding: 6px !important;
+  }
+
+  .spotlight-more-row .spotlight-mini:nth-child(n+4) {
+    display: none !important;
+  }
+
+  .spotlight-mini-add-btn {
+    display: none !important;
+  }
+
+  .spotlight-mini-img {
+    height: 36px !important;
+  }
+}
+
+.spotlight-bom-cta,
+.spotlight-bom-teaser {
+  position: relative;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotlight-bom-teaser:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.spotlight-bom-teaser .teaser-left-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.spotlight-bom-teaser .teaser-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.spotlight-bom-teaser .teaser-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.spotlight-bom-teaser .teaser-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spotlight-bom-teaser .teaser-title {
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.spotlight-bom-teaser .teaser-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.spotlight-bom-teaser .teaser-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.73rem;
+}
+
+.spotlight-bom-teaser .teaser-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.spotlight-bom-teaser:hover .teaser-cta {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .hero-banner-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  .hero-main-card {
+    justify-content: flex-start;
+  }
+
+  .hero-main-card .hero-headline {
+    margin: var(--sp-4) 0 var(--sp-2);
+  }
+
+  .hero-main-card .hero-subtext {
+    margin-bottom: var(--sp-5);
+  }
+
+  .hero-main-card .hero-badge-pill {
+    max-width: 100%;
+  }
+
+  .btn-hero-explore,
+  .btn-hero-bom {
+    flex: 1 1 auto;
+    padding-inline: var(--sp-4);
+  }
+}
+
+/* ==========================================================================
+   5. DISCOVERY BAND + TRUST STRIP
+   ========================================================================== */
+
+/* The hero's violet ends; the shop begins. Soft white is the reading ground
+   for a dense catalogue, so this is where white is worth spending. */
+.discovery-section {
+  background: var(--bg-main);
+  /* The trust strip is the last thing above the catalogue toolbar and the
+     toolbar is sticky, so they need air to read as two surfaces rather than
+     one strip - but not the full section gap. */
+  padding-bottom: var(--sp-4);
+}
+
+/* App.css left a 2rem bottom margin on this from when it was a white card
+   inside the light section. It stacked with the section's own padding and put
+   a hole between the strip and the catalogue toolbar. */
+.trust-strip {
+  margin-bottom: 0;
+  background: var(--black);
+  color: #fff;
+  border-block: 1px solid var(--line-dark);
+  margin-inline: calc(-1 * var(--shell-pad));
+}
+
+.trust-strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  color: var(--on-dark-soft);
+  font-size: var(--fs-sm);
+}
+
+/* The pillar titles were inheriting body text colour and rendering black on
+   the black strip — only the sub-line was legible. */
+.trust-strip-item strong {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-snug);
+}
+
+.trust-strip-item span {
+  display: block;
+  color: var(--on-dark-mute);
+  font-size: var(--fs-xs);
+  margin-top: 2px;
+}
+
+.trust-strip-item svg {
+  color: var(--violet-300);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   6. CATEGORY GRID — soft white, violet icons
+   ========================================================================== */
+
+.strip-heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-snug);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.strip-subheading {
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  margin: var(--sp-2) 0 0;
+}
+
+/* Section headings that sit inside the violet hero band must invert. Without
+   this they inherit body text colour and become black-on-violet. */
+.hero-section .strip-heading {
+  color: #fff;
+}
+
+.hero-section .strip-subheading {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-section .ticker-item,
+.hero-section .hero-ticker-bar {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Seven domains. Left on auto-fill they landed 5 + 2, and the two orphans under
+   a row of five read as leftovers rather than a set. A fixed four lands 4 + 3,
+   which is the closest even split for the count we actually ship. */
+/* Seven domains, one row. Any count that does not divide the row evenly
+   leaves orphans on a second line (5+2, 4+3), which read as leftovers rather
+   than a set. Seven on one line is the only split that is even. The cards get
+   tighter type and less padding to earn the width rather than shrink the
+   targets past usability. */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+@media (max-width: 1280px) {
+  .category-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .category-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .category-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .category-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The card is .category-feature-card; .cat-card-content is just its text
+   block. Styling both as surfaces produced a box inside a box, which read as
+   a nested panel rather than one tile. */
+.category-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color var(--t-base), box-shadow var(--t-base), transform var(--t-base);
+}
+
+.category-feature-card:hover {
+  border-color: var(--royal-line);
+  box-shadow: var(--sh-md);
+  transform: translateY(-2px);
+}
+
+.category-feature-card.active {
+  border-color: var(--vivid);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16), var(--sh-md);
+}
+
+.cat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.cat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.cat-card-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  background: var(--royal-wash);
+  color: var(--royal);
+  flex-shrink: 0;
+}
+
+.cat-card-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--count-ink);
+}
+
+/* At seven across a card is ~165px wide, so the display size and the two-line
+   clamp are what keep "Displays & Optoelectronics" from wrapping to three lines
+   and throwing the row's baseline out. */
+.cat-card-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cat-card-sub {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cat-card-indicator {
+  color: var(--count-ink);
+  transition: color var(--t-fast), transform var(--t-fast);
+}
+
+.category-feature-card:hover .cat-card-indicator {
+  color: var(--vivid);
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   7. CATALOGUE TOOLBAR
+   ========================================================================== */
+
+.catalog-toolbar {
+  position: sticky;
+  top: calc(var(--site-header-h, 92px) - var(--toolbar-top-offset, 56px));
+  z-index: var(--z-sticky);
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-block: 1px solid var(--line);
+  padding-block: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+
+.toolbar-top-row,
+.toolbar-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.filter-left-group,
+.filter-right-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.category-strip-wrapper {
+  position: relative;
+}
+
+.dev-category-row,
+.category-pill-scroll,
+.dev-subcat-strip {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: var(--sp-1);
+  scroll-snap-type: x proximity;
+}
+
+.dev-category-row::-webkit-scrollbar,
+.category-pill-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pill-btn,
+.pro-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.cat-pill-btn:hover {
+  border-color: var(--royal-line);
+  color: var(--text-primary);
+}
+
+.cat-pill-btn.active,
+.pro-cat-pill.active {
+  background: var(--bg-brand);
+  border-color: var(--bg-brand);
+  color: #fff;
+  box-shadow: var(--sh-vivid);
+}
+
+.cat-pill-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--count-ink);
+}
+
+.cat-pill-btn.active .cat-pill-count {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dev-param-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.dev-param-label {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.dev-param-pills {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.dev-param-pill,
+.dev-subcat-pills .dev-param-pill {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.dev-param-pill:hover {
+  border-color: var(--royal-line);
+}
+
+.dev-param-pill.active {
+  background: var(--royal-wash-2);
+  border-color: var(--royal-line);
+  color: var(--royal-deep);
+}
+
+.select-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.filter-select,
+.dev-select {
+  appearance: none;
+  height: 36px;
+  padding: 0 var(--sp-8) 0 var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggle-switch-input {
+  accent-color: var(--vivid);
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Clean Semantic In-Stock Toggle Button ── */
+.dev-stock-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm, 13px);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.dev-stock-toggle-btn:hover {
+  border-color: var(--royal-line, rgba(124, 58, 237, 0.4));
+  color: var(--text-primary);
+}
+
+.dev-stock-toggle-btn.active {
+  background: var(--royal-wash, rgba(124, 58, 237, 0.08));
+  border-color: var(--vivid, #8b5cf6);
+  color: var(--royal-deep, #7c3aed);
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.15);
+}
+
+[data-theme="dark"] .dev-stock-toggle-btn.active,
+.theme-dark .dev-stock-toggle-btn.active {
+  color: #ffffff;
+  background: rgba(124, 58, 237, 0.22);
+}
+
+.dev-stock-switch-track {
+  width: 26px;
+  height: 15px;
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+  position: relative;
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.dev-stock-toggle-btn.active .dev-stock-switch-track {
+  background: var(--vivid, #8b5cf6);
+}
+
+.dev-stock-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dev-stock-toggle-btn.active .dev-stock-switch-thumb {
+  transform: translateX(11px);
+  background: #ffffff;
+}
+
+.dev-stock-toggle-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.view-mode-group {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.view-mode-group .dev-toggle,
+.view-mode-group button {
+  border: 0;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.view-mode-group button.active,
+.view-mode-group .dev-toggle.active {
+  background: var(--bg-brand);
+  color: #fff;
+}
+
+.dev-reset-btn,
+.btn-reset-filters,
+.clear-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dev-reset-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* The result counter inherits --emerald-light (violet-400) from App.css,
+   which is 3.3:1 on the toolbar's white surface. Darken it for light
+   backgrounds only; on dark chrome the lighter tint is correct. */
+.catalog-toolbar .dev-param-telemetry,
+.catalog-toolbar strong,
+.catalog-toolbar .pagination-info-text strong {
+  color: var(--accent-ink);
+}
+
+.dev-parametric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  margin-top: var(--sp-3);
+  border-top: 1px dashed var(--line);
+}
+
+/* ==========================================================================
+   8. PRODUCT CARDS — the heart of the shop
+   ========================================================================== */
+
+/* The catalogue grid is .products-grid (App.jsx), not .product-grid. The
+   legacy rule pinned it to a fixed 5 columns, which squeezed the card action
+   bar until the "Add to Cart" label clipped. auto-fill with a sensible floor
+   gives cards enough room for their own controls and lets the count respond
+   to the viewport instead of hard-coding it. The floor is 232px: at the 1440px
+   shell that lands exactly five cards per row, and the narrower floor is paid
+   for by the tighter card padding below, not by clipping the button. */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-10);
+}
+
+@media (min-width: 1120px) {
+  .products-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+}
+
+.products-grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--sp-3);
+}
+
+@media (min-width: 1120px) {
+  .products-grid.compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--sp-3);
+  }
+}
+
+.pro-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background-clip: padding-box;
+  cursor: pointer;
+  transition: border-color var(--t-base), box-shadow var(--t-base), transform var(--t-base);
+}
+
+.pro-card:hover {
+  border-color: var(--royal-line);
+  box-shadow: var(--sh-lg);
+  transform: translateY(-3px);
+}
+
+.pro-card:focus-within {
+  border-color: var(--vivid);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18), var(--sh-md);
+}
+
+/* Media: pure white field, strict 1:1. Hardware colours have to stay true,
+   so no violet tint, no colour overlay, no grey cast. */
+.pro-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.pro-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--sp-4);
+  transition: transform var(--t-slow);
+}
+
+.pro-card:hover .pro-card-img {
+  transform: scale(1.045);
+}
+
+/* Centred over the product image with a light scrim, so the affordance is
+   obviously a button and the label has room to sit beside the icon. Previously
+   this was a 34x34 icon-only box pinned to the bottom-right, so the "Quick
+   Specs" label overflowed it and spilled across the image. */
+.dev-media-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--t-base);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 13, 20, 0) 38%, rgba(16, 13, 20, 0.42) 100%);
+}
+
+.pro-card:hover .dev-media-overlay,
+.pro-card:focus-within .dev-media-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Touch devices never get hover, so the quick action must be permanently
+   available there rather than unreachable. */
+@media (hover: none) {
+  .dev-media-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.dev-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding-inline: var(--sp-4);
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--sh-md);
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.dev-quick-btn:hover {
+  background: var(--bg-brand);
+  border-color: var(--bg-brand);
+  color: #fff;
+  box-shadow: var(--sh-vivid);
+}
+
+.dev-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dev-btn-rfq-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background: rgba(91, 33, 182, 0.08);
+  border: 1px solid rgba(91, 33, 182, 0.25);
+  color: var(--royal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all var(--t-fast);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .dev-btn-rfq-icon {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(124, 58, 237, 0.38);
+  color: var(--violet-300);
+}
+
+.dev-btn-rfq-icon:hover {
+  background: var(--vivid);
+  border-color: var(--vivid);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+  transform: translateY(-1px);
+}
+
+.dev-table-actions .dev-btn-add-sm {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.dev-table-qty-stepper {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+[data-theme='dark'] .dev-table-qty-stepper {
+  background: rgba(124, 58, 237, 0.16);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+.dev-table-qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--vivid);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--t-fast);
+}
+
+.dev-table-qty-btn:hover {
+  background: var(--royal);
+  transform: scale(1.08);
+}
+
+.dev-table-qty-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--royal);
+  min-width: 20px;
+  text-align: center;
+}
+
+[data-theme='dark'] .dev-table-qty-count {
+  color: #ffffff;
+}
+
+.dev-img-placeholder,
+.dev-media-box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--grey-300);
+}
+
+.pro-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4) 0;
+}
+
+/* These are chips. .dev-category-row is the flex CONTAINER that holds them —
+   including it here gave the row a lavender fill and border of its own, which
+   read as an empty panel sitting inside every card. */
+.dev-category-tag,
+.dev-drone-group-tag,
+.pro-sku-chip {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--chip-ink);
+  background: var(--chip-wash);
+  border: 1px solid var(--chip-line);
+  padding: 2px 7px;
+  border-radius: var(--r-xs);
+  white-space: nowrap;
+}
+
+.dev-category-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.dev-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--ok-ink);
+  white-space: nowrap;
+}
+
+/* App.css sets .dev-stock-badge.in-stock to var(--emerald-light) (violet-400)
+   at higher specificity than the base rule above, which put "In Stock" at
+   ~2.9:1 on white. Match the specificity and use the darker status green. */
+.dev-stock-badge.in-stock,
+.dev-stock-badge:not(.out-stock) {
+  color: var(--ok-ink);
+}
+
+.dev-stock-badge.out-stock {
+  color: var(--danger);
+}
+
+.stock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+
+.pro-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  /* Five cards per row leaves the action bar ~208px to share between the
+     quantity stepper and the button, so the side padding is trimmed to match
+     rather than letting the "Add to Cart" label clip. */
+  padding: var(--sp-3) var(--sp-3) var(--sp-4);
+  flex: 1;
+}
+
+.pro-card-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-primary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.76em;
+}
+
+.dev-spec-chip-subtle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+/* Price block: one number, large, with the tax note clearly subordinate.
+   No compare-at price — the catalog has no real MRP field. */
+.dev-pricing-block,
+.pricing-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price-row-main {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.pro-price-current,
+.price-row-main .price,
+.dev-table-price {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-snug);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.tax-subtext {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+.qty-stepper-compact,
+.modal-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.qty-btn,
+.qty-step-btn {
+  display: grid;
+  place-items: center;
+  /* 28px -> 24px. The stepper sat next to the add button in a ~210px card, and
+     the button lost 20px to it - enough that "Add to Cart" ellipsised to
+     "Add to C..." on every single card in the grid. The controls still clear
+     24px, which is the touch-target floor, and the freed width went to the
+     label. */
+  width: 24px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.qty-btn:hover,
+.qty-step-btn:hover {
+  background: var(--royal-wash);
+  color: var(--royal);
+}
+
+.qty-val,
+.qty-val-num {
+  min-width: 22px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-add-cart,
+.dev-card-btn,
+.dev-btn-add-lg {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--bg-brand);
+  background: var(--bg-brand);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+
+.btn-add-cart:hover,
+.dev-card-btn:hover {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  box-shadow: var(--sh-vivid);
+}
+
+.btn-add-cart:active {
+  transform: translateY(1px);
+}
+
+.dev-card-btn.in-cart {
+  background: var(--royal-wash-2);
+  border-color: var(--royal-line);
+  color: var(--royal-deep);
+  box-shadow: none;
+}
+
+/* Card in-cart interactive quantity stepper */
+.dev-card-qty-stepper.in-cart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 36px;
+  background: var(--royal-wash-2, rgba(124, 58, 237, 0.08));
+  border: 1.5px solid var(--royal-line, rgba(124, 58, 237, 0.35));
+  border-radius: var(--r-md);
+  padding: 2px 3px;
+  box-sizing: border-box;
+  gap: 4px;
+  user-select: none;
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  color: var(--royal-deep, #7c3aed);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--royal-deep, #7c3aed);
+  font-variant-numeric: tabular-nums;
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-subtext {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--royal-deep, #7c3aed);
+  opacity: 0.88;
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: calc(var(--r-md) - 2px);
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.minus {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--royal-deep, #7c3aed);
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.minus:hover {
+  background: rgba(124, 58, 237, 0.22);
+  color: #6d28d9;
+  transform: scale(1.05);
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.minus:active {
+  transform: scale(0.95);
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.plus {
+  background: var(--bg-brand, #7c3aed);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.35);
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.plus:hover {
+  background: #6d28d9;
+  box-shadow: 0 3px 8px rgba(124, 58, 237, 0.45);
+  transform: scale(1.05);
+}
+
+.dev-card-qty-stepper.in-cart .dev-card-qty-btn.plus:active {
+  transform: scale(0.95);
+}
+
+.sku-copy-btn {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--grey-400);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: var(--r-xs);
+}
+
+.sku-copy-btn:hover {
+  color: var(--royal);
+  background: var(--royal-wash);
+}
+
+/* Compact (list) variant */
+.table-view-container .pro-card {
+  flex-direction: row;
+}
+
+.table-view-container .pro-card-media {
+  width: 132px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+/* ==========================================================================
+   9. EMPTY & LOADING STATES
+   ========================================================================== */
+
+.dev-empty-state,
+.search-no-results,
+.no-results-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-3);
+  padding: var(--sp-16) var(--sp-6);
+}
+
+.dev-empty-state .dev-empty-icon,
+.no-results-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  background: var(--royal-wash);
+  color: var(--royal);
+}
+
+.no-results-text,
+.unmatched-desc {
+  color: var(--text-secondary);
+  max-width: 46ch;
+  line-height: var(--lh-relaxed);
+}
+
+.skeleton,
+.skeleton-img {
+  background: linear-gradient(90deg, #EFECF4 25%, #F7F5FA 37%, #EFECF4 63%);
+  background-size: 400% 100%;
+  animation: skel 1.4s ease-in-out infinite;
+  border-radius: var(--r-sm);
+}
+
+.skeleton-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.skeleton-img {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+@keyframes skel {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skeleton,
+  .skeleton-img {
+    animation: none;
+    background: #EFECF4;
+  }
+}
+
+/* ==========================================================================
+   10. PAGINATION
+   ========================================================================== */
+
+.pagination-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  margin-block: var(--sp-12);
+}
+
+.pagination-info-text {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.pagination-info-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.page-btn {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--royal-line);
+  color: var(--royal);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-btn.active,
+.page-btn[aria-current="page"] {
+  background: var(--bg-brand);
+  border-color: var(--bg-brand);
+  color: #fff;
+  box-shadow: var(--sh-vivid);
+}
+
+.pagination-ellipsis {
+  color: var(--text-muted);
+  padding-inline: var(--sp-1);
+}
+
+/* ==========================================================================
+   11. DRAWERS & MODALS
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000 !important;
+  background: rgba(16, 13, 20, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeIn var(--t-base);
+}
+
+.drawer-panel,
+.cart-slide-panel,
+.dev-modal-panel,
+.auth-modal-card {
+  position: fixed;
+  z-index: 2010 !important;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 100vw);
+  animation: slideInRight var(--t-base);
+  border-radius: 0;
+  border-right: 0;
+  z-index: 2010 !important;
+}
+
+.cart-slide-panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  border-radius: 0;
+  border-right: 0;
+  z-index: 2010 !important;
+  animation: slideInRight var(--t-base);
+}
+
+.drawer-close-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.drawer-close-btn:hover {
+  background: var(--royal-wash);
+  color: var(--royal);
+}
+
+.drawer-title,
+.panel-title,
+.dev-modal-header-row .drawer-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-snug);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ── Product detail drawer ────────────────────────────────────────────────
+      The panel was 680px wide, which is not enough for two columns of
+      product information plus a stepper and a labelled action button. The
+      result was clipped button text and a "WhatsApp Inquiry / RFQ" label that
+      spilled outside its own button. */
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-6);
+  padding: var(--sp-6);
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.drawer-media-col,
+.drawer-info-col {
+  min-width: 0;
+}
+
+.dev-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(16, 13, 20, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  animation: fadeIn var(--t-base);
+  overflow-y: auto;
+}
+
+.dev-modal-panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  margin: auto;
+  width: min(740px, 100%);
+  max-width: 740px;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--royal-line);
+  animation: modalCenterScale 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.dev-modal-panel .drawer-grid {
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+}
+
+.dev-modal-panel .drawer-img-main {
+  max-height: 260px;
+  padding: var(--sp-4);
+}
+
+.dev-modal-panel .drawer-title {
+  font-size: var(--fs-lg);
+}
+
+.dev-modal-panel .modal-price-val {
+  font-size: var(--fs-2xl);
+}
+
+@keyframes modalCenterScale {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The wrapper and the image both drew a white field with a border, so the
+   product sat inside a box inside a box. The image owns the field. */
+.dev-modal-media-wrap {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.dev-modal-actions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Stepper sized to content, action button takes the rest and may wrap rather
+   than truncate its label. */
+.dev-modal-cart-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.dev-modal-cart-row .dev-btn-add-lg {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.btn-whatsapp-rfq,
+.dev-rfq-btn {
+  width: 100%;
+  justify-content: center;
+  gap: var(--sp-2);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  height: auto;
+  min-height: 44px;
+  padding-block: var(--sp-2);
+  overflow: visible;
+  text-overflow: clip;
+}
+
+@media (max-width: 760px) {
+  .drawer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drawer-media-col,
+.drawer-info-col {
+  min-width: 0;
+}
+
+.drawer-img-main {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+
+.modal-essential-specs,
+.dev-modal-panel .modal-essential-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--royal-wash);
+  border: 1px solid var(--royal-line);
+}
+
+.modal-essential-specs .spec-badge-pill,
+.dev-modal-panel .spec-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  background: #ffffff;
+  border: 1px solid var(--royal-line);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='dark'] .modal-essential-specs .spec-badge-pill,
+[data-theme='dark'] .dev-modal-panel .spec-badge-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.modal-essential-specs .spec-badge-k,
+.dev-modal-panel .spec-badge-k {
+  color: var(--royal);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+[data-theme='dark'] .modal-essential-specs .spec-badge-k,
+[data-theme='dark'] .dev-modal-panel .spec-badge-k {
+  color: var(--violet-300);
+}
+
+.modal-essential-specs .spec-badge-v,
+.dev-modal-panel .spec-badge-v {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.modal-price-main-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.modal-price-val {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-price-mrp {
+  display: none;
+}
+
+/* no real MRP data exists — never shown */
+.modal-tax-tag,
+.modal-subtotal-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.dev-modal-actions-grid,
+.dev-modal-cart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.dev-modal-cart-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.dev-modal-edit-btn,
+.btn-whatsapp-rfq,
+.dev-rfq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 44px;
+  padding-inline: var(--sp-4);
+  border-radius: var(--r-md);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.dev-modal-edit-btn:hover,
+.btn-whatsapp-rfq:hover {
+  border-color: var(--royal-line);
+  background: var(--royal-wash);
+  color: var(--royal-deep);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   12. CART
+   ========================================================================== */
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-items-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.cart-item-card {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+
+.cart-item-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  padding: var(--sp-1);
+}
+
+.cart-item-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cart-item-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cart-item-sku {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.cart-item-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-remove-btn {
+  border: 0;
+  background: none;
+  color: var(--grey-400);
+  cursor: pointer;
+  padding: var(--sp-1);
+  border-radius: var(--r-sm);
+  align-self: flex-start;
+}
+
+.cart-remove-btn:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.cart-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--sp-5);
+  /* --soft-white is a fixed light colour, so the footer stayed near-white in
+     dark mode and the totals rendered light-on-light. --bg-input follows the
+     theme. */
+  background: var(--bg-input);
+}
+
+.cart-shipping-meter,
+.shipping-meter-header,
+.shipping-meter-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-3);
+}
+
+.shipping-meter-bar-wrap {
+  display: block;
+  height: 6px;
+  background: var(--line);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.shipping-meter-bar-fill,
+.shipping-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--royal), var(--vivid));
+  border-radius: var(--r-full);
+  transition: width var(--t-slow);
+}
+
+/* The summary block was styled for a dark cart footer - white labels, a
+   3%-white panel and a dashed 12%-white rule - but .cart-footer renders on
+   --bg-surface, which is white in the light theme. Every label was white on
+   white; only the violet grand total was readable. Re-point the whole block
+   at the theme tokens. */
+.cart-summary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  background: var(--bg-input);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.summary-line,
+.summary-line span:first-child,
+.summary-line span:last-child {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.summary-line span:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-line.total {
+  padding-top: var(--sp-3);
+  margin-top: var(--sp-1);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-line.total .total-val {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-line,
+.total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.total-row {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.total-val {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.cart-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-16) var(--sp-6);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.cart-trust-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-2xs);
+  /* --grey-500 is a fixed mid-grey: legible on the white cart footer, gone on
+     the dark one. --text-muted follows the theme. */
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   13. SEARCH DROPDOWN
+   ========================================================================== */
+
+.search-dropdown-divider {
+  height: 1px;
+  background: var(--line);
+  margin: var(--sp-2) 0;
+}
+
+/* ==========================================================================
+   SEARCH DROPDOWN
+
+   The panel is a fixed dark surface (rgba(15,23,42,0.97)) in BOTH themes,
+   while its contents took their colour from the page. In the light theme
+   --text-primary is near-black, so every suggestion, the section heading and
+   the result names rendered dark-on-dark inside the dark panel. The panel is
+   dark by design, so its contents are light by design.
+   ========================================================================== */
+
+/* Opaque, not 97%. The panel sits directly over the hero - a bright violet
+   card with white headline type - and at 3% transparency that headline read
+   straight through the list behind "Precision Electronics". A dropdown has to
+   win against whatever is behind it; the backdrop blur stays for the shadow
+   edge, not for legibility. */
+.instant-search-dropdown {
+  background: #110E15;
+  border-color: var(--line-dark);
+  color: #fff;
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(124, 58, 237, 0.22);
+}
+
+/* Section headings: the icon was .text-muted at 13px, which on this panel was
+   ~2.6:1 and effectively invisible. */
+.search-section-icon {
+  color: var(--violet-300);
+  flex: 0 0 auto;
+}
+
+.search-dropdown-section-title,
+.instant-search-dropdown .search-dropdown-section-title,
+.instant-search-dropdown .results-header,
+.instant-search-dropdown .results-title,
+.instant-search-dropdown .results-sub {
+  color: var(--on-dark-mute);
+}
+
+.search-item-text,
+.popular-search-item .search-item-text,
+.instant-search-dropdown .result-name,
+/* The price value had no dark-panel override, so it kept --text-primary from
+   the light theme (near-black) and disappeared into the panel - the row looked
+   like it had no price at all. */
+.instant-search-dropdown .result-price-val {
+  color: #fff;
+}
+
+.search-item-icon,
+.search-item-arrow,
+.instant-search-dropdown .result-meta-box,
+.instant-search-dropdown .result-price-tax {
+  color: var(--on-dark-mute);
+}
+
+.popular-search-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.instant-search-dropdown .search-dropdown-divider {
+  background: var(--line-dark);
+}
+
+/* The hardware-domain chips sit inside the always-dark dropdown panel but
+   took --text-secondary from the page, so in the light theme they rendered
+   dark-on-dark. */
+.instant-search-dropdown .domain-quick-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.instant-search-dropdown .domain-quick-chip:hover {
+  background: rgba(124, 58, 237, 0.28);
+  border-color: rgba(188, 162, 238, 0.55);
+  color: #fff;
+}
+
+.instant-search-dropdown .domain-chip-icon,
+.instant-search-dropdown .domain-chip-name {
+  color: inherit;
+}
+
+.instant-search-dropdown .search-dropdown-empty-state,
+.instant-search-dropdown .search-no-results,
+.instant-search-dropdown .search-dropdown-footer {
+  color: var(--on-dark-soft);
+}
+
+.search-results-list {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Phone rows: the SKU tag alone can be 30 characters, so the category tag was
+   shrinking to a single unreadable letter next to it. Drop the category rather
+   than the SKU or the stock flag - both of those carry what the visitor
+   actually searched for and whether it can be bought. */
+@media (max-width: 768px) {
+  .header-search-wrap {
+    position: relative !important;
+    width: 100% !important;
+  }
+
+  .instant-search-dropdown {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .search-result-row {
+    padding: 0.55rem 0.85rem !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .search-dropdown-section-title,
+  .instant-search-dropdown .search-dropdown-section-title {
+    padding: 10px 14px 6px 14px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  .search-dropdown-section-title span {
+    white-space: nowrap !important;
+  }
+
+  .instant-search-dropdown .search-dropdown-divider {
+    margin: 6px 10px !important;
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    width: calc(100% - 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .recent-title-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    vertical-align: middle !important;
+  }
+
+  .recent-title-group .search-section-icon {
+    margin: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+  }
+
+  .search-dropdown-footer {
+    padding: 0.75rem 0.85rem !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .instant-search-dropdown .result-cat-tag {
+    display: none;
+  }
+
+  .instant-search-dropdown .result-sku-tag {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The sku tag is the one child allowed to shrink now that it is alone. */
+  .instant-search-dropdown .result-tags-row>.result-sku-tag {
+    flex: 0 1 auto;
+  }
+}
+
+/* A full-width, tappable search row. Deliberately NOT grouped with
+   .result-thumb-box: that class is the 38x38 product thumbnail *inside* a
+   .search-result-row, and inheriting `width: 100%` from here made it grow to
+   fill the row. Because the row is flex, the thumbnail took all the space,
+   .result-meta-box was squeezed to zero width, and every result rendered as a
+   bare floating image with no name, SKU or price. */
+.popup-search-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--r-md);
+  transition: background var(--t-fast);
+}
+
+.popup-search-item:hover,
+.popup-search-item.active {
+  background: var(--royal-wash);
+}
+
+/* The thumbnail, restated at the same specificity as the rule above so a
+   future re-grouping cannot silently re-break it. Sized, not grown. */
+.search-result-row .result-thumb-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  background: var(--pure-white);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+/* The image fills the thumbnail box rather than carrying its own pixel size:
+   at a fixed 40x40 inside a 38x38 box minus padding it was clipped on every
+   result. The Cpu fallback is an icon, so it keeps its own size. */
+.result-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.result-thumb-fallback {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  flex: 0 0 auto;
+}
+
+.result-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.result-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result-price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.result-price-val {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-price-tax,
+.result-meta-box {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.result-cat-tag,
+.matched-sku-pill,
+.domain-quick-chip {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--chip-ink);
+  background: var(--chip-wash);
+  border: 1px solid var(--chip-line);
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  white-space: nowrap;
+}
+
+/* The matched run is carried by weight and a hairline rule, not a filled box.
+   See App.css - eight violet rectangles across one product name read as
+   confetti and buried the actual result. */
+.search-highlight-mark {
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ── Popular searches (zero-query state) ────────────────────────────────────
+   Ranked rows. Unified 100% width with symmetrical 10px inset to match domain chips. */
+.popular-searches-list,
+.instant-search-dropdown .popular-searches-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 10px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.popular-search-item,
+.instant-search-dropdown .popular-search-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--t-fast);
+}
+
+.popular-search-item:hover,
+.popular-search-item:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.search-item-rank {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--on-dark-mute);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.popular-search-item:hover .search-item-rank {
+  background: rgba(124, 58, 237, 0.3);
+  color: #fff;
+}
+
+.popular-search-item .search-item-text {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--on-dark-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.popular-search-item:hover .search-item-text {
+  color: #fff;
+}
+
+.popular-search-item .search-item-arrow {
+  color: var(--on-dark-mute);
+  opacity: 0.55;
+  flex: 0 0 auto;
+}
+
+.popular-search-item:hover .search-item-arrow {
+  opacity: 1;
+  color: var(--violet-300);
+}
+
+/* Domain chips read as buttons, not as tags: rounded, roomy, with matching 10px inset
+   and full width alignment to match the search lists above. */
+.instant-search-dropdown .domain-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px 10px 14px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.instant-search-dropdown .domain-quick-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--on-dark-soft);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+/* Five chips in two columns leaves one alone on the last row, which reads as a
+   mistake. Letting the final chip span the row makes the odd count deliberate. */
+.instant-search-dropdown .domain-quick-chip:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* On phones under 560px, one single column with full width and matching margins */
+@media (max-width: 560px) {
+  .instant-search-dropdown .domain-chips-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 4px 10px 14px 10px;
+  }
+}
+
+.instant-search-dropdown .domain-quick-chip:hover {
+  background: rgba(124, 58, 237, 0.26);
+  border-color: rgba(188, 162, 238, 0.5);
+  color: #fff;
+}
+
+.instant-search-dropdown .domain-chip-icon {
+  flex: 0 0 auto;
+  color: var(--violet-300);
+}
+
+.instant-search-dropdown .domain-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* One accent per row, not four. The SKU is the identifier, so it keeps a chip
+   but drops the violet; the category goes back to plain muted text. Only the
+   stock flag keeps a colour, because it is the only one that changes meaning
+   between green and amber. */
+.instant-search-dropdown .result-sku-tag {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--on-dark-soft);
+}
+
+.instant-search-dropdown .result-cat-tag {
+  background: none;
+  border-color: transparent;
+  color: var(--on-dark-mute);
+  font-weight: 500;
+}
+
+.search-dropdown-empty-state,
+.search-no-results {
+  padding: var(--sp-8);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.search-dropdown-section-title {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+/* ==========================================================================
+   14. TOAST
+   ========================================================================== */
+
+.toast-box,
+.dev-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 3000 !important;
+  display: inline-flex;
+  width: max-content;
+  max-width: min(92vw, 440px);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: rgba(18, 16, 38, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(124, 58, 237, 0.28);
+  pointer-events: none;
+  animation: toastSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-box .toast-icon,
+.dev-toast .toast-icon {
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.toast-box .toast-msg,
+.dev-toast .toast-msg {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toast-box svg {
+  color: var(--violet-300);
+}
+
+@media (min-width: 769px) {
+
+  .toast-box,
+  .dev-toast {
+    bottom: 28px;
+    font-size: 13.5px;
+    padding: 11px 22px;
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   15. MOBILE BOTTOM NAV
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--z-bottomnav);
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--bg-chrome);
+  border-top: 1px solid var(--line-dark);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* App.css paints this near-white in the light theme, and its item colours
+   are light-on-dark by design - so the whole bar rendered white-on-white and
+   only the active tab was faintly visible. Match the specificity and keep
+   the navigation chrome dark in both themes, like the header. */
+[data-theme="light"] .mobile-bottom-nav,
+[data-theme="dark"] .mobile-bottom-nav {
+  background: var(--bg-chrome);
+  border-top-color: var(--line-dark);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--on-dark-mute);
+  font-size: 0.625rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 56px;
+  /* touch target */
+  transition: color var(--t-fast);
+}
+
+.mobile-nav-item.active {
+  color: var(--violet-300);
+}
+
+.mobile-nav-icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: var(--r-full);
+  background: var(--vivid);
+  color: #fff;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 860px) {
+  .mobile-bottom-nav {
+    display: grid;
+  }
+
+  /* Keep the last screenful of content clear of the fixed bar. */
+  .site-footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   16. FOOTER — near-black, the closing note
+   ========================================================================== */
+
+.site-footer {
+  background: var(--ink-900);
+  color: var(--on-dark);
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer-top {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--section-y) var(--shell-pad) var(--sp-12);
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: var(--sp-10);
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+}
+
+.footer-brand-sub {
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--on-dark-mute);
+  margin-top: var(--sp-1);
+}
+
+.footer-blurb {
+  color: var(--on-dark-soft);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  margin-top: var(--sp-4);
+  max-width: 42ch;
+}
+
+.footer-col-title {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--on-dark-mute);
+  margin: 0 0 var(--sp-4);
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--on-dark-soft);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--t-fast);
+}
+
+.footer-link-btn:hover {
+  color: var(--violet-300);
+}
+
+.footer-link-btn svg {
+  color: var(--on-dark-mute);
+  flex-shrink: 0;
+}
+
+/* The contact column renders bare <a> elements with no class, so they were
+   falling back to the browser default: bright blue, underlined, inside a
+   near-black footer. Style any link in the footer, classed or not. */
+.site-footer a,
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--on-dark-soft);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.site-footer a:hover,
+.footer-list a:hover {
+  color: var(--violet-300);
+}
+
+.site-footer a svg {
+  color: var(--on-dark-mute);
+  flex-shrink: 0;
+}
+
+/* Each desk reads as one entry: the number first, what it is second. Inline
+   at footer size the caption and the number sat on one line and the number
+   lost. */
+.footer-desk-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.3;
+}
+
+.footer-desk-text strong {
+  font-weight: 600;
+}
+
+.footer-desk-text small {
+  color: var(--on-dark-mute);
+  font-size: var(--fs-2xs);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line-dark);
+  padding: var(--sp-5) var(--shell-pad);
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  font-size: var(--fs-xs);
+  color: var(--on-dark-mute);
+}
+
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+  }
+}
+
+@media (max-width: 620px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+    padding-bottom: var(--sp-10);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+  }
+}
+
+/* ==========================================================================
+   18. CHECKOUT — bring it into the brand
+
+   checkout.css is deliberately namespaced and carries its own token scope
+   (.co-root defines --co-*), so the violet re-pointing in tokens.css never
+   reached it: the purchase flow was still emerald green on navy while the
+   rest of the store was violet on black. Retuning the scope rather than
+   rewriting 800 lines keeps every checkout behaviour untouched.
+
+   Two real defects are fixed here as well:
+     - the global heading reset in tokens.css paints every h1-h6 near-black,
+       including the headings inside this dark view, which rendered them
+       almost invisible;
+     - the "Sign in to pay" affordance was the emerald green, so the primary
+       conversion action did not read as the brand's primary action.
+   ========================================================================== */
+
+.co-root {
+  /* The checkout renders inside .app-container, which pads every side. That
+     left soft-white gutters either side of a near-black purchase flow, so
+     cancel the padding the same way the full-bleed storefront bands do. */
+  margin-inline: calc(-1 * var(--shell-pad));
+
+  --co-bg: #0A0810;
+  --co-surface: #14101C;
+  --co-surface-2: #1B1630;
+  --co-border: rgba(255, 255, 255, 0.10);
+  --co-border-strong: rgba(255, 255, 255, 0.18);
+
+  --co-text: #F7F5FB;
+  --co-muted: #B6AFC6;
+  --co-faint: #8B84A0;
+
+  /* The legacy checkout green becomes the brand violet. */
+  --co-emerald: #7C3AED;
+  --co-emerald-dark: #5B21B6;
+  --co-blue: #9F79E2;
+  --co-amber: #F0B429;
+  --co-red: #EF4444;
+
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(91, 33, 182, 0.28), transparent 62%),
+    radial-gradient(950px 560px at 92% 4%, rgba(124, 58, 237, 0.18), transparent 58%),
+    var(--co-bg);
+  color: var(--co-text);
+  font-family: var(--font-sans);
+}
+
+/* Undo the global heading colour for this view only. */
+.co-root h1,
+.co-root h2,
+.co-root h3,
+.co-root h4,
+.co-root h5,
+.co-root h6 {
+  color: var(--co-text);
+}
+
+/* Primary conversion action carries the brand. */
+.co-cta,
+.co-btn-primary,
+.co-googlebtn--primary {
+  background: var(--vivid);
+  border-color: var(--vivid);
+  color: #fff;
+}
+
+.co-cta:hover:not(:disabled),
+.co-btn-primary:hover:not(:disabled),
+.co-googlebtn--primary:hover:not(:disabled) {
+  background: var(--royal);
+  border-color: var(--royal);
+}
+
+.co-brand {
+  color: var(--co-text);
+}
+
+.co-brand__mark {
+  background: linear-gradient(145deg, var(--vivid), var(--royal));
+}
+
+/* The footer's "Back to catalog" control is a bare <button> with no rule
+   anywhere, so it rendered as a browser-default light button sitting on the
+   near-black checkout. Match the links beside it. */
+.co-footer a,
+.co-footer button {
+  color: var(--co-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+
+.co-footer a:hover,
+.co-footer button:hover {
+  color: var(--violet-300);
+  text-decoration: underline;
+}
+
+.co-step__num {
+  color: var(--co-text);
+}
+
+.co-card__title svg {
+  color: var(--violet-400);
+}
+
+.co-chip {
+  color: var(--violet-300);
+}
+
+/* Several checkout accents use literal green rgb() values rather than
+   --co-emerald, so re-pointing the token alone left a green Apply button, a
+   green applied-promo panel and a green "Verified Campus Delivery" badge in an
+   otherwise violet flow. */
+.co-promobtn {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: var(--violet-300);
+}
+
+.co-promobtn:hover {
+  background: rgba(124, 58, 237, 0.28);
+}
+
+.co-applied {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.42);
+}
+
+.co-applied strong {
+  color: var(--violet-300);
+}
+
+.co-badge {
+  background: var(--vivid);
+  color: #fff;
+}
+
+.co-step--done {
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.co-step--done .co-step__num {
+  background: var(--vivid);
+  color: #fff;
+}
+
+/* Trust pill, identity avatar and the selected delivery option were the last
+   literal-green surfaces in the flow. */
+.co-trust {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.35);
+  color: var(--violet-300);
+}
+
+.co-identity__avatar {
+  background: var(--vivid);
+  color: #fff;
+}
+
+.co-delivery__opt--on {
+  background: rgba(124, 58, 237, 0.11);
+  border-color: var(--vivid);
+}
+
+.co-delivery__opt--on strong {
+  color: var(--violet-300);
+}
+
+/* The grand total is the single most important number in the flow. Its panel
+   was the last green gradient left on the page. */
+.co-total {
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.24), rgba(124, 58, 237, 0.16));
+  border-color: rgba(124, 58, 237, 0.40);
+}
+
+.co-total__amt {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+}
+
+.co-input,
+.co-textarea {
+  background: var(--co-surface-2);
+  border-color: var(--co-border);
+  color: var(--co-text);
+}
+
+.co-input::placeholder,
+.co-textarea::placeholder {
+  color: var(--co-faint);
+}
+
+.co-input:focus,
+.co-textarea:focus {
+  border-color: var(--vivid);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28);
+}
+
+.co-root :focus-visible {
+  outline: 2px solid var(--violet-300);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.user-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--sp-2));
+  min-width: 250px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-xl);
+  padding: var(--sp-2);
+  z-index: var(--z-drawer);
+  animation: fadeIn var(--t-fast);
+}
+
+/* ==========================================================================
+   20. BOM MATCHER
+   ========================================================================== */
+
+/* The hero card is a near-black gradient in both themes, but its title and
+   subtitle still read their colour from the page, so on the dark card they
+   were near-black on near-black and effectively invisible. */
+.bom-hero-card {
+  background: linear-gradient(140deg, #191424 0%, #100D14 60%, #1A1230 100%);
+  border: 1px solid var(--line-dark);
+}
+
+.bom-hero-card .bom-title,
+.bom-hero-card .bom-title,
+.bom-hero-card h1,
+.bom-hero-card h2 {
+  color: #fff;
+}
+
+.bom-hero-card .bom-subtitle,
+.bom-hero-card p {
+  color: var(--on-dark-soft);
+}
+
+.bom-hero-card .bom-tag {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(188, 162, 238, 0.4);
+  color: var(--violet-300);
+}
+
+/* The "Back to Storefront" control sits on the page, not on the dark card, so
+   it needs a real surface rather than the page background. */
+.btn-back-nav {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-weight: 700;
+  height: 38px;
+  padding-inline: var(--sp-4);
+  transition: border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.btn-back-nav:hover {
+  border-color: var(--vivid);
+  color: var(--royal);
+  transform: translateX(-2px);
+}
+
+.bom-summary-panel,
+.bom-input-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  color: var(--text-primary);
+}
+
+.bom-results-card,
+.bom-table-container,
+.unmatched-box,
+.matched-product-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+}
+
+.bom-hero-card .bom-step-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--on-dark-soft);
+}
+
+.bom-hero-card .bom-step-chip .bom-step-num {
+  background: var(--vivid);
+  color: #fff;
+}
+
+/* ==========================================================================
+   21. USER MENU
+   ========================================================================== */
+
+.user-profile-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--on-dark);
+}
+
+.user-profile-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.user-avatar-img,
+.user-avatar-fallback {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.user-avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--vivid);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--fs-xs);
+}
+
+.user-dropdown-name {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* The signed-in name sits in the header, which is near-black in both themes,
+   but it took its colour from the page - so "Faheem" rendered near-black on
+   near-black. The header is dark chrome, so its content is light. */
+.user-profile-pill .user-name-text,
+.site-header .user-name-text {
+  color: #fff;
+  font-weight: 700;
+}
+
+.user-profile-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-dark);
+  height: 38px;
+  border-radius: var(--r-full);
+  padding: 0 var(--sp-3) 0 var(--sp-1);
+}
+
+.user-profile-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--line-dark-strong);
+  box-shadow: none;
+}
+
+.user-dropdown-email,
+.user-dropdown-college {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  background: var(--line);
+  margin: var(--sp-2) 0;
+}
+
+/* --------------------------------------------------------------------------
+   Small on-surface labels that were still pinned to light-background values.
+   -------------------------------------------------------------------------- */
+
+/* e.g. the "1 part" badge in the cart header: violet-400 on a 15%-violet
+   wash over white, which is roughly 2.3:1. */
+.brand-badge {
+  color: var(--chip-ink);
+  background: var(--chip-wash);
+  border-color: var(--chip-line);
+}
+
+/* "Voltage:" / the key half of a spec pair inside the product drawer. */
+.spec-badge-k {
+  color: var(--chip-ink);
+}
+
+.spec-badge-pill {
+  color: var(--chip-ink);
+  background: var(--chip-wash);
+  border-color: var(--chip-line);
+}
+
+/* The cart's primary call to action drew its own label black, so
+   "Proceed to Secure Checkout" sat at 2.3:1 on the violet fill. */
+.btn-checkout-primary,
+.btn-checkout-primary span,
+.btn-checkout-primary strong {
+  color: #fff;
+}
+
+.btn-checkout-primary:hover {
+  color: #fff;
+}
+
+/* The SKU value in the product drawer inherited the icon-button's grey
+   (#8E8799) at 11px, which is 3.5:1 on white. A value that people read and
+   copy needs body-text weight of colour. */
+.dev-sku-copy-strip strong,
+.dev-sku-copy-strip .sku-value {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   BOM page contrast
+
+   The step counters and the selected multiplier drew black text on the royal
+   violet fill (~1.4:1), and the preset/confidence badges used violet-400 on a
+   violet wash over a near-white panel (~2.3:1).
+   -------------------------------------------------------------------------- */
+
+.bom-page-wrapper .step-num,
+.bom-step-num {
+  background: var(--bg-brand);
+  color: #fff;
+  border-color: var(--bg-brand);
+  font-weight: 800;
+}
+
+.bom-page-wrapper .multiplier-pill.active,
+.multiplier-pill.active {
+  background: var(--bg-brand);
+  border-color: var(--bg-brand);
+  color: #fff;
+  font-weight: 800;
+}
+
+.bom-page-wrapper .preset-badge,
+.bom-page-wrapper .confidence-badge,
+.bom-page-wrapper .bom-tag,
+.bom-page-wrapper .preset-chip-btn,
+.bom-page-wrapper .result-cat-tag,
+.bom-page-wrapper .matched-sku-pill {
+  color: var(--chip-ink);
+  background: var(--chip-wash);
+  border-color: var(--chip-line);
+}
+
+.bom-page-wrapper .preset-label,
+.bom-page-wrapper .bom-subtitle-label {
+  color: var(--count-ink);
+}
+
+/* The BOM action buttons drew black labels on the violet fill. Same class of
+   bug as the cart CTA - the button sets a background but not a text colour,
+   so the label falls back to the page's near-black. */
+.bom-page-wrapper .btn-match-execute,
+.bom-page-wrapper .btn-bom-cart-full,
+.btn-match-execute,
+.btn-bom-cart-full {
+  color: #fff;
+}
+
+.btn-match-execute span,
+.btn-match-execute strong,
+.btn-bom-cart-full span,
+.btn-bom-cart-full strong {
+  color: #fff;
+}
+
+/* "Upload CSV" is a quiet chip button on a light wash, not a violet-filled
+   action, so it takes the chip ink rather than white. */
+.bom-page-wrapper .btn-upload-csv {
+  background: var(--chip-wash);
+  border-color: var(--chip-line);
+  color: var(--chip-ink);
+}
+
+.bom-page-wrapper .btn-upload-csv:hover {
+  background: var(--royal-wash-2);
+  color: var(--chip-ink);
+}
+
+/* Shown only while the catalogue is still downloading, so an all-zero summary
+   never reads as "nothing matched". */
+.bom-loading-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--chip-line);
+  background: var(--chip-wash);
+  color: var(--chip-ink);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.bom-loading-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--vivid);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
+  animation: bom-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes bom-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bom-loading-dot {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Spotlight "more components" strip
+
+   The hero had one product and a lot of near-black card to itself. It now
+   carries a lead component plus five more real ones in a single row, so the
+   space reads as stock rather than as padding. Each mini adds its own product
+   to the cart on press, matching the lead item's behaviour.
+   -------------------------------------------------------------------------- */
+
+.spotlight-more {
+  margin-top: var(--sp-3);
+}
+
+.spotlight-more-title {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--on-dark-mute);
+  margin-bottom: var(--sp-2);
+}
+
+/* Three across. The hero has to land inside one screen: every row added here
+   is a row the fold has to grow to absorb. */
+.spotlight-more-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.spotlight-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: var(--sp-2);
+  text-align: left;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  min-width: 0;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.spotlight-mini:hover {
+  background: rgba(124, 58, 237, 0.16);
+  border-color: rgba(188, 162, 238, 0.5);
+  transform: translateY(-2px);
+}
+
+.spotlight-mini-img {
+  width: 100%;
+  height: 48px;
+  object-fit: contain;
+  background: var(--pure-white);
+  border-radius: var(--r-sm);
+  padding: 4px;
+}
+
+.spotlight-mini-name {
+  font-size: var(--fs-2xs);
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.spotlight-mini-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.spotlight-mini-price {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spotlight-mini-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-xs);
+  background: var(--vivid);
+  color: #ffffff;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  transition: background var(--t-fast), transform var(--t-fast);
+  flex-shrink: 0;
+}
+
+.spotlight-mini-add-btn:hover {
+  background: var(--royal);
+  transform: scale(1.05);
+}
+
+.spotlight-mini-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(147, 51, 234, 0.35);
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  border-radius: var(--r-xs);
+  height: 22px;
+  padding: 1px 3px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.spotlight-mini-qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--vivid);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.spotlight-mini-qty-btn:hover {
+  background: var(--royal);
+  transform: scale(1.08);
+}
+
+.spotlight-mini-qty-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 14px;
+  text-align: center;
+  padding: 0 1px;
+}
+
+.spotlight-lead-stepper {
+  min-width: 130px;
+  height: 38px !important;
+}
+
+@media (max-width: 580px) {
+
+  /* On mobile: 2 columns with 4 items = clean 2x2 grid, filling both sides with zero unused space */
+  .spotlight-more-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero reach badge
+
+   Artwork lives at public/images/hero-spread.png. The block hides itself if the
+   file ever fails to load, so the hero is never worse than before.
+   -------------------------------------------------------------------------- */
+
+/* The artwork is shot on white, so on the violet hero it has to read as a
+   deliberate floating module rather than a pasted rectangle: the artwork is
+   cut out on transparency, so the shadow has to be a filter and not a box, or
+   the empty corners of the PNG paint a visible card on the violet. */
+.hero-spread {
+  position: relative;
+  display: block;
+  width: min(215px, 48%);
+  margin: 0 auto var(--sp-6);
+  flex-shrink: 0;
+  line-height: 0;
+  font-size: 0;
+  letter-spacing: 0;
+  filter:
+    drop-shadow(0 16px 26px rgba(9, 3, 26, 0.55)) drop-shadow(0 0 26px rgba(139, 92, 246, 0.35));
+}
+
+/* Violet bounce, as if the module is lighting the surface it hovers over. */
+.hero-spread::after {
+  content: '';
+  position: absolute;
+  inset-inline: 16%;
+  bottom: -10px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.45), transparent);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+.hero-spread[hidden] {
+  display: none;
+}
+
+.hero-spread-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 160px;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   MY ORDERS — the account's own history, read back from Firestore
+   ========================================================================== */
+
+.my-orders-page {
+  padding-bottom: var(--sp-12);
+}
+
+.mo-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mo-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mo-refresh-btn:hover:not(:disabled) {
+  border-color: var(--violet-300);
+  color: var(--royal-deep);
+}
+
+.mo-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mo-spin {
+  animation: mo-spin 0.9s linear infinite;
+}
+
+@keyframes mo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-spin {
+    animation: none;
+  }
+}
+
+.mo-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+  padding: var(--sp-6) 0 var(--sp-5);
+}
+
+.mo-header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--royal-deep);
+  background: var(--royal-wash-2);
+  border: 1px solid var(--royal-line);
+  border-radius: var(--r-full);
+  padding: 0.25rem 0.7rem;
+}
+
+.mo-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+
+.mo-header p {
+  max-width: 56ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.mo-stat-row {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.mo-stat {
+  min-width: 110px;
+  flex: 1 1 auto;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mo-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: var(--royal-deep);
+}
+
+.mo-stat-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-muted);
+}
+
+.mo-error {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.06);
+  color: #b91c1c;
+  font-size: var(--fs-sm);
+}
+
+.mo-saved-cart {
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1px dashed var(--violet-300);
+  background: var(--royal-wash-2);
+}
+
+.mo-saved-cart-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--royal-deep);
+  margin-bottom: var(--sp-3);
+}
+
+.mo-saved-cart-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--sp-4);
+}
+
+.mo-saved-chip {
+  font-size: var(--fs-2xs);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--r-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  color: var(--text-secondary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mo-saved-more {
+  font-weight: 700;
+  color: var(--royal-deep);
+}
+
+.mo-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--bg-brand);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mo-primary-btn:hover {
+  background: #6D28D9;
+}
+
+.mo-restore-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.mo-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.mo-order-card {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.mo-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-surface-alt, rgba(0, 0, 0, 0.02));
+}
+
+.mo-order-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mo-order-when {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.mo-status {
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--r-full);
+  padding: 0.25rem 0.7rem;
+  border: 1px solid;
+}
+
+.mo-status-pending {
+  color: #a16207;
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+.mo-status-good {
+  color: #047857;
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+.mo-status-bad {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.07);
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+.mo-line-items {
+  list-style: none;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.mo-line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mo-line:last-child {
+  border-bottom: 0;
+}
+
+.mo-line-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mo-line-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mo-line-sku {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.mo-line-qty {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.mo-line-total {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 84px;
+  text-align: right;
+}
+
+.mo-order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding: var(--sp-4);
+  border-top: 1px solid var(--line);
+  background: var(--bg-surface-alt, rgba(0, 0, 0, 0.02));
+}
+
+.mo-order-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+.mo-order-totals strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.mo-order-grand {
+  font-weight: 700;
+}
+
+.mo-order-grand strong {
+  font-size: var(--fs-sm);
+  color: var(--royal-deep);
+}
+
+.mo-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mo-secondary-btn:hover {
+  border-color: var(--violet-300);
+  color: var(--royal-deep);
+}
+
+.mo-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  padding: var(--sp-10) var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.mo-empty-card h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--text-primary);
+}
+
+.mo-empty-card p {
+  max-width: 52ch;
+  font-size: var(--fs-sm);
+}
+
+.mo-foot-note {
+  margin-top: var(--sp-6);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (max-width: 620px) {
+  .mo-header {
+    align-items: flex-start;
+  }
+
+  .mo-line {
+    grid-template-columns: 1fr auto;
+  }
+
+  .mo-line-qty {
+    display: none;
+  }
+}
+
+/* ZyphraVision parent credit. The mark is a black tile with a white coin
+   knocked out of it, so it is seated on a white chip rather than recoloured -
+   a black square dropped straight onto the near-black footer reads as a hole. */
+.footer-parent {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.footer-parent-chip {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.footer-parent-mark {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.footer-parent-text {
+  font-size: var(--fs-xs);
+  color: var(--on-dark-mute);
+  line-height: 1.4;
+}
+
+.footer-parent-text strong {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   20. PRODUCT MODAL FIT FIXES
+   ========================================================================== */
+
+/* The legacy App.css gave the media column its own white box + border, and
+   the image drew a second one inside it: box-in-a-box. One frame only. */
+.dev-modal-panel .drawer-media-col {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.dev-modal-panel .dev-modal-media-wrap {
+  width: 100%;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+
+.dev-modal-panel .drawer-img-main {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+}
+
+/* Leave room for the absolute close button so the title never runs under it. */
+.dev-modal-panel .drawer-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.dev-modal-panel .dev-modal-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-right: 44px;
+}
+
+.dev-modal-panel .drawer-title {
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* SKU: label, code and copy icon on one line (the icon was wrapping under). */
+.dev-sku-copy-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: nowrap;
+}
+
+.dev-sku-copy-strip .sku-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+/* Actions stack: [stepper | Add to Cart] on one row, WhatsApp full-width below.
+   A later generic rule set this to a 2-column grid, which squeezed
+   "Add to Cart" until it clipped and wrapped the WhatsApp label to 3 lines. */
+.dev-modal-panel .dev-modal-actions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: var(--sp-1);
+}
+
+.dev-modal-panel .dev-modal-cart-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-3);
+}
+
+.dev-modal-panel .dev-modal-cart-row .modal-stepper {
+  height: 44px;
+}
+
+.dev-modal-panel .dev-modal-cart-row .modal-stepper .qty-btn {
+  height: 42px;
+  width: 34px;
+}
+
+.dev-modal-panel .dev-btn-add-lg {
+  flex: 1 1 auto;
+  height: 44px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.dev-modal-panel .dev-rfq-btn {
+  width: 100%;
+  height: 44px;
+  white-space: nowrap;
+}
+
+.dev-modal-panel .modal-essential-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+/* ==========================================================================
+   21. PHONE LAYOUT  (≤ 640px)
+   Two products per row, compact cards, nothing spilling out of its box.
+   ========================================================================== */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+
+  /* ── Shell & Container Proper Edge Fit ── */
+  .app-container {
+    padding-inline: 0 !important;
+  }
+
+  .store-container {
+    padding-inline: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* ── Hero & Shell Container Fit (Balanced Margins, not too short width) ── */
+  .hero-section {
+    padding-block: 4px 10px;
+  }
+
+  .hero-section .store-container {
+    padding-inline: 10px !important;
+  }
+
+  /* ── Hero ── */
+  .hero-ticker-bar {
+    display: inline-flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0.35rem 0.85rem !important;
+    font-size: 12px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-ticker-bar .ticker-sep,
+  .hero-ticker-bar .ticker-item:not(:first-child) {
+    display: none !important;
+  }
+
+  .dev-mcard-actions .dev-mcard-stepper {
+    flex: 1.2 !important;
+    height: 36px !important;
+    margin: 0 !important;
+  }
+
+  .hero-main-card {
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  .hero-badge-pill {
+    font-size: 10.5px;
+    letter-spacing: 0;
+    padding: 5px 10px;
+    max-width: 100%;
+    /* Wrap is allowed at this width, but "4 PM" was breaking across lines and
+       leaving "PM" alone under the pill. balance splits it evenly instead of
+       filling the first line. */
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    line-height: 1.1;
+  }
+
+  .hero-headline-sub {
+    font-size: 1rem;
+  }
+
+  .hero-subtext {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .hero-spread-img {
+    max-width: 220px;
+    height: auto;
+  }
+
+  .hero-actions-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+    width: 100%;
+  }
+
+  .hero-actions-row>* {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-card-meta-strip {
+    gap: 0.4rem 0.75rem;
+    padding-top: 0.6rem;
+  }
+
+  .hero-meta-chip {
+    font-size: 0.7rem;
+  }
+
+  /* ── Spotlight card ── */
+  .hero-spotlight-card {
+    padding: var(--sp-4);
+  }
+
+  .spotlight-img-wrap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .spotlight-title {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .spotlight-chips {
+    justify-content: center;
+  }
+
+  .spotlight-pricing-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+    text-align: center;
+  }
+
+  .spotlight-price {
+    font-size: 1.6rem;
+  }
+
+  .spotlight-price-note {
+    font-size: 11px;
+  }
+
+  .btn-spotlight-add {
+    width: 100%;
+    justify-content: center;
+    height: 42px;
+  }
+
+  .spotlight-more-row {
+    gap: var(--sp-2);
+  }
+
+  .spotlight-mini {
+    padding: 6px;
+    min-width: 0;
+  }
+
+  .spotlight-mini-name {
+    font-size: 11px;
+  }
+
+  .spotlight-mini-price {
+    font-size: 12px;
+  }
+
+  /* ── Product grid: exactly two per row ── */
+  .products-grid,
+  .products-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* ── Compact product card ── */
+  .pro-card {
+    border-radius: var(--r-md);
+    min-width: 0;
+  }
+
+  .pro-card:hover {
+    transform: none;
+  }
+
+  .dev-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px 8px 0;
+    min-width: 0;
+  }
+
+  .dev-sku-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .dev-sku-pill svg {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  .pro-card .dev-stock-badge {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  /* Two cards across a 390px phone leave the header row ~129px. "In Stock"
+     measured 74px of that and the SKU pill got 34px of its 73px, so every SKU
+     rendered as a bare "ETD-". Below 520px the badge keeps its coloured dot and
+     the word is removed from the layout only - it stays in the DOM for screen
+     readers and in the title for hover. The SKU pill, which is the identifier
+     people copy, gets the space back. */
+  @media (max-width: 520px) {
+    .dev-stock-badge .dev-stock-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .dev-stock-badge {
+      position: relative;
+      padding-left: 0;
+    }
+
+    /* With the word gone the badge is just a dot in its pill, so tighten it
+       into a round status chip rather than leaving a rectangular gap of tinted
+       background around one 6px dot. */
+    .dev-stock-badge.in-stock,
+    .dev-stock-badge.out-stock {
+      padding: 3px;
+      border-radius: var(--r-full);
+    }
+
+    .dev-sku-pill span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .pro-card-media {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .pro-card-img {
+    padding: 8px;
+  }
+
+  /* Tapping the card already opens the details; the overlay just hid the image. */
+  .dev-media-overlay {
+    display: none;
+  }
+
+  .pro-card-body {
+    gap: 6px;
+    padding: 8px 8px 10px;
+  }
+
+  .dev-category-row {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 4px;
+  }
+
+  .dev-category-tag,
+  .dev-drone-group-tag {
+    font-size: 9px;
+    padding: 1px 5px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dev-drone-group-tag,
+  .dev-spec-chip-subtle {
+    display: none;
+  }
+
+  .pro-card-title {
+    font-size: 12.5px;
+    line-height: 1.35;
+    min-height: 2.7em;
+    font-weight: 600;
+  }
+
+  .price-row-main {
+    gap: 4px;
+  }
+
+  .pro-price-current {
+    font-size: 1.05rem;
+  }
+
+  .tax-subtext {
+    font-size: 9.5px;
+  }
+
+  /* Qty stepper on phones */
+  .card-action-bar {
+    padding-top: 2px;
+    gap: 0;
+  }
+
+  .card-action-bar .qty-stepper-compact {
+    display: none;
+  }
+
+  .card-action-bar .dev-card-btn {
+    width: 100%;
+    height: 34px;
+    font-size: 12.5px;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+
+  .card-action-bar .dev-card-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .card-action-bar .dev-card-qty-stepper.in-cart {
+    width: 100%;
+    height: 34px;
+    padding: 2px 3px;
+  }
+
+  .card-action-bar .dev-card-qty-stepper.in-cart .dev-card-qty-btn {
+    width: 25px;
+    height: 25px;
+  }
+
+  .card-action-bar .dev-card-qty-stepper.in-cart .dev-card-qty-label {
+    gap: 3px;
+    font-size: 11.5px;
+  }
+
+  .card-action-bar .dev-card-qty-stepper.in-cart .dev-card-qty-count {
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .card-action-bar .dev-card-qty-stepper.in-cart .dev-card-qty-subtext {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ── Pagination: one row ── */
+  .dev-pagination-container {
+    gap: var(--sp-3);
+  }
+
+  .pagination-info-text {
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .pagination-wrap {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .pagination-wrap .page-btn {
+    min-width: 32px;
+    width: auto;
+    height: 32px;
+    padding-inline: 6px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .pagination-ellipsis {
+    padding-inline: 0;
+    font-size: 10px;
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 360px) {
+  .products-grid {
+    gap: 8px;
+  }
+
+  .pro-card-title {
+    font-size: 12px;
+  }
+
+  .card-action-bar .dev-card-btn span {
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================================================
+   22. PHONE CHROME  (≤ 768px)
+   Announcement marquee, filter panel, product sheet, cart-icon fit.
+   ========================================================================== */
+
+/* Cart icon must never be squashed by a long label: the button text may
+   ellipsise, the icon may not shrink. */
+.btn-add-cart svg,
+.dev-card-btn svg,
+.dev-btn-add-lg svg,
+.btn-spotlight-add svg {
+  flex: 0 0 auto;
+}
+
+.btn-add-cart>span,
+.dev-card-btn>span,
+.dev-btn-add-lg>span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Desktop: the strip is a single non-scrolling row of pills, and the duplicate
+   copy (only needed for the looping marquee) is not rendered. The track keeps
+   its own flex layout rather than `display: contents` — flattening it made the
+   pills direct flex children of the scroll container, which is what allowed the
+   trailing number to be compressed off the right edge in the first place. */
+.announcement-track--dup {
+  display: none;
+}
+
+@keyframes announcementMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* ── Announcement strip: continuous right-to-left marquee ── */
+  .top-announcement-strip {
+    overflow: hidden;
+  }
+
+  .announcement-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+    max-width: 100%;
+    padding: 7px 0;
+    overflow: hidden;
+  }
+
+  .announcement-track,
+  .announcement-track--dup {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: var(--sp-3);
+    padding-right: var(--sp-3);
+    animation: announcementMarquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  /* Pills stay whole on the phone too: the marquee slides the whole track, so
+     nothing inside it needs to reflow, and the number cannot come apart. */
+  .announcement-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .announcement-community-link {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  /* Hold the strip still while a finger is on it so the links are tappable. */
+  .announcement-inner:active .announcement-track {
+    animation-play-state: paused;
+  }
+
+  /* ── Trust strip on mobile: keep within margins, rounded corners, never touch edges ── */
+  .trust-strip {
+    margin-inline: 0 !important;
+    border-radius: var(--r-lg, 14px) !important;
+    border: 1px solid var(--line-dark) !important;
+    margin-bottom: var(--sp-4, 16px) !important;
+    margin-top: var(--sp-3, 12px) !important;
+    box-sizing: border-box;
+  }
+
+  /* ── Catalogue filter panel: wrap, never clip ── */
+  .catalog-toolbar {
+    position: static;
+  }
+
+  .toolbar-top-row {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .cat-scroll-container {
+    width: 100%;
+    position: relative;
+    overflow: visible;
+  }
+
+  .cat-scroll-arrow {
+    display: none !important;
+  }
+
+  .category-pill-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    overflow-x: visible;
+    padding: 2px 0;
+    width: 100%;
+  }
+
+  .cat-pill-btn {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 8px;
+    gap: 4px;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  .cat-pill-btn:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    font-size: 11.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .cat-pill-btn>span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cat-pill-count {
+    flex-shrink: 0;
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  /* ── Sub-category strip (Drone Components & groups) on Mobile ── */
+  .dev-subcat-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-sizing: border-box;
+  }
+
+  .dev-subcat-label {
+    flex: none;
+    padding-top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .dev-subcat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .dev-subcat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: all 0.15s ease;
+  }
+
+  .dev-subcat-pill:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    color: var(--text-primary);
+  }
+
+  .dev-subcat-pill.active {
+    background: rgba(34, 211, 238, 0.14);
+    border-color: rgba(34, 211, 238, 0.6);
+    color: var(--cyan, #06b6d4);
+    font-weight: 700;
+  }
+
+  .dev-subcat-pill .cat-pill-count {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  [data-theme="dark"] .dev-subcat-pill .cat-pill-count {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dev-parametric-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+
+  .dev-param-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dev-param-label {
+    flex: none;
+    padding-top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .dev-param-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dev-param-pill {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 561px) {
+    .dev-param-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dev-param-pill {
+      width: auto;
+      padding: 6px 12px;
+    }
+  }
+
+  /* The count belongs to the panel, not to the last group of chips, so it gets
+     its own row and aligns with the labels above it. */
+  .dev-param-telemetry {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .toolbar-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter-left-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .filter-left-group .btn-reset-filters {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .filter-left-group .select-wrapper,
+  .filter-left-group .dev-stock-toggle-btn,
+  .filter-left-group .toggle-switch-wrap,
+  .filter-left-group .dev-toggle-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .filter-right-group {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .filter-right-group .select-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .filter-select,
+  .dev-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* The sort dropdown and the three view buttons were sharing one row, which
+     left the select ~120px and clipped "Featured / Best Availability" to
+     "Featured / Best Availabi". A native <select> cannot ellipsise, so the only
+     real fix is width: the select takes its own row and the view buttons sit
+     under it, right-aligned. */
+  @media (max-width: 560px) {
+    .filter-right-group {
+      flex-wrap: wrap;
+    }
+
+    .filter-right-group .select-wrapper {
+      flex: 1 1 100%;
+    }
+
+    .filter-right-group .dev-view-modes {
+      margin-left: auto;
+    }
+  }
+
+  /* ── Product sheet: everything in one frame ── */
+  /* ── Product sheet on mobile: slide up from down ── */
+  .dev-modal-backdrop {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .dev-modal-panel {
+    position: relative !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: 0 !important;
+    border-inline: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45) !important;
+    animation: sheetUp 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+  }
+
+  .dev-modal-panel .drawer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: start;
+    gap: 10px;
+    padding: 14px 16px 0;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .dev-modal-panel .drawer-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    z-index: 12;
+  }
+
+  /* A small picture: the buyer needs the buttons, not a 400px photo. */
+  .dev-modal-panel .drawer-img-main {
+    height: clamp(110px, 20vh, 160px);
+    max-height: none;
+    aspect-ratio: auto;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .dev-modal-panel .drawer-info-col {
+    gap: 8px;
+  }
+
+  .dev-modal-panel .dev-modal-header-row {
+    padding-right: 0;
+  }
+
+  .dev-modal-panel .drawer-title {
+    font-size: 1rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .dev-modal-panel .dev-sku-copy-strip {
+    font-size: 12px;
+  }
+
+  .dev-modal-panel .dev-modal-admin-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dev-modal-panel .dev-modal-edit-btn {
+    height: 34px;
+    padding-inline: 12px;
+    font-size: 13px;
+    width: auto;
+  }
+
+  .dev-modal-panel .dev-modal-price-box {
+    padding: 10px 12px;
+  }
+
+  .dev-modal-panel .modal-price-val {
+    font-size: 1.4rem;
+  }
+
+  .dev-modal-panel .modal-essential-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .dev-modal-panel .spec-badge-pill {
+    width: auto;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  /* Quantity + Add to Cart pinned to the bottom edge, always visible. The
+     WhatsApp inquiry button is not shown here: it was crowding the row. */
+  .dev-modal-panel .dev-modal-actions-grid {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 4px -16px 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 18px rgba(16, 13, 20, 0.07);
+  }
+
+  .dev-modal-panel .dev-rfq-btn {
+    display: none;
+  }
+
+  .dev-modal-panel .dev-modal-cart-row {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .dev-modal-panel .dev-modal-cart-row .modal-stepper {
+    height: 44px;
+    padding: 2px 4px;
+    flex-shrink: 0;
+  }
+
+  .dev-modal-panel .dev-modal-cart-row .modal-stepper .qty-btn {
+    height: 40px;
+    width: 32px;
+  }
+
+  .dev-modal-panel .dev-btn-add-lg {
+    height: 44px;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 6px;
+    padding-inline: 10px;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: visible;
+  }
+
+  .dev-modal-panel .dev-btn-add-lg svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Respect reduced-motion: no marquee, the strip becomes a normal swipe row. */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .announcement-inner {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .announcement-track {
+    animation: none;
+  }
+
+  .announcement-track--dup {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   SMOOTHNESS
+   Small, cheap motion on the things people press, plus a visible focus ring.
+   Nothing here moves layout - only opacity and transform - so it cannot cause
+   the reflow the earlier UI work was fixing. All of it is switched off under
+   prefers-reduced-motion.
+   ========================================================================== */
+
+/* Buttons and chips acknowledge the press immediately. Without this a tap on
+   a slow frame looks like the tap was missed. */
+.btn-rfq,
+.btn-bom-tool,
+.btn-login,
+.theme-toggle,
+.btn-action-icon,
+.co-cta,
+.co-googlebtn,
+.co-done__cta,
+.btn-add-cart,
+.dev-card-btn,
+.pro-card,
+.dev-param-pill,
+.domain-quick-chip,
+.quick-chip,
+.search-footer-action-btn {
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.btn-rfq:active,
+.btn-bom-tool:active,
+.co-cta:active,
+.co-done__cta:active,
+.btn-add-cart:active,
+.dev-card-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Cards lift a hair on hover rather than jumping. */
+@media (hover: hover) {
+  .pro-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+}
+
+/* Keyboard users currently get no visible ring on the shared chrome buttons;
+   :focus-visible rules exist for some of it but not all. */
+.btn-rfq:focus-visible,
+.btn-bom-tool:focus-visible,
+.btn-login:focus-visible,
+.theme-toggle:focus-visible,
+.co-cta:focus-visible,
+.co-googlebtn:focus-visible,
+.co-done__cta:focus-visible,
+.pro-card:focus-visible,
+.dev-param-pill:focus-visible,
+.search-clear-btn:focus-visible {
+  outline: 2px solid var(--violet-300);
+  outline-offset: 2px;
+  border-radius: var(--r-md);
+}
+
+/* Fields feel like fields when focused instead of only getting a border tint. */
+.co-input,
+.co-textarea,
+.filter-select,
+.dev-select {
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.co-input:focus,
+.co-textarea:focus,
+.filter-select:focus,
+.dev-select:focus {
+  border-color: var(--violet-400);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn-rfq,
+  .btn-bom-tool,
+  .btn-login,
+  .theme-toggle,
+  .btn-action-icon,
+  .co-cta,
+  .co-googlebtn,
+  .co-done__cta,
+  .btn-add-cart,
+  .dev-card-btn,
+  .pro-card,
+  .dev-param-pill,
+  .domain-quick-chip,
+  .quick-chip,
+  .search-footer-action-btn,
+  .co-input,
+  .co-textarea,
+  .filter-select,
+  .dev-select {
+    transition: none;
+  }
+
+  .btn-rfq:active,
+  .btn-bom-tool:active,
+  .co-cta:active,
+  .co-done__cta:active,
+  .btn-add-cart:active,
+  .dev-card-btn:active,
+  .pro-card:hover {
+    transform: none;
+  }
+}
+
+/* ── Order chat (customer side) ─────────────────────────────────────────── */
+
+.mo-chat-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: linear-gradient(135deg, #f6f2ff 0%, #fdfcff 100%);
+  border-radius: 14px;
+}
+
+.mo-chat-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 9px;
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.mo-chat-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.mo-chat-banner-copy strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #1c1930;
+}
+
+.mo-chat-banner-copy p {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.mo-chat-banner-x {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: 8px;
+  flex: none;
+}
+
+.mo-chat-banner-x:hover {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+}
+
+.mo-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  background: #f7f4ff;
+  color: #6d28d9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+}
+
+.mo-chat-btn:hover {
+  background: #ede9fe;
+  border-color: #7c3aed;
+}
+
+.mo-chat-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mo-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(12, 10, 18, 0.68);
+  backdrop-filter: blur(4px);
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+}
+
+.mo-chat-modal {
+  width: min(560px, 100%);
+  max-height: min(88vh, 760px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #fff;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(10, 8, 16, 0.4);
+  padding: 0.85rem;
+  overflow: hidden;
+  touch-action: pan-y !important;
+  overscroll-behavior: contain !important;
+}
+
+.mo-chat-modal .chat-root {
+  min-height: 320px;
+}
+
+.mo-chat-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mo-chat-modal-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1c1930;
+}
+
+.mo-chat-modal-head button {
+  border: none;
+  background: #f3f4f6;
+  color: #4b5563;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mo-chat-modal-head button:hover {
+  background: #ede9fe;
+  color: #6d28d9;
+}

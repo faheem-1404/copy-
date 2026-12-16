@@ -1,0 +1,8 @@
+{
+ "note": "Accounts allowed to open the store admin control (catalog Cleanup panel) and the Desk back-office. Edit this file; both the browser and the dev server re-read it on every request, so no restart is needed. Matching is exact on the lowercased address, and both sides check it: the UI hides the button, and the dev-server endpoint rejects any write whose verified account is not on this list. Keep in sync with the isCatalogAdmin list in firestore.rules. Do NOT rely on the UI check alone - it is only a convenience.",
+ "updated": "2026-11-28",
+ "emails": [
+  "faheemabd1404@gmail.com",
+  "faheemofficial1404@gmail.com"
+ ]
+}

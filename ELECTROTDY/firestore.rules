@@ -1,0 +1,463 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Customers ────────────────────────────────────────────────────────────
+    // A customer document belongs to exactly one authenticated account.
+    // Anonymous ("Quick Campus") sessions are real Firebase sessions, so they
+    // are covered by the same uid check — there is no wildcard write anymore.
+    match /customers/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+
+      // Per-account order history.
+      match /orders/{orderId} {
+        allow read: if isOwner(userId) || isCatalogAdmin();
+        allow create: if isOwner(userId);
+        allow update, delete: if isCatalogAdmin();
+      }
+
+      // The account's live cart, so a basket survives a device change. Only the
+      // owner may touch it, and only on their own uid.
+      match /cart/{cartId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ── Vendor portal profiles ───────────────────────────────────────────────
+    // Each approved vendor manages only their own profile document (keyed by
+    // Firebase Auth uid). Created on first Google sign-in from VendorAuth.
+    match /vendors/{vendorId} {
+      allow read: if isVendor() && request.auth.uid == vendorId;
+      allow create, update: if isVendor() && request.auth.uid == vendorId;
+      allow delete: if false;
+    }
+
+    // Allowed campus coordinators and store admins who can view orders & commission payouts
+    function isCoordinatorOrAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && (
+          isCatalogAdmin()
+          || request.auth.token.email.lower() in [
+               'faheemabd1404@gmail.com',
+               'faheemofficial1404@gmail.com',
+               'electrotdy@gmail.com',
+               'zyphravision@gmail.com',
+               'adithiayamuruganks@gmail.com',
+               'frolicky2411@gmail.com',
+               'sscdoesbeatbox@gmail.com',
+               'cshaarish@gmail.com',
+               'rithishgr8@gmail.com',
+               'ramankandhan11@gmail.com',
+               'sivaneshgnanasekar183@gmail.com',
+               'naveensrinath.s14@gmail.com',
+               'adithiayamurugan@gmail.com',
+               'hemaxfah@gmail.com'
+             ]
+        );
+    }
+
+    // ── Vendor portal access ─────────────────────────────────────────────────
+    // Approved vendor emails may read orders (portal lists them client-side)
+    // and update only vendor workflow fields on orders assigned to them.
+    function isVendor() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+             'manansurana2503@gmail.com',
+             'bulljony007@gmail.com',
+             'zyphravision@gmail.com',
+             'bulljonny007@gmail.com',
+             'faheemabd1404@gmail.com',
+             'faheemofficial1404@gmail.com'
+           ];
+    }
+
+    // ── Orders ──────────────────────────────────────────────────────────────
+    // Anyone signed in may place an order; the order must carry their own uid
+    // and an email, so records are always attributable and searchable.
+    // Campus coordinators read only orders the store owner has explicitly
+    // granted (`accessGranted == true`), so a promo code alone never exposes
+    // someone else's order. Super admins read everything. The owner and the
+    // super-admin accounts are the only ones that may update or delete an
+    // order.
+    // Vendors read all orders and may update vendorStatus/vendorNotes on
+    // orders that are unassigned or already assigned to them.
+    match /orders/{orderId} {
+      allow create: if request.auth != null
+                    && request.resource.data.customerUid == request.auth.uid
+                    && request.resource.data.customerEmail is string
+                    && request.resource.data.customerEmail.size() > 3;
+      allow read: if isSuperAdmin()
+                    || (isCoordinatorOrAdmin() && resource.data.get('accessGranted', false) == true)
+                    || isVendor();
+      allow update: if isSuperAdmin()
+                    || (isCoordinatorOrAdmin() && resource.data.get('accessGranted', false) == true)
+                    || (isVendor()
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                             .hasOnly(['vendorStatus', 'vendorNotes', 'vendorLastActionAt', 'vendorId', 'vendorItemPrices'])
+                        && (resource.data.get('vendorId', '') == ''
+                            || resource.data.get('vendorId', '') == request.auth.uid));
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Order chat (vendor ⇄ customer, monitored by super admin) ────────────
+    // messages/{msgId} is the immutable message log; threads/{orderId} is the
+    // denormalised inbox meta (unread counters + last message preview).
+    // Membership always derives from the PARENT order via get() — customers
+    // have no read rule on `orders/{orderId}` itself, so this is the only
+    // place their access is proven. Message docs are structurally PII-free:
+    // the hasOnly allowlist below rejects any phone/email-shaped field.
+    match /orders/{orderId}/messages/{msgId} {
+      function parentOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+      function isOrderCustomer() {
+        return request.auth != null
+          && parentOrder().get('customerUid', '') == request.auth.uid;
+      }
+      function isOrderVendor() {
+        return isVendor()
+          && (parentOrder().get('vendorId', '') == ''
+              || parentOrder().get('vendorId', '') == request.auth.uid);
+      }
+      function isOrderStaff() {
+        return isSuperAdmin()
+          || (isCoordinatorOrAdmin() && parentOrder().get('accessGranted', false) == true)
+          || isVendor();
+      }
+      allow read: if isOrderStaff() || isOrderCustomer() || isOrderVendor();
+
+      function validMessageShape() {
+        return request.resource.data.keys().hasOnly(
+                 ['senderRole', 'senderUid', 'senderAlias', 'text', 'original',
+                  'en', 'lang', 'needsTranslation', 'imageUrl', 'createdAt'])
+               && request.resource.data.senderRole in ['customer', 'vendor', 'admin', 'system']
+               && request.resource.data.senderUid is string
+               && request.resource.data.senderUid.size() <= 64
+               && request.resource.data.senderAlias is string
+               && request.resource.data.senderAlias.size() <= 40
+               && request.resource.data.text is string
+               && request.resource.data.text.size() <= 4000
+               && request.resource.data.original is string
+               && request.resource.data.original.size() <= 4000
+               && request.resource.data.en is string
+               && request.resource.data.en.size() <= 4000
+               && (request.resource.data.text.size() > 0
+                   || request.resource.data.imageUrl.size() > 0)
+               && request.resource.data.lang is string
+               && request.resource.data.needsTranslation is bool
+               && request.resource.data.imageUrl is string
+               && (request.resource.data.imageUrl == ''
+                   || request.resource.data.imageUrl.matches('^https://firebasestorage\\.googleapis\\.com/'));
+      }
+      allow create: if validMessageShape()
+                    && ((isOrderCustomer()
+                         && request.resource.data.senderRole in ['customer', 'system'])
+                        || (isOrderVendor()
+                            && request.resource.data.senderRole in ['vendor', 'system', 'admin'])
+                        || (isSuperAdmin()
+                            || (isCoordinatorOrAdmin() && parentOrder().get('accessGranted', false) == true)
+                            || isVendor())
+                            && request.resource.data.senderRole in ['admin', 'system', 'customer', 'vendor']);
+      // Messages are immutable — corrections are new messages; read receipts
+      // live on the thread doc instead.
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Order Notes: independent backup channel ────────────────────────────
+    // Written AUTOMATICALLY by the chat client when the primary `messages`
+    // write is rejected, so a send can never be lost to a rules/network
+    // problem on one collection. The payload is the identical message plus
+    // three envelope fields (orderId / msgId / kind); msgId is the SAME id
+    // the primary write used, so readers merge the two channels and dedupe
+    // by doc id — a message that lands in both renders exactly once, and a
+    // retry of the same send upserts rather than duplicating.
+    // Trust model mirrors `messages` exactly.
+    match /orders/{orderId}/notes/{msgId} {
+      function parentOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+      function isOrderCustomer() {
+        return request.auth != null
+          && parentOrder().get('customerUid', '') == request.auth.uid;
+      }
+      function isOrderVendor() {
+        return isVendor()
+          && (parentOrder().get('vendorId', '') == ''
+              || parentOrder().get('vendorId', '') == request.auth.uid);
+      }
+      function isOrderStaff() {
+        return isSuperAdmin()
+          || (isCoordinatorOrAdmin() && parentOrder().get('accessGranted', false) == true)
+          || isVendor();
+      }
+
+      allow read: if isOrderStaff() || isOrderCustomer() || isOrderVendor();
+
+      function validNoteShape() {
+        return request.resource.data.keys().hasOnly(
+                 ['senderRole', 'senderUid', 'senderAlias', 'text', 'original',
+                  'en', 'lang', 'needsTranslation', 'imageUrl', 'createdAt',
+                  'orderId', 'msgId', 'kind'])
+               && request.resource.data.orderId == orderId
+               && request.resource.data.msgId == msgId
+               && request.resource.data.kind == 'chat-backup'
+               && request.resource.data.senderRole in ['customer', 'vendor', 'admin', 'system']
+               && request.resource.data.senderUid is string
+               && request.resource.data.senderUid.size() <= 64
+               && request.resource.data.senderAlias is string
+               && request.resource.data.senderAlias.size() <= 40
+               && request.resource.data.text is string
+               && request.resource.data.text.size() <= 4000
+               && request.resource.data.original is string
+               && request.resource.data.original.size() <= 4000
+               && request.resource.data.en is string
+               && request.resource.data.en.size() <= 4000
+               && (request.resource.data.text.size() > 0
+                   || request.resource.data.imageUrl.size() > 0)
+               && request.resource.data.lang is string
+               && request.resource.data.needsTranslation is bool
+               && request.resource.data.imageUrl is string
+               && (request.resource.data.imageUrl == ''
+                   || request.resource.data.imageUrl.matches('^https://firebasestorage\\.googleapis\\.com/'));
+      }
+      allow create: if validNoteShape()
+                    && ((isOrderCustomer()
+                         && request.resource.data.senderRole in ['customer', 'system'])
+                        || (isOrderVendor()
+                            && request.resource.data.senderRole in ['vendor', 'system', 'admin'])
+                        || (isSuperAdmin()
+                            || (isCoordinatorOrAdmin() && parentOrder().get('accessGranted', false) == true)
+                            || isVendor())
+                            && request.resource.data.senderRole in ['admin', 'system', 'customer', 'vendor']);
+      // Backup notes are written once and never rewritten.
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+
+    match /threads/{orderId} {
+      function parentOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+
+      // ── Reads are split get/list on purpose ──────────────────────────────
+      // • get: single-document reads fully specify {orderId}, so get(parentOrder)
+      //   is legal here. The vendor branch tolerates `resource == null` because
+      //   the client probes the thread (exists=false) before the first message.
+      // • list: during list evaluation the doc-ID wildcard is UNBOUND and rules
+      //   are not filters — get() is impossible. Every list query must therefore
+      //   constrain the exact fields referenced below:
+      //     customer inbox → where('customerUid', '==', uid)
+      //     vendor inbox   → where('vendorId','==',uid) + where('vendorId','==','')
+      //                      (two queries merged client-side in
+      //                       subscribeRecentThreads — shared/chat/firebase-ops.js)
+      //     admin inbox    → isSuperAdmin() (no resource refs → any query passes)
+      //     coordinators   → get() only (single doc, parent order is bound so
+      //                      accessGranted can be proven). They have no list
+      //                      branch: a list query cannot prove accessGranted.
+      allow get: if isSuperAdmin()
+                    || (isCoordinatorOrAdmin()
+                        && parentOrder().get('accessGranted', false) == true)
+                    || (request.auth != null
+                        && parentOrder().get('customerUid', '') == request.auth.uid)
+                    || (isVendor()
+                        && (resource == null
+                            || resource.data.get('vendorId', '') == ''
+                            || resource.data.vendorId == request.auth.uid));
+
+      allow list: if isSuperAdmin()
+                    || (request.auth != null
+                        && resource.data.get('customerUid', '') == request.auth.uid)
+                    || (isVendor()
+                        && (resource.data.get('vendorId', '') == ''
+                            || resource.data.vendorId == request.auth.uid));
+
+      function validThreadShape() {
+        return request.resource.data.keys().hasOnly(
+                 ['orderId', 'customerUid', 'customerAlias', 'vendorId', 'vendorName',
+                  'vendorLang', 'lastMessageAt', 'lastMessagePreview', 'lastMessageRole',
+                  'unread', 'updatedAt', 'status', 'orderRef'])
+               && request.resource.data.get('lastMessagePreview', '').size() <= 400
+               && request.resource.data.get('customerAlias', '').size() <= 120
+               && request.resource.data.get('vendorName', '').size() <= 120
+               && request.resource.data.get('vendorLang', 'en').size() <= 12
+               && request.resource.data.get('lastMessageRole', 'system')
+                    in ['customer', 'vendor', 'admin', 'system'];
+      }
+
+      // Update-time shape check: only the CHANGED keys must be on the
+      // allowlist (plus the size caps). The full-doc hasOnly above rejects an
+      // update to any thread doc that carries a legacy field written before
+      // this schema — one stray key bricks every writer of that thread, which
+      // showed up as "Message could not be sent" for customer, vendor and
+      // owner alike. Creates still enforce the strict full-doc check, so no
+      // new field (or PII) can ever be introduced.
+      function validThreadUpdate() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['orderId', 'customerUid', 'customerAlias', 'vendorId', 'vendorName',
+                  'vendorLang', 'lastMessageAt', 'lastMessagePreview', 'lastMessageRole',
+                  'unread', 'updatedAt', 'status', 'orderRef'])
+               && request.resource.data.get('lastMessagePreview', '').size() <= 400
+               && request.resource.data.get('customerAlias', '').size() <= 120
+               && request.resource.data.get('vendorName', '').size() <= 120
+               && request.resource.data.get('vendorLang', 'en').size() <= 12
+               && request.resource.data.get('lastMessageRole', 'system')
+                    in ['customer', 'vendor', 'admin', 'system'];
+      }
+
+      // Per-role update key caps (before → after diff). A customer can never
+      // touch vendor fields and a vendor can never touch customer fields, so
+      // thread.vendorId cannot be hijacked and one side cannot spoof the
+      // other's inbox preview.
+      function customerThreadKeys() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['customerUid', 'customerAlias', 'orderRef',
+                  'lastMessageAt', 'lastMessagePreview', 'lastMessageRole',
+                  'updatedAt', 'unread']);
+      }
+      function vendorThreadKeys() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['vendorId', 'vendorName', 'vendorLang', 'orderRef',
+                  'lastMessageAt', 'lastMessagePreview', 'lastMessageRole',
+                  'updatedAt', 'unread']);
+      }
+      // Coordinators may reply and bump badges on unlocked orders, but never
+      // claim a thread as vendor or rewrite the customer identity.
+      function coordinatorThreadKeys() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['customerUid', 'customerAlias', 'orderRef',
+                  'lastMessageAt', 'lastMessagePreview', 'lastMessageRole',
+                  'updatedAt', 'unread']);
+      }
+
+      allow create: if validThreadShape()
+                    && ((request.auth != null
+                         && parentOrder().get('customerUid', '') == request.auth.uid
+                         && request.resource.data.get('customerUid', '')
+                              == request.auth.uid)
+                        || isSuperAdmin()
+                        || (isCoordinatorOrAdmin()
+                            // A coordinator may seed a thread only on an order
+                            // the owner has explicitly unlocked.
+                            && parentOrder().get('accessGranted', false) == true)
+                        || (isVendor()
+                            // Threads may only be created on orders the vendor
+                            // can actually work (unassigned or their own), and
+                            // only claiming themselves as the thread vendor.
+                            && (parentOrder().get('vendorId', '') == ''
+                                || parentOrder().get('vendorId', '')
+                                     == request.auth.uid)
+                            && (request.resource.data.get('vendorId', '') == ''
+                                || request.resource.data.get('vendorId', '')
+                                     == request.auth.uid)));
+
+      allow update: if validThreadUpdate()
+                    && ((request.auth != null
+                         && parentOrder().get('customerUid', '') == request.auth.uid
+                         && request.resource.data.get('customerUid', '')
+                              == request.auth.uid
+                         && customerThreadKeys())
+                        || isSuperAdmin()
+                        || (isCoordinatorOrAdmin()
+                            // Coordinators reply on unlocked orders only, and
+                            // only on conversation keys — never vendor claim.
+                            && parentOrder().get('accessGranted', false) == true
+                            && coordinatorThreadKeys())
+                        || (isVendor()
+                            // Ownership: unassigned or already theirs — never a
+                            // thread another vendor has claimed (anti-hijack).
+                            && (resource.data.get('vendorId', '') == ''
+                                || resource.data.vendorId == request.auth.uid)
+                            // Parent scoping: the ORDER must be unassigned or
+                            // theirs, so they cannot claim a rival's order.
+                            && (parentOrder().get('vendorId', '') == ''
+                                || parentOrder().get('vendorId', '')
+                                     == request.auth.uid)
+                            // May keep or claim vendorId, never reassign it.
+                            && request.resource.data.get('vendorId', '')
+                             in ['', request.auth.uid]
+                            && vendorThreadKeys()));
+
+      allow delete: if isSuperAdmin();
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // ── Store catalog controls (hidden products + owner edits) ────────────────
+    // The Cleanup panel and the product editor write here.
+    //
+    // These used to be JSON files written by a local dev-server endpoint, which
+    // meant the features only worked on the owner's laptop and could not exist
+    // on a deployed site at all. Storing them in Firestore makes the security
+    // rules the backend: no server-side token verification code to maintain,
+    // and no file-writing endpoint on the public site.
+    //
+    // The allowlist is duplicated here on purpose. A rules file is the only
+    // thing standing between a stranger's account and the storefront's prices,
+    // so it must not depend on anything the client controls. Keep in sync with
+    // frontend/admin-controls/data/admin_emails.json.
+    function isCatalogAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+             'faheemabd1404@gmail.com',
+             'faheemofficial1404@gmail.com'
+           ];
+    }
+
+    // Owner-level accounts. Kept in sync with SUPER_ADMIN_EMAILS in
+    // frontend/src/config/coordinators.js — the UI treats all four as super
+    // admin, so rules must not silently deny the other three (that mismatch
+    // used to block non-faheem owners from reading ungranted orders).
+    function isSuperAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+             'faheemabd1404@gmail.com',
+             'faheemofficial1404@gmail.com',
+             'electrotdy@gmail.com'
+           ];
+    }
+
+    // Single documents, read by everyone so the storefront can apply the
+    // hidden/edited state and live staff/coordinator permissions, but writable only by an allowlisted account.
+    match /catalogControls/{controlDoc} {
+      allow read: if true;
+      allow write: if isCatalogAdmin();
+    }
+
+    // Only the Core service account may read or write the transactional ledger.
+    match /inventoryItems/{itemId} {
+      allow read, write: if false;
+    }
+    match /reservedOrders/{orderId} {
+      allow read, write: if false;
+    }
+    match /crmSyncOutbox/{orderId} {
+      allow read, write: if false;
+    }
+
+    // ── Desk (owner back-office) ─────────────────────────────────────────────
+    // AI-analyzed price-slip orders. Same readers as the master orders log so
+    // the Desk board and Coordinator Hub stay consistent; writes only from
+    // allowlisted desk accounts.
+    match /deskOrders/{orderId} {
+      allow read: if isCoordinatorOrAdmin();
+      allow create, update: if isCoordinatorOrAdmin();
+      allow delete: if isCatalogAdmin();
+    }
+
+    // Vendor bills master (uploaded Excel of audited vendor bills) used by
+    // Desk bill analysis for vendor-reference columns and profit mapping.
+    match /deskVendor/{docId} {
+      allow read: if isCoordinatorOrAdmin();
+      allow write: if isCatalogAdmin();
+    }
+  }
+}

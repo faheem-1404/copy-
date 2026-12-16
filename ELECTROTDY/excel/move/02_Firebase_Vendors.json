@@ -1,0 +1,19 @@
+{
+  "total_vendors": 2,
+  "vendors": [
+    {
+      "id": "FsQLdvW4gOQ3nIEXufZEzERfMYz1",
+      "email": "bulljonny007@gmail.com",
+      "name": "Bull Jonny id gmail",
+      "status": null,
+      "createdAt": "2026-11-19T12:41:33.270000+00:00"
+    },
+    {
+      "id": "GNnjlViiShbpwnuZVMmZ5IF2pq13",
+      "email": "zyphravision@gmail.com",
+      "name": "Zyphra Vision",
+      "status": null,
+      "createdAt": "2026-11-17T16:43:03.674000+00:00"
+    }
+  ]
+}

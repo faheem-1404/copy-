@@ -1,0 +1,148 @@
+{
+  "coordinators": [
+    {
+      "email": "frolicky2411@gmail.com",
+      "name": "Jagadheshvar",
+      "role": "VIT Hostel Coordinator",
+      "college": "VIT Chennai Campus",
+      "shortCollege": "VIT Chennai",
+      "promoCode": "VIT001",
+      "promoCodes": ["VIT001"],
+      "commissionRate": 0.05,
+      "phone": "+91 733 903 0668",
+      "active": true
+    },
+    {
+      "email": "sscdoesbeatbox@gmail.com",
+      "name": "Saicharan",
+      "role": "Velammal I-Tech Coordinator",
+      "college": "Velammal Institute of Technology & Engineering College",
+      "shortCollege": "Velammal I-Tech",
+      "promoCode": "VEL001",
+      "promoCodes": ["VEL001", "VITEC001"],
+      "commissionRate": 0.05,
+      "phone": "+91 73581 95193",
+      "active": true
+    },
+    {
+      "email": "cshaarish@gmail.com",
+      "name": "Haarish",
+      "role": "Sri Sairam Coordinator",
+      "college": "Sri Sairam Engineering College",
+      "shortCollege": "Sri Sairam",
+      "promoCode": "SAI001",
+      "promoCodes": ["SAI001"],
+      "commissionRate": 0.05,
+      "phone": "+91 73588 34639",
+      "active": true
+    },
+    {
+      "email": "rithishgr8@gmail.com",
+      "name": "Rithish",
+      "role": "SRM VEC Coordinator",
+      "college": "SRM Institute of Science and Technology, Velachery (SRM VEC)",
+      "shortCollege": "SRM VEC",
+      "promoCode": "SRMV001",
+      "promoCodes": ["SRMV001"],
+      "commissionRate": 0.05,
+      "phone": "+91 93427 45600",
+      "active": true
+    },
+    {
+      "email": "ramankandhan11@gmail.com",
+      "name": "Raman Kandhan",
+      "role": "CIT Coordinator",
+      "college": "Chennai Institute of Technology",
+      "shortCollege": "CIT Chennai",
+      "promoCode": "RAMAN11",
+      "promoCodes": ["RAMAN11", "CIT001"],
+      "commissionRate": 0.05,
+      "phone": "+91 98400 00000",
+      "active": true
+    },
+    {
+      "email": "sivaneshgnanasekar183@gmail.com",
+      "name": "Sivanesh",
+      "role": "SRM EEC Coordinator",
+      "college": "SRM Easwari Engineering College",
+      "shortCollege": "SRM Easwari",
+      "promoCode": "SRME001",
+      "promoCodes": ["SRME001"],
+      "commissionRate": 0.05,
+      "phone": "+91 72004 01913",
+      "active": true
+    },
+    {
+      "email": "naveensrinath.s14@gmail.com",
+      "name": "Naveen",
+      "role": "Saveetha Engineering Coordinator",
+      "college": "Saveetha Engineering College",
+      "shortCollege": "Saveetha",
+      "promoCode": "SAV001",
+      "promoCodes": ["SAV001"],
+      "commissionRate": 0.05,
+      "phone": "+91 95000 00000",
+      "active": true
+    },
+    {
+      "email": "adithiayamurugan@gmail.com",
+      "name": "Adithiaya",
+      "role": "Campus Coordinator",
+      "college": "CHECK001",
+      "shortCollege": "CHECK001",
+      "promoCode": "CHECK001",
+      "promoCodes": ["CHECK001"],
+      "commissionRate": 0.05,
+      "phone": "",
+      "active": true
+    },
+    {
+      "email": "faheemabd1404@gmail.com",
+      "name": "Faheem Abdullah",
+      "role": "Central Desk & Founder",
+      "college": "ELECTRODY Central Campus Network",
+      "shortCollege": "Electrody Central",
+      "promoCode": "FAHEEM17",
+      "promoCodes": ["FAHEEM17"],
+      "commissionRate": 0.05,
+      "phone": "+91 88254 71588",
+      "active": true
+    },
+    {
+      "email": "faheemofficial1404@gmail.com",
+      "name": "Faheem Official",
+      "role": "Central Desk & Super Admin",
+      "college": "ELECTRODY Central Campus Network",
+      "shortCollege": "Electrody Central",
+      "promoCode": "FAHEEM17",
+      "promoCodes": ["FAHEEM17"],
+      "commissionRate": 0.05,
+      "phone": "+91 88254 71588",
+      "active": true
+    },
+    {
+      "email": "hemaxfah@gmail.com",
+      "name": "Hemax",
+      "role": "Campus Coordinator",
+      "college": "Campus Coordinator",
+      "shortCollege": "Hemax",
+      "promoCode": "HEMAX01",
+      "promoCodes": ["HEMAX01"],
+      "commissionRate": 0.05,
+      "phone": "",
+      "active": true
+    },
+    {
+      "email": "zyphravision@gmail.com",
+      "name": "Zyphra Vision",
+      "role": "Campus Coordinator",
+      "college": "Campus Coordinator",
+      "shortCollege": "Zyphra",
+      "promoCode": "FAHEEM17",
+      "promoCodes": ["FAHEEM17"],
+      "commissionRate": 0.05,
+      "phone": "",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+/* ==========================================================================
+   ELECTRODY - Ultra Smooth 60/120Hz Web Experience & Rendering Engine
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 1. Smooth Native Scrolling & Text Rendering ── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'cv11' 1;
+}
+
+body {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  background-color: var(--bg-main, #09090b);
+  color: var(--text-primary, #f8fafc);
+}
+
+/* ── 2. Momentum & Touch Scrolling for Mobile / Tablets ── */
+body,
+.scrollable,
+.dev-table-wrap,
+.cart-items-list,
+.cart-slide-panel,
+.drawer-backdrop,
+.modal-overlay,
+.pro-modal-container,
+.catalog-container,
+.category-pills,
+.desk-orders-grid,
+.coord-container {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── 3. High-Performance GPU Layer Promotion & Content Visibility ──
+   Drastically cuts layout & paint times by deferring offscreen DOM elements.
+   Essential for catalogs with thousands of components. ── */
+.pro-card,
+.dev-table-row,
+.dev-mcard,
+.dev-table-card,
+.desk-order-card,
+.cat-pill {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 300px;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* ── 4. Silky Micro-Interactions & Spring Transitions ── */
+button,
+a,
+input,
+select,
+textarea,
+.cat-pill,
+.pro-card,
+.dev-card-btn,
+.btn-whatsapp-rfq {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover elevation with hardware acceleration */
+.pro-card:hover {
+  transform: translateY(-3px) translateZ(0);
+}
+
+button:active,
+.btn-primary:active,
+.dev-card-btn:active {
+  transform: scale(0.975) translateZ(0);
+}
+
+/* ── 5. Fluid Image Rendering & Progressive Fade-in ── */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.table-img-thumb,
+.pro-card-img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── 6. Fixed Shells & Floating Elements (Jitter Prevention) ── */
+.site-header,
+.mobile-bottom-nav,
+.cart-slide-panel,
+.pro-modal-container,
+.desk-fab,
+.floating-whatsapp {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── 7. Custom Slim Modern Scrollbar ── */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.55);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+/* ── 8. Reduce Motion Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

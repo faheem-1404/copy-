@@ -1,0 +1,17 @@
+<USER_REQUEST>
+add these data to respective html and i want to check if they are prorper 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-04T22:40:04+05:30.
+
+The user's current state is as follows:
+Active Document: /Users/shawn/ELECTRODY/firebase.json (LANGUAGE_JSON)
+Cursor is on line: 1
+Other open documents:
+- /Users/shawn/ELECTRODY/enrich_catalog.py (LANGUAGE_PYTHON)
+- /Users/shawn/ELECTRODY/frontend/vite.config.js (LANGUAGE_JAVASCRIPT)
+- /Users/shawn/ELECTRODY/scratch/run_tunnel.py (LANGUAGE_PYTHON)
+- /Users/shawn/ELECTRODY/scratch/batch_05_verified.csv (LANGUAGE_UNSPECIFIED)
+- /Users/shawn/ELECTRODY/frontend/src/context/AuthContext.jsx (LANGUAGE_JAVASCRIPT)
+No browser pages are currently open.
+</ADDITIONAL_METADATA>

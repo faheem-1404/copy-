@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ELECTRODY · Team 05 · Image Verification Station · 200 Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;--bg2:#090d18;--bg3:#0f1623;
+  --card:#0e1525;--card2:#141f33;--card3:#192540;
+  --b:rgba(255,255,255,.07);--b2:rgba(255,255,255,.13);--b3:rgba(255,255,255,.2);
+  --blue:#3b82f6;--blue2:#60a5fa;--blue3:#93c5fd;
+  --purple:#8b5cf6;--purple2:#a78bfa;
+  --cyan:#06b6d4;--cyan2:#22d3ee;
+  --green:#10b981;--green2:#34d399;
+  --red:#ef4444;--red2:#f87171;
+  --amber:#f59e0b;--amber2:#fbbf24;
+  --pink:#ec4899;--rose:#f43f5e;
+  --text:#f1f5f9;--text2:#cbd5e1;--muted:#64748b;--muted2:#94a3b8;
+  --gblue:rgba(59,130,246,.18);--gpurple:rgba(139,92,246,.15);
+  --ggreen:rgba(16,185,129,.18);--gred:rgba(239,68,68,.18);
+  --gamber:rgba(245,158,11,.18);--gcyan:rgba(6,182,212,.15);
+  --r:14px;--r2:10px;--r3:7px;--r4:5px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 1000px 700px at 5% 0%,rgba(59,130,246,.055) 0%,transparent 65%),
+    radial-gradient(ellipse 700px 600px at 95% 100%,rgba(139,92,246,.055) 0%,transparent 65%),
+    radial-gradient(ellipse 500px 400px at 50% 55%,rgba(6,182,212,.03) 0%,transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.025;
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ─ HEADER ─ */
+header{
+  position:sticky;top:0;z-index:300;
+  background:rgba(5,8,15,.92);backdrop-filter:blur(28px) saturate(200%);
+  border-bottom:1px solid var(--b);
+}
+.hdr{
+  max-width:1700px;margin:0 auto;padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;height:68px;
+}
+.logo{display:flex;align-items:center;gap:.875rem}
+.logo-icon{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;color:#fff;letter-spacing:-.03em;
+  box-shadow:0 0 24px rgba(124,58,237,.5);
+}
+.logo-text{display:flex;flex-direction:column}
+.logo-main{font-size:1.05rem;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:.68rem;font-weight:600;color:var(--muted2);letter-spacing:.04em;text-transform:uppercase;margin-top:.05rem}
+.team-badge{
+  display:flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));
+  border:1px solid rgba(139,92,246,.3);border-radius:9999px;
+  padding:.35rem 1rem;font-size:.78rem;font-weight:800;
+  letter-spacing:.04em;color:var(--purple2);
+  box-shadow:0 0 20px rgba(139,92,246,.2);
+}
+.hdr-btns{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.hbtn{
+  font-family:inherit;font-size:.78rem;font-weight:700;
+  padding:.42rem 1rem;border-radius:var(--r3);border:none;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:.35rem;
+}
+.hbtn-sheet{background:linear-gradient(135deg,#047857,#059669);color:#fff;box-shadow:0 0 16px rgba(5,150,105,.3)}
+.hbtn-sheet:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(5,150,105,.5)}
+.hbtn-csv{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff}
+.hbtn-csv:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(2,132,199,.4)}
+.hbtn-export{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--b2)}
+.hbtn-export:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.hbtn-auto{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
+.hbtn-auto:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,92,246,.4)}
+.hbtn-reset{background:rgba(239,68,68,.15);color:var(--red2);border:1px solid rgba(239,68,68,.3)}
+.hbtn-reset:hover{background:rgba(239,68,68,.25)}
+
+/* ─ PROGRESS ─ */
+.prog-bar-wrap{
+  background:rgba(9,13,24,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--b);padding:.6rem 2rem;
+  position:sticky;top:68px;z-index:200;
+}
+.prog-inner{
+  max-width:1700px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1.25rem;
+}
+.prog-track{height:7px;border-radius:9999px;background:rgba(255,255,255,.06);overflow:hidden}
+.prog-fill{
+  height:100%;border-radius:9999px;
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan),var(--green));
+  background-size:300% 100%;
+  animation:progShimmer 3s linear infinite;
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 14px rgba(59,130,246,.6);
+}
+@keyframes progShimmer{0%{background-position:100% 0}100%{background-position:0% 0}}
+.prog-txt{
+  font-size:.75rem;font-weight:700;color:var(--muted2);
+  font-family:'JetBrains Mono',monospace;white-space:nowrap;
+}
+.sheet-sync-badge{
+  font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:9999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--b2);
+  display:flex;align-items:center;gap:.35rem;cursor:pointer;transition:all .2s;
+}
+.sheet-sync-badge.online{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:var(--green2)}
+.sheet-sync-badge.offline{color:var(--muted2)}
+.sheet-sync-badge:hover{transform:scale(1.03)}
+
+/* ─ STATS STRIP ─ */
+.stats-wrap{max-width:1700px;margin:1.5rem auto 0;padding:0 2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.875rem}
+.stat{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--b);border-radius:var(--r);padding:1.1rem 1.25rem;
+  position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+}
+.stat:hover{transform:translateY(-2px);border-color:var(--b2)}
+.stat-ico{font-size:1.6rem;margin-bottom:.35rem;display:block}
+.stat-lbl{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted2)}
+.stat-val{font-size:2.1rem;font-weight:900;line-height:1;margin-top:.15rem}
+.stat-sub{font-size:.68rem;color:var(--muted);margin-top:.3rem}
+
+/* ─ TOOLBAR ─ */
+.toolbar-wrap{max-width:1700px;margin:1.25rem auto 0;padding:0 2rem}
+.toolbar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.fpill{
+  font-size:.75rem;font-weight:700;padding:.35rem .9rem;border-radius:9999px;
+  border:1px solid var(--b2);background:rgba(255,255,255,.04);color:var(--muted2);
+  cursor:pointer;transition:all .18s;white-space:nowrap;display:flex;align-items:center;gap:.35rem;
+}
+.fpill:hover{background:rgba(255,255,255,.09);color:var(--text)}
+.fpill.fa{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 14px var(--gblue)}
+.fpill.fw{background:var(--amber);color:#000;border-color:var(--amber);box-shadow:0 0 14px var(--gamber)}
+.fpill.fr{background:var(--red);color:#fff;border-color:var(--red)}
+.fpill.fg{background:var(--green);color:#000;border-color:var(--green);box-shadow:0 0 14px var(--ggreen)}
+.fpill.fd{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 0 14px var(--gpurple)}
+.srchbox{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--b2);
+  border-radius:9999px;padding:.35rem 1rem;transition:border-color .2s;
+}
+.srchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.srchbox input{
+  background:none;border:none;outline:none;color:var(--text);
+  font-family:inherit;font-size:.82rem;width:210px;
+}
+.srchbox input::placeholder{color:var(--muted)}
+
+/* ─ GRID ─ */
+main{max-width:1700px;margin:1.5rem auto 5rem;padding:0 2rem;position:relative;z-index:1}
+#grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:1rem;
+}
+@media(max-width:1450px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1150px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#grid{grid-template-columns:1fr}}
+
+/* ─ CARD ─ */
+.card{
+  background:linear-gradient(145deg,var(--card),var(--card2));
+  border:1px solid var(--b);border-radius:var(--r);
+  display:flex;flex-direction:column;gap:.8rem;padding:1.15rem;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;overflow:hidden;
+  animation:fadeUp .4s cubic-bezier(.16,1,.3,1) both;
+}
+.card:hover{transform:translateY(-4px) scale(1.005);border-color:var(--b3);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;
+}
+.card.c-ok::before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.card.c-flag::before{background:linear-gradient(90deg,var(--red),var(--rose))}
+.card.c-dup::before{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.card.c-gen::before{background:linear-gradient(90deg,var(--amber),var(--orange))}
+.card.c-ok{border-left:3px solid var(--green)}
+.card.c-flag{border-left:3px solid var(--red)}
+.card.c-gen{border-left:3px solid var(--amber)}
+.card.c-dup{border-left:3px solid var(--purple)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ CARD HEADER ─ */
+.chdr{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.cidx{
+  font-family:'JetBrains Mono',monospace;font-size:.67rem;font-weight:600;
+  background:rgba(255,255,255,.07);color:var(--muted2);padding:.15rem .45rem;border-radius:4px;
+  white-space:nowrap;
+}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end}
+.bdg{
+  font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  padding:.15rem .5rem;border-radius:9999px;white-space:nowrap;display:flex;align-items:center;gap:.2rem;
+}
+.bdg-ok{background:rgba(16,185,129,.18);color:var(--green2);border:1px solid rgba(16,185,129,.3)}
+.bdg-flag{background:rgba(239,68,68,.18);color:var(--red2);border:1px solid rgba(239,68,68,.3)}
+.bdg-gen{background:rgba(245,158,11,.18);color:var(--amber2);border:1px solid rgba(245,158,11,.3)}
+.bdg-pend{background:rgba(255,255,255,.06);color:var(--muted2);border:1px solid var(--b)}
+.bdg-dup{background:rgba(139,92,246,.2);color:var(--purple2);border:1px solid rgba(139,92,246,.35)}
+.bdg-uniq{background:rgba(16,185,129,.1);color:var(--green2);border:1px solid rgba(16,185,129,.2)}
+.bdg-synced{background:rgba(6,182,212,.18);color:var(--cyan2);border:1px solid rgba(6,182,212,.35)}
+
+/* ─ IMAGE AREA ─ */
+.img-box{
+  width:100%;height:178px;background:linear-gradient(145deg,#070b14,#0b1120);
+  border-radius:var(--r2);border:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  position:relative;cursor:zoom-in;transition:border-color .2s;
+}
+.img-box:hover{border-color:rgba(255,255,255,.2)}
+.img-box img{max-width:88%;max-height:88%;object-fit:contain;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.img-box:hover img{transform:scale(1.12)}
+.img-tag{
+  position:absolute;font-size:.6rem;font-weight:800;padding:.15rem .45rem;
+  border-radius:4px;letter-spacing:.04em;pointer-events:none;
+}
+.tag-gen{top:7px;left:7px;background:rgba(245,158,11,.92);color:#000}
+.tag-dup{top:7px;right:7px;background:rgba(139,92,246,.92);color:#fff}
+.tag-broken{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:.5rem;color:var(--muted);font-size:.8rem;
+}
+
+/* ─ COMPONENT INFO ─ */
+.cname{font-size:.92rem;font-weight:700;line-height:1.38;min-height:2.5em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.ccat{
+  font-size:.65rem;font-weight:600;padding:.12rem .45rem;border-radius:var(--r4);
+  background:rgba(139,92,246,.14);color:var(--purple2);max-width:55%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.price-box-wrap{
+  display:inline-flex;align-items:center;gap:.25rem;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
+  border-radius:var(--r3);padding:.22rem .5rem;transition:all .2s;
+}
+.price-box-wrap:focus-within{
+  border-color:var(--green);box-shadow:0 0 0 3px var(--ggreen);background:rgba(16,185,129,.22);
+}
+.price-lbl-txt{font-size:.65rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em}
+.price-sym{color:var(--green2);font-weight:900;font-size:.85rem}
+.price-inp{
+  width:72px;background:transparent;border:none;outline:none;
+  color:#fff;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:800;
+}
+.price-inp.dirty{color:var(--amber2)}
+
+/* ─ DUP ROW ─ */
+.dup-row{
+  display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;
+  border-radius:var(--r3);font-size:.72rem;font-weight:700;
+}
+.dup-row.dup-bad{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--purple2)}
+.dup-row.dup-good{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.2);color:var(--green2)}
+.dup-check{
+  width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;
+  justify-content:center;font-size:.7rem;flex-shrink:0;font-weight:900;
+}
+.dup-check.yes{background:var(--green2);color:#000}
+.dup-check.no{background:rgba(139,92,246,.8);color:#fff}
+
+/* ─ URL REPLACE ─ */
+.url-wrap{display:flex;flex-direction:column;gap:.4rem}
+.url-lbl{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.url-lbl span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.url-row{display:flex;gap:.4rem;align-items:stretch}
+.url-inp{
+  flex:1;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  background:rgba(0,0,0,.35);border:1px solid var(--b2);
+  border-radius:var(--r3);padding:.42rem .65rem;color:#e2e8f0;
+  transition:border-color .2s,box-shadow .2s;
+}
+.url-inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.url-inp.dirty{border-color:var(--cyan);box-shadow:0 0 0 2px var(--gcyan)}
+.url-prev{
+  padding:.42rem .65rem;background:rgba(6,182,212,.14);color:var(--cyan2);
+  border:1px solid rgba(6,182,212,.3);border-radius:var(--r3);
+  font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:all .18s;
+}
+.url-prev:hover{background:rgba(6,182,212,.25);transform:translateY(-1px)}
+
+/* ─ SEARCH LINKS ─ */
+.slinks{display:flex;gap:.35rem;flex-wrap:wrap}
+.sl{
+  font-size:.68rem;font-weight:700;padding:.25rem .55rem;border-radius:var(--r4);
+  text-decoration:none;transition:all .18s;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;
+}
+.sl-img{background:rgba(59,130,246,.12);color:var(--blue2);border-color:rgba(59,130,246,.25)}
+.sl-img:hover{background:rgba(59,130,246,.25);transform:translateY(-1px)}
+.sl-shop{background:rgba(245,158,11,.12);color:var(--amber2);border-color:rgba(245,158,11,.25)}
+.sl-shop:hover{background:rgba(245,158,11,.25);transform:translateY(-1px)}
+.sl-wiki{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.25)}
+.sl-wiki:hover{background:rgba(16,185,129,.25);transform:translateY(-1px)}
+.sl-goog{background:rgba(139,92,246,.12);color:var(--purple2);border-color:rgba(139,92,246,.25)}
+.sl-goog:hover{background:rgba(139,92,246,.25);transform:translateY(-1px)}
+.sl-yt{background:rgba(239,68,68,.12);color:var(--red2);border-color:rgba(239,68,68,.25)}
+.sl-yt:hover{background:rgba(239,68,68,.25);transform:translateY(-1px)}
+
+/* ─ ACTION BUTTONS ─ */
+.cactions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:auto}
+.abtn{
+  font-family:inherit;padding:.5rem;font-size:.77rem;font-weight:800;
+  border-radius:var(--r3);border:1px solid transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;
+  transition:all .15s;
+}
+.abtn-ok{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.3)}
+.abtn-ok:hover{background:rgba(16,185,129,.22)}
+.abtn-ok.on{background:var(--green);color:#000;border-color:var(--green);box-shadow:0 0 16px var(--ggreen)}
+.abtn-bad{background:rgba(239,68,68,.12);color:var(--red2);border-color:rgba(239,68,68,.3)}
+.abtn-bad:hover{background:rgba(239,68,68,.22)}
+.abtn-bad.on{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 14px var(--gred)}
+.abtn-fix{grid-column:1/-1;background:rgba(6,182,212,.12);color:var(--cyan2);border-color:rgba(6,182,212,.3)}
+.abtn-fix:hover{background:rgba(6,182,212,.22)}
+
+/* ─ ZOOM MODAL ─ */
+#zoom{
+  position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  cursor:zoom-out;opacity:0;pointer-events:none;
+  transition:opacity .25s;backdrop-filter:blur(12px);
+}
+#zoom.on{opacity:1;pointer-events:all}
+#zoom img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 0 80px rgba(0,0,0,.8)}
+
+/* ─ GOOGLE SHEETS MODAL ─ */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9000;
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(10px);
+}
+.modal-backdrop.on{opacity:1;pointer-events:all}
+.modal-box{
+  background:linear-gradient(145deg,#0d1527,#131e38);
+  border:1px solid rgba(255,255,255,.12);border-radius:18px;
+  max-width:760px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 70px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:1.25rem;padding:2rem;
+}
+.mhdr{display:flex;justify-content:space-between;align-items:center}
+.mtitle{font-size:1.25rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem}
+.mclose{background:none;border:none;color:var(--muted2);font-size:1.6rem;cursor:pointer;transition:color .2s}
+.mclose:hover{color:#fff}
+.minfo{font-size:.84rem;color:var(--text2);line-height:1.6}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.78rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em}
+.inp-row{display:flex;gap:.5rem}
+.minp{
+  flex:1;background:rgba(0,0,0,.45);border:1px solid var(--b2);border-radius:var(--r3);
+  padding:.55rem .9rem;color:#fff;font-family:'JetBrains Mono',monospace;font-size:.8rem;
+}
+.minp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.mbtn{
+  font-family:inherit;font-size:.82rem;font-weight:700;padding:.55rem 1.15rem;
+  border-radius:var(--r3);border:none;cursor:pointer;transition:all .18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+}
+.mbtn-save{background:var(--blue);color:#fff}
+.mbtn-save:hover{background:var(--blue2)}
+.mbtn-sync{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.mbtn-sync:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(16,185,129,.4)}
+.mbtn-test{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--b2)}
+.mbtn-test:hover{background:rgba(255,255,255,.15)}
+.fg-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:var(--r2);padding:.75rem 1rem;
+}
+.toggle-lbl{display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.82rem;font-weight:700}
+.status-indicator{font-size:.78rem;font-weight:800;color:var(--muted2);font-family:'JetBrains Mono',monospace}
+.status-indicator.connected{color:var(--green2)}
+.m-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.m-script-box{
+  background:rgba(0,0,0,.5);border:1px solid var(--b);border-radius:var(--r2);padding:1rem;
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.s-hdr{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:700;color:var(--muted2)}
+.s-copy{
+  background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue2);
+  padding:.25rem .6rem;border-radius:var(--r4);cursor:pointer;font-size:.72rem;font-weight:700;
+}
+.s-copy:hover{background:rgba(59,130,246,.3)}
+.m-script-box pre{
+  max-height:180px;overflow-y:auto;background:rgba(0,0,0,.6);border-radius:var(--r3);padding:.75rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#cbd5e1;line-height:1.5;
+}
+
+/* ─ TOAST ─ */
+#toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;
+  background:var(--card3);border:1px solid var(--b2);border-radius:var(--r2);
+  padding:.75rem 1.25rem;font-size:.85rem;font-weight:700;max-width:380px;
+  transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 12px 48px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem;
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ─ EMPTY STATE ─ */
+.empty{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--muted)}
+.empty-ico{font-size:3.5rem;display:block;margin-bottom:1rem}
+.empty-txt{font-size:1.1rem;font-weight:600}
+
+/* ─ INSTRUCTIONS BANNER ─ */
+.instr{max-width:1700px;margin:1.25rem auto 0;padding:0 2rem}
+.instr-inner{
+  background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(139,92,246,.08));
+  border:1px dashed rgba(139,92,246,.3);border-radius:var(--r);
+  padding:1rem 1.5rem;font-size:.82rem;line-height:1.65;color:var(--text2);
+}
+.instr-inner strong{color:var(--text)}
+
+@media(max-width:768px){
+  .hdr{padding:0 1rem;height:auto;padding-top:.75rem;padding-bottom:.75rem;flex-wrap:wrap}
+  .stats-wrap,.toolbar-wrap,.instr,main{padding:0 1rem}
+  #grid{grid-template-columns:1fr}
+  .srchbox input{width:130px}
+}
+</style>
+</head>
+<body>
+
+<!-- Zoom Modal -->
+<div id="zoom" onclick="closeZoom()"><img id="zimg" src="" alt="Full view"></div>
+
+<!-- Google Sheets Sync Modal -->
+<div id="gsModal" class="modal-backdrop" onclick="closeGsModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div class="mtitle">📊 Google Sheets Live Sync Setup</div>
+      <button class="mclose" onclick="closeGsModal()">&times;</button>
+    </div>
+    <div class="mbody">
+      <p class="minfo">
+        Link this verification station directly to your shared Google Sheet. When connected, approvals, flags, and replaced image URLs update your spreadsheet in real-time!
+      </p>
+
+      <div class="fg">
+        <label>Google Apps Script Web App URL:</label>
+        <div class="inp-row">
+          <input type="url" id="gsUrlInput" class="minp" placeholder="https://script.google.com/macros/s/.../exec">
+          <button class="mbtn mbtn-save" onclick="saveGsUrl()">Save URL</button>
+        </div>
+      </div>
+
+      <div class="fg-toggle">
+        <label class="toggle-lbl">
+          <input type="checkbox" id="gsAutoToggle" onchange="toggleGsAuto(this.checked)">
+          <span>⚡ Live Sync: Auto-update Google Sheet on every Approve / Flag</span>
+        </label>
+        <div class="status-indicator" id="gsStatusInd">○ Not Connected</div>
+      </div>
+
+      <div class="m-actions">
+        <button class="mbtn mbtn-sync" onclick="syncAllToSheet()">🚀 Sync Entire Batch (200 Items) Now</button>
+        <button class="mbtn mbtn-test" onclick="testSheetConnection()">🧪 Test Connection</button>
+      </div>
+
+      <div class="m-script-box">
+        <div class="s-hdr">
+          <span>📜 Google Apps Script (Paste in Google Sheets > Extensions > Apps Script):</span>
+          <button class="s-copy" onclick="copyScriptCode()">📋 Copy Script</button>
+        </div>
+        <pre><code id="scriptCodeText">/**
+ * ELECTRODY — Google Sheets Verification Sync Web App
+ * Paste this into Google Sheets: Extensions &gt; Apps Script
+ * Deploy: Deploy &gt; New Deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone
+ */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    var items = Array.isArray(data) ? data : (data.items || [data]);
+    
+    // Auto-create bold headers if sheet is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        &quot;Global ID&quot;, &quot;Batch&quot;, &quot;Local ID&quot;, &quot;Component ID&quot;, &quot;Name&quot;,
+        &quot;Category&quot;, &quot;Price (INR)&quot;, &quot;Source&quot;, &quot;Original Image&quot;,
+        &quot;Verified Image&quot;, &quot;Status&quot;, &quot;Is Generic&quot;, &quot;Duplicate Count&quot;,
+        &quot;Reviewer Notes&quot;, &quot;Last Updated&quot;
+      ]);
+      sheet.getRange(1, 1, 1, 15)
+        .setFontWeight(&quot;bold&quot;)
+        .setBackground(&quot;#0f172a&quot;)
+        .setFontColor(&quot;#f8fafc&quot;);
+      sheet.setFrozenRows(1);
+    }
+    
+    // Index existing rows by Global ID (Column 1)
+    var lastRow = sheet.getLastRow();
+    var idMap = {};
+    if (lastRow &gt; 1) {
+      var ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var r = 0; r &lt; ids.length; r++) {
+        idMap[String(ids[r][0])] = r + 2;
+      }
+    }
+    
+    for (var i = 0; i &lt; items.length; i++) {
+      var it = items[i];
+      var gidx = String(it.global_index || it.gidx || &quot;&quot;);
+      var row = idMap[gidx];
+      var rowData = [
+        it.global_index || it.gidx || &quot;&quot;,
+        it.batch || &quot;&quot;,
+        it.local_index || it.lidx || &quot;&quot;,
+        it.id || &quot;&quot;,
+        it.name || &quot;&quot;,
+        it.category || &quot;&quot;,
+        it.price || 0,
+        it.source || &quot;&quot;,
+        it.original_image || it.image || &quot;&quot;,
+        it.verified_image || it.fixed_image || it.image || &quot;&quot;,
+        it.status || &quot;pending&quot;,
+        it.is_generic ? &quot;YES&quot; : &quot;NO&quot;,
+        it.dup_count || 1,
+        it.reviewer_notes || &quot;&quot;,
+        new Date().toISOString()
+      ];
+      
+      if (row) {
+        sheet.getRange(row, 1, 1, rowData.length).setValues([rowData]);
+      } else {
+        sheet.appendRow(rowData);
+        idMap[gidx] = sheet.getLastRow();
+      }
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({ status: &quot;success&quot;, count: items.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: &quot;error&quot;, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({ status: &quot;ok&quot;, app: &quot;ELECTRODY Verifier Sync&quot; }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">ET</div>
+      <div class="logo-text">
+        <div class="logo-main">ELECTRODY · Verification Station</div>
+        <div class="logo-sub">Team 05 of 6 · Items #801–#1000 · 200 components</div>
+      </div>
+    </div>
+    <div class="team-badge">👤 TEAM 05 / 06</div>
+    <div class="hdr-btns">
+      <a class="hbtn hbtn-sheet" href="https://docs.google.com/spreadsheets/d/1yn9_hZICRT1A2R6qPVkn2UlMP-4_qHlOHdZhCGgDO-4/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">📊 Open Google Sheet</a>
+      <button class="hbtn hbtn-sheet" onclick="openSheetModal()">⚙️ Sync Settings</button>
+      <button class="hbtn hbtn-csv" onclick="exportCSV()">📑 Export CSV</button>
+      <button class="hbtn hbtn-export" onclick="exportJSON()">⬇ Export JSON</button>
+      <button class="hbtn hbtn-auto" onclick="autoFlag()">⚡ Auto-Flag Generic</button>
+      <button class="hbtn hbtn-reset" onclick="resetAll()">↺ Reset</button>
+    </div>
+  </div>
+</header>
+
+<div class="prog-bar-wrap">
+  <div class="prog-inner">
+    <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    <span class="prog-txt" id="pTxt">0 / 200 reviewed (0%)</span>
+    <div class="sheet-sync-badge offline" id="sheetSyncBadge" onclick="openSheetModal()">○ Google Sheet: Not Linked</div>
+  </div>
+</div>
+
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-ico">📦</span>
+      <div class="stat-lbl">Batch Total</div>
+      <div class="stat-val" id="sTot">200</div>
+      <div class="stat-sub">Assigned components</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">✅</span>
+      <div class="stat-lbl">Approved</div>
+      <div class="stat-val" id="sOk" style="color:var(--green)">0</div>
+      <div class="stat-sub">Verified photos</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">⚠️</span>
+      <div class="stat-lbl">Generic Stock</div>
+      <div class="stat-val" id="sGen" style="color:var(--amber)">1</div>
+      <div class="stat-sub">Placeholder photos</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">🔀</span>
+      <div class="stat-lbl">Duplicate Images</div>
+      <div class="stat-val" id="sDup" style="color:var(--purple2)">14</div>
+      <div class="stat-sub">Shared across catalog</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">🔴</span>
+      <div class="stat-lbl">Flagged Bad</div>
+      <div class="stat-val" id="sFlag" style="color:var(--red)">0</div>
+      <div class="stat-sub">Needs replacement</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">⏳</span>
+      <div class="stat-lbl">Remaining</div>
+      <div class="stat-val" id="sRem" style="color:var(--muted2)">200</div>
+      <div class="stat-sub">Left to review</div>
+    </div>
+  </div>
+</div>
+
+<div class="instr">
+  <div class="instr-inner" style="line-height:1.8;">
+    <strong>📋 Standard Verification Procedure:</strong><br>
+    <strong>1. Check Google Images:</strong> Click <strong>🖼 Google Img</strong> on the card & check if our current image matches what the real component looks like.<br>
+    <strong>2. If Photo Matches &amp; Accurate:</strong> Click <strong>✓ Approve</strong>.<br>
+    <strong>3. If Photo is Wrong / Missing / Not Present:</strong> Find the correct photo on Google Images &rarr; <em>Right-click &rarr; Copy image address</em> &rarr; Paste into the URL box &rarr; Click <strong>👁 Preview</strong> to verify &rarr; Click <strong>🔗 Apply URL &amp; Approve</strong>.<br>
+    <strong>4. If Duplicate Found (tagged <code>×N SHARED</code>):</strong> Click <strong>⚑ Flag Bad</strong> (or replace with unique photo and approve).<br>
+    <strong>5. Verify Price:</strong> Check the <code>PRICE: ₹ [   ]</code> box and correct it if 0 or wrong.<br>
+    <strong>6. Live Sheet Check:</strong> Open the <a href="https://docs.google.com/spreadsheets/d/1yn9_hZICRT1A2R6qPVkn2UlMP-4_qHlOHdZhCGgDO-4/edit?usp=sharing" target="_blank" rel="noopener" style="color:var(--cyan2);font-weight:700;text-decoration:underline;">Live Google Sheet</a> to verify that your respective components are getting updated in real-time!
+  </div>
+</div>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <button class="fpill fa" onclick="applyFilter('all',this)">All (200)</button>
+    <button class="fpill" onclick="applyFilter('gen',this)" style="color:var(--amber)">⚠ Generic (1)</button>
+    <button class="fpill" onclick="applyFilter('dup',this)" style="color:var(--purple2)">🔀 Duplicates (14)</button>
+    <button class="fpill" onclick="applyFilter('pending',this)">⏳ Pending</button>
+    <button class="fpill" onclick="applyFilter('approved',this)" style="color:var(--green)">✅ Approved</button>
+    <button class="fpill" onclick="applyFilter('flagged',this)" style="color:var(--red)">🔴 Flagged</button>
+    <div class="srchbox">
+      <span>🔍</span>
+      <input type="text" id="sinp" placeholder="Search component name…" oninput="applySearch()">
+    </div>
+  </div>
+</div>
+
+<main><div id="grid"></div></main>
+
+<script>
+const TEAM_NUM = 5;
+const TEAM_FILENAME = "team_05_verified.json";
+const DATA = [{"gidx": 801, "lidx": 1, "id": "gorobo-35", "name": "Slide Switch", "category": "Electronic Components & Modules", "price": 115, "orig_price": 115, "source": "Go RoBo", "image": "/images/products/slide-switch.png", "fixed_image": "/images/products/slide-switch.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 802, "lidx": 2, "id": "gorobo-317", "name": "TIP122 NPN Power Transistor", "category": "Electronic Components & Modules", "price": 17, "orig_price": 17, "source": "Go RoBo", "image": "/images/products/tip122-npn-power-transistor.png", "fixed_image": "/images/products/tip122-npn-power-transistor.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 803, "lidx": 3, "id": "om-FMfMSqwgwQlC4TfJAkMl", "name": "5V 1CH RELAYMODULE WITH OPTO", "category": "Relays & Switching", "price": 69, "orig_price": 69, "source": "OM Robotics", "image": "https://www.flyrobo.in/image/cache/wp/gj/1-channel-5v-relay-module-with-optocoupler/relay1-1100x1100.webp", "fixed_image": "https://www.flyrobo.in/image/cache/wp/gj/1-channel-5v-relay-module-with-optocoupler/relay1-1100x1100.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 804, "lidx": 4, "id": "om-vIKIJec9bqTuisUcP1mj", "name": "LASER DIODE-WITHWIRE", "category": "Prototyping, Tools & Hardware", "price": 32.2, "orig_price": 32.2, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMkt2ZFPdauuzpx5J_jSKO7xDU6MxXW9qLa44524r3KCGRphDWRT2UiIcB&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMkt2ZFPdauuzpx5J_jSKO7xDU6MxXW9qLa44524r3KCGRphDWRT2UiIcB&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 805, "lidx": 5, "id": "om-YCZUBNo6gvuPqoOZqgRo", "name": "XT60 Connector", "category": "Prototyping, Tools & Hardware", "price": 48, "orig_price": 48, "source": "OM Robotics", "image": "https://i.ibb.co/6JJHHCXG/0e718c5af069.webp", "fixed_image": "https://i.ibb.co/6JJHHCXG/0e718c5af069.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 806, "lidx": 6, "id": "om-DbAOc5psXaWZBnGNinLK", "name": "TFT3.5INCH-SPI WITH TOUCH", "category": "Displays & Indicators", "price": 1035, "orig_price": 1035, "source": "OM Robotics", "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTwks6O2O0Y_2SyXne-wrv2URod_l6Sw8k2LhrITT6vBCBm0bQ6ZLO54E2sakfaFGWu6o4mzZ5AQc4ABHRsjCkmpK95-zdolgk38riEXKLdxS4sj5tDN96ZKr_0cbllNQ&usqp=CAc", "fixed_image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTwks6O2O0Y_2SyXne-wrv2URod_l6Sw8k2LhrITT6vBCBm0bQ6ZLO54E2sakfaFGWu6o4mzZ5AQc4ABHRsjCkmpK95-zdolgk38riEXKLdxS4sj5tDN96ZKr_0cbllNQ&usqp=CAc", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 807, "lidx": 7, "id": "om-DFMs5VCrQ5B7e0GCPDXQ", "name": "ESP32 H2 DEVKIT M-1", "category": "Kits & Combos", "price": 420, "orig_price": 420, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLiqY6qjts6MNxIYhMx-bPxlv3I0RG8Qi63TYLxk3SlA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLiqY6qjts6MNxIYhMx-bPxlv3I0RG8Qi63TYLxk3SlA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 808, "lidx": 8, "id": "om-7ZUK8ABpLgNHJrNo1s3w", "name": "ESP32-S3-DEVKIT1", "category": "Kits & Combos", "price": 600, "orig_price": 600, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRKz1H1X-tQwdtJkZEgumcHnyDFUe89FCvReTT3TJ38BJmUCfzI9SMMP6_0aUNavlv5g3SqMYIkOC6KrgSKXP_wlLIrrZ68j9cppQpIRWtvLvq0lEWDblVq3056ta84aCYfMahGsd8ULg&usqp=CAc", "fixed_image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRKz1H1X-tQwdtJkZEgumcHnyDFUe89FCvReTT3TJ38BJmUCfzI9SMMP6_0aUNavlv5g3SqMYIkOC6KrgSKXP_wlLIrrZ68j9cppQpIRWtvLvq0lEWDblVq3056ta84aCYfMahGsd8ULg&usqp=CAc", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 809, "lidx": 9, "id": "om-N5UhYgGj08I5lgzg6Wek", "name": "BO MOTOR KIT -2WAY", "category": "Kits & Combos", "price": 225, "orig_price": 225, "source": "OM Robotics", "image": "https://i.ibb.co/PzWNHwp9/BO-MOTOR-KIT-2-WAY.jpg", "fixed_image": "https://i.ibb.co/PzWNHwp9/BO-MOTOR-KIT-2-WAY.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 810, "lidx": 10, "id": "om-MZSkV3UlbYakGSX0J5LH", "name": "BO MOTOR KIT-4WAY", "category": "Kits & Combos", "price": 450, "orig_price": 450, "source": "OM Robotics", "image": "https://i.ibb.co/SDfDsVBw/BO-MOTOR-KIT-4-WAY.jpg", "fixed_image": "https://i.ibb.co/SDfDsVBw/BO-MOTOR-KIT-4-WAY.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 811, "lidx": 11, "id": "om-QTWRuEWmXSx47KsHaUil", "name": "Jumper wire combo", "category": "Kits & Combos", "price": 90, "orig_price": 90, "source": "OM Robotics", "image": "https://i.ibb.co/fByPLzt/4af30f39c9be.jpg", "fixed_image": "https://i.ibb.co/fByPLzt/4af30f39c9be.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 812, "lidx": 12, "id": "om-XjevnuKzbZrBcajQfUHw", "name": "ENC28J60 MINI ETHERNET MODULE", "category": "Wireless & Communication", "price": 345, "orig_price": 345, "source": "OM Robotics", "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT5OCUzf8Pw9WRrc04UVDZtsGHvMsyDhxtJyLKHJSmu1C1FeiJJPIMjF3NzWhePvMZIJ3tFgs99VFw-S-zFxrkfW1vrsFv6W-3g90AC58gvi1xbopTbgAm3RA", "fixed_image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT5OCUzf8Pw9WRrc04UVDZtsGHvMsyDhxtJyLKHJSmu1C1FeiJJPIMjF3NzWhePvMZIJ3tFgs99VFw-S-zFxrkfW1vrsFv6W-3g90AC58gvi1xbopTbgAm3RA", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 813, "lidx": 13, "id": "om-2cN3ZlnVfrEtDbVJWndT", "name": "ETHERNET MODULE-W5500", "category": "Wireless & Communication", "price": 402.5, "orig_price": 402.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSlst2SoliAwJPLUa6X6DI6Q8LvdEg5kwhCgsy14m9rbD8JgTueENugyOmt1U2wUWEZ0jTWz6e3SiWgAjFF5Vhfk6Vzq8eDS2uSzSkl3brJtQn7iFnanyGgYw", "fixed_image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSlst2SoliAwJPLUa6X6DI6Q8LvdEg5kwhCgsy14m9rbD8JgTueENugyOmt1U2wUWEZ0jTWz6e3SiWgAjFF5Vhfk6Vzq8eDS2uSzSkl3brJtQn7iFnanyGgYw", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 814, "lidx": 14, "id": "om-LSVFfQIukckZCIPvM0ff", "name": "ETHERNET SHIELD-W5100", "category": "Wireless & Communication", "price": 402.5, "orig_price": 402.5, "source": "OM Robotics", "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSoNJHY6qR3NCNH1QdOYAHocwjw_nLjy23llefpc8EU2aDiosKwHTZWBPmCT_L2ZhHJmXSG6mc7lZU236Sn6D1ABqm_Mqrq", "fixed_image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSoNJHY6qR3NCNH1QdOYAHocwjw_nLjy23llefpc8EU2aDiosKwHTZWBPmCT_L2ZhHJmXSG6mc7lZU236Sn6D1ABqm_Mqrq", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 815, "lidx": 15, "id": "om-a5QEUiDOn9qWTOMukTAD", "name": "ETHERNET SHIELD-W5500", "category": "Wireless & Communication", "price": 414, "orig_price": 414, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/ENC28J60_Ethernet_Module.jpg/300px-ENC28J60_Ethernet_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/ENC28J60_Ethernet_Module.jpg/300px-ENC28J60_Ethernet_Module.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 816, "lidx": 16, "id": "om-e7zWtlIsEFRoChRwVs4Y", "name": "GPSL80 MODULE", "category": "Wireless & Communication", "price": 1357, "orig_price": 1357, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFxUOqrGQfl1ZnLOh5Gl4TzrbOAV92iWQYQN9Vec1IiA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFxUOqrGQfl1ZnLOh5Gl4TzrbOAV92iWQYQN9Vec1IiA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 817, "lidx": 17, "id": "om-bJATvRwCKICgkvQSejqF", "name": "GSM800C-IMPORT", "category": "Wireless & Communication", "price": 1248.9, "orig_price": 1248.9, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE08Wpw2YgNGrhV7lvkAMGavgaSIq5r8xss5mGfmuQHw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE08Wpw2YgNGrhV7lvkAMGavgaSIq5r8xss5mGfmuQHw&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 818, "lidx": 18, "id": "om-QbFVsRN7MT80pX9LmJAy", "name": "GSM808-MODULE", "category": "Wireless & Communication", "price": 1552.5, "orig_price": 1552.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSVrMTT1vrIESdEfMkErsjjYcHvP4RPVnraTrUeszqZw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSVrMTT1vrIESdEfMkErsjjYcHvP4RPVnraTrUeszqZw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 819, "lidx": 19, "id": "om-jYUV1HR8viGy1lGgWkhj", "name": "REMOTE 4WAY ST RF433MHZ", "category": "Wireless & Communication", "price": 402.5, "orig_price": 402.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhNJHOwQV7aS_1zJQnxAeMD61UmxB20TK8oX2uAz6sw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhNJHOwQV7aS_1zJQnxAeMD61UmxB20TK8oX2uAz6sw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 820, "lidx": 20, "id": "om-r1EfLfKPxRZe4oUJR1P9", "name": "RF433 PAIR", "category": "Wireless & Communication", "price": 172.5, "orig_price": 172.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwsIr9s9HFF-gffseAM2MW8FsmMEDMk0iEMcNKkEXwRg&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwsIr9s9HFF-gffseAM2MW8FsmMEDMk0iEMcNKkEXwRg&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 821, "lidx": 21, "id": "om-v0kX6udTGZVR99q3QA24", "name": "RF433MHZ-RX480-E-WQ-CHIP", "category": "Wireless & Communication", "price": 805, "orig_price": 805, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMBeWkYbi2LCT0UWrFo5gQRWaGwvCLm1vq2XyNjAcy7g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMBeWkYbi2LCT0UWrFo5gQRWaGwvCLm1vq2XyNjAcy7g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 822, "lidx": 22, "id": "om-aRaRL2ho9PGc06nXVbpu", "name": "RF433MHZ-RXB15 WITH4WAY REMOTE", "category": "Wireless & Communication", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTx2ZCQquh5B5Shh72B0BxLeO7W-WdaStfh-9VsSbxvfd1lT82PWlUJRnGqldYKV2gZjGIK865DpBtM4kzXdemOSdR8wNXlQEY7UDQCkP_j-3k5hUbk9dB4", "fixed_image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTx2ZCQquh5B5Shh72B0BxLeO7W-WdaStfh-9VsSbxvfd1lT82PWlUJRnGqldYKV2gZjGIK865DpBtM4kzXdemOSdR8wNXlQEY7UDQCkP_j-3k5hUbk9dB4", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 823, "lidx": 23, "id": "om-Hv3vxPKNErJg3RzDzXT7", "name": "RF433MHZ-TXRX RED", "category": "Wireless & Communication", "price": 178.25, "orig_price": 178.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkozX9b8rB7CsuawH5veGEYQDKcJpDKi_dyF4VQQGuAA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkozX9b8rB7CsuawH5veGEYQDKcJpDKi_dyF4VQQGuAA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 824, "lidx": 24, "id": "om-dpJEAfYCpYRjv2u8RBdg", "name": "74HC373 SMD-MOTOROLA", "category": "Motors, Drivers & Robotics", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAzFeWite-9_TFSIZeIdjsauMekizwvxQSLj0TWeKVPQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAzFeWite-9_TFSIZeIdjsauMekizwvxQSLj0TWeKVPQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 825, "lidx": 25, "id": "om-f6BhNVDlY6L7a2pp5k0e", "name": "74LS373 SMD-MOTOROLA", "category": "Motors, Drivers & Robotics", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWjIX3tVbVnoij7ij6d-rHdsqrVN3xPvC5G8eYmB9JEw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWjIX3tVbVnoij7ij6d-rHdsqrVN3xPvC5G8eYmB9JEw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 826, "lidx": 26, "id": "om-H1lEduUuwq8SRhKTMvcJ", "name": "ADAPTOR 12V 1A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEbS82Q0fvnXrxdicf0y8MLMbZ6KxdZ_4nLb0WJyH4Qg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEbS82Q0fvnXrxdicf0y8MLMbZ6KxdZ_4nLb0WJyH4Qg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 827, "lidx": 27, "id": "om-uLtWjkYF0rEdRVAPAy7b", "name": "ADAPTOR 12V 2A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv7f0hV9utRCDaRz6HZp5VHAQnW8_4naZsDzqdyVNalA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv7f0hV9utRCDaRz6HZp5VHAQnW8_4naZsDzqdyVNalA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 828, "lidx": 28, "id": "om-VzA4qMOsW946mG06xEhk", "name": "ADAPTOR 5V 1A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT2KArgm00ChqIl261v9RoXfOTcjoLrI088I06aHXghmtFZ8qO1S6VrRkTELrgVFCZFm69pzLzR2nPJSR5qlCsb69H-8-jIvSXqLkItTU4nNuEAMmW0OEP8LxzQEP-7lrh5Ozx7oPo&usqp=CAc", "fixed_image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT2KArgm00ChqIl261v9RoXfOTcjoLrI088I06aHXghmtFZ8qO1S6VrRkTELrgVFCZFm69pzLzR2nPJSR5qlCsb69H-8-jIvSXqLkItTU4nNuEAMmW0OEP8LxzQEP-7lrh5Ozx7oPo&usqp=CAc", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 829, "lidx": 29, "id": "om-yksjq4etaJUIilvtAmOS", "name": "ADAPTOR 5V 2A DCPIN-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaVsPi29LlrzN8MOwUpTuLSubcIcQaigSD0K-KVed5Zw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaVsPi29LlrzN8MOwUpTuLSubcIcQaigSD0K-KVed5Zw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 830, "lidx": 30, "id": "om-tKCNcnkO5LKWDoKybdbt", "name": "ADAPTOR 5V 2A V8PIN-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/Qvxsp1kS/ADAPOTOR.jpg", "fixed_image": "https://i.ibb.co/Qvxsp1kS/ADAPOTOR.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 831, "lidx": 31, "id": "om-FtQAdhe69SXuAiyfK39q", "name": "ADAPTOR 6V 2A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGiXB9ZAHf_K0v4tM5gOvMug0l9GRxzFO_y8Hpz9Q1Yw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGiXB9ZAHf_K0v4tM5gOvMug0l9GRxzFO_y8Hpz9Q1Yw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 832, "lidx": 32, "id": "om-C0MplPIQOqn00WZXC67i", "name": "ADAPTOR 9V 1A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZy7Dxe3-VzeiUMLzpC9_b8ss78Ml6iAjGQ-e1EOUWg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZy7Dxe3-VzeiUMLzpC9_b8ss78Ml6iAjGQ-e1EOUWg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 833, "lidx": 33, "id": "om-brhNQEMseWYAOrNortJO", "name": "ADAPTOR 9V 2A-K PRO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTthqrpmflQNIZ1PvZqfyUJSm4PGDseXHq63DzoNZ9YMg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTthqrpmflQNIZ1PvZqfyUJSm4PGDseXHq63DzoNZ9YMg&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 834, "lidx": 34, "id": "om-sA6sF1NlbXxSPptp5J69", "name": "ADAPTOR-RASP 5V CH", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTthqrpmflQNIZ1PvZqfyUJSm4PGDseXHq63DzoNZ9YMg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTthqrpmflQNIZ1PvZqfyUJSm4PGDseXHq63DzoNZ9YMg&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 835, "lidx": 35, "id": "om-aKmu1Mm9DzNkatuzk2YI", "name": "ADAPTORS", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/TMMNHBkF/ADAPTER-12-V.jpg", "fixed_image": "https://i.ibb.co/TMMNHBkF/ADAPTER-12-V.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 836, "lidx": 36, "id": "om-XL2qqpXlR4ilDJaAGU6o", "name": "B3  CHARGER", "category": "Power Supplies & Batteries", "price": 322, "orig_price": 322, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ37dQOGtgvmPPnjUjWOIT5H6dls7Uf-Vrap0LBEsAg9A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ37dQOGtgvmPPnjUjWOIT5H6dls7Uf-Vrap0LBEsAg9A&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 837, "lidx": 37, "id": "om-lv6MByHn32moUnD1aBbl", "name": "BATTERY CHARGER 5V POWER UP", "category": "Power Supplies & Batteries", "price": 40.25, "orig_price": 40.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR085qeCYlGIlpLmxkpDQRltr6U_JJxcZAsrPUZsRio8g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR085qeCYlGIlpLmxkpDQRltr6U_JJxcZAsrPUZsRio8g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 838, "lidx": 38, "id": "om-eKeNhIzbe6sUeiSnyzRt", "name": "BATTERY DUAL CHARGER TP5100", "category": "Power Supplies & Batteries", "price": 57.5, "orig_price": 57.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY0KmH1OmD_VFpIP90TA6sYuU7rTF7xhK14XLNbiHMTw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY0KmH1OmD_VFpIP90TA6sYuU7rTF7xhK14XLNbiHMTw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 839, "lidx": 39, "id": "om-tdmKYIuoOXg7x4wQemC3", "name": "BREAD BOARD POWER SUPPLY MODULE", "category": "Power Supplies & Batteries", "price": 138, "orig_price": 138, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbe-_3Pq4QNKcW6KoBENiwokOJk4krPvML-SFcuY3Zzg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbe-_3Pq4QNKcW6KoBENiwokOJk4krPvML-SFcuY3Zzg&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 840, "lidx": 40, "id": "om-DF8uK4Y7FsjyWwrwtR0I", "name": "Battery holder 1way", "category": "Power Supplies & Batteries", "price": 30, "orig_price": 30, "source": "OM Robotics", "image": "https://i.ibb.co/dwHGPxxW/0b426c8ce7a6.webp", "fixed_image": "https://i.ibb.co/dwHGPxxW/0b426c8ce7a6.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 841, "lidx": 41, "id": "om-4rfP15VRu1PkSJspI5YS", "name": "Battery set la 2 x18650battery lithium ion and 2way holder", "category": "Power Supplies & Batteries", "price": 200, "orig_price": 200, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwdeZnaWMhKx8flEe7K1Hu0hysHvsbR6JOZPnW0i1bsQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwdeZnaWMhKx8flEe7K1Hu0hysHvsbR6JOZPnW0i1bsQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 842, "lidx": 42, "id": "om-iM1RJNkiXdEcdy11gEFz", "name": "CRO ADAPTOR", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSstKwA0YfQ_fwa2QHjLb-uTDAqT206vPqia9aE44BtEw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSstKwA0YfQ_fwa2QHjLb-uTDAqT206vPqia9aE44BtEw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 843, "lidx": 43, "id": "om-QBhVAatddy4FvcFqze5T", "name": "Charger 1 way", "category": "Power Supplies & Batteries", "price": 150, "orig_price": 150, "source": "OM Robotics", "image": "https://i.ibb.co/RkZKwpcb/0d4858678b52.webp", "fixed_image": "https://i.ibb.co/RkZKwpcb/0d4858678b52.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 844, "lidx": 44, "id": "om-wuXigtT22Oc0tePzsEwW", "name": "DC-DC POWER SUPPLY BO-5053", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ0WA0A2OXLPtoMf3Frd6h4M_JDQJ35BeXB-RJXwRqimxbAKiuJrXI4fHNYR_Knqd1X1LcAodXJsJ5EzWwYat4LoqBZ5GFT0LKU1yDVohvAY3Elr-jY-bBg", "fixed_image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ0WA0A2OXLPtoMf3Frd6h4M_JDQJ35BeXB-RJXwRqimxbAKiuJrXI4fHNYR_Knqd1X1LcAodXJsJ5EzWwYat4LoqBZ5GFT0LKU1yDVohvAY3Elr-jY-bBg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 845, "lidx": 45, "id": "om-Bo9YTZ8JSOsk05SZqRGb", "name": "DUAL BATTERY CHARGER3.7 TO 5V", "category": "Power Supplies & Batteries", "price": 126.5, "orig_price": 126.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbUyR1eDfH5LlWR85t1tnVh5YPih93TDozZdGHHYQHqA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbUyR1eDfH5LlWR85t1tnVh5YPih93TDozZdGHHYQHqA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 846, "lidx": 46, "id": "om-dRp6P8atcrZgxM6rCKek", "name": "HW battery 9v with cap", "category": "Power Supplies & Batteries", "price": 21, "orig_price": 21, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4svLv6M8uR9Ffxzu-LoaqzxMEJU88FUuHddNpaa-AQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4svLv6M8uR9Ffxzu-LoaqzxMEJU88FUuHddNpaa-AQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 847, "lidx": 47, "id": "om-CYaiHc254PRl0MeuraTw", "name": "LEAD ACID BATTERY METER", "category": "Power Supplies & Batteries", "price": 130, "orig_price": 130, "source": "OM Robotics", "image": "https://i.ibb.co/GfPbk15K/30d401f1f119.webp", "fixed_image": "https://i.ibb.co/GfPbk15K/30d401f1f119.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 848, "lidx": 48, "id": "om-xfJEJ12p6N34ZSq8pA0k", "name": "POWER SUPPLY MODULE-3.3V/5V/12V", "category": "Power Supplies & Batteries", "price": 47.15, "orig_price": 47.15, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSriZ9tmfQvI6oz7s6i-iSjbaPab6zXvcjYCY5QVwdfWA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSriZ9tmfQvI6oz7s6i-iSjbaPab6zXvcjYCY5QVwdfWA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 849, "lidx": 49, "id": "om-z3nbfGJBy2esZiO0tGAl", "name": "SOLAR CHARGER MODULE-20AMPS", "category": "Power Supplies & Batteries", "price": 414, "orig_price": 414, "source": "OM Robotics", "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwMXzwAmbA_dmxoCIhMPEI0KKaW89u56MwG-2dD2IAeteLURQq4TSbHg2bMz0cVv7JLBw4m3e02fag0ku1eCVR1PSURMFRrg", "fixed_image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwMXzwAmbA_dmxoCIhMPEI0KKaW89u56MwG-2dD2IAeteLURQq4TSbHg2bMz0cVv7JLBw4m3e02fag0ku1eCVR1PSURMFRrg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 850, "lidx": 50, "id": "om-LZUR3EuXw2u8bapaWxUQ", "name": "TX RX CHARGER COIL TYPE", "category": "Power Supplies & Batteries", "price": 517.5, "orig_price": 517.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuyKLr6yTsQCtfMHRKnDtV-di4Hh-Jqpmf_ASaXqEisQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuyKLr6yTsQCtfMHRKnDtV-di4Hh-Jqpmf_ASaXqEisQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 851, "lidx": 51, "id": "om-n58puV9nbLtxGi45M2Fc", "name": "XL6009 MODULE", "category": "Power Supplies & Batteries", "price": 80.5, "orig_price": 80.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsV5p6rCb5OP7pvkERN95gcxqx-8cBRi8tIQOrcW8glg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsV5p6rCb5OP7pvkERN95gcxqx-8cBRi8tIQOrcW8glg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 852, "lidx": 52, "id": "om-fhe4aQr7tF1AW1gpjiYb", "name": "solar panel 5v", "category": "Power Supplies & Batteries", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/v4JBjZBg/4ab969dfca74.webp", "fixed_image": "https://i.ibb.co/v4JBjZBg/4ab969dfca74.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 853, "lidx": 53, "id": "om-eiptKDi8JqrjbdYitt18", "name": "10k potentiometer", "category": "Electronic Components & Modules", "price": 19, "orig_price": 19, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTZNpXcW6HCFuDQzN9AnGVro5BvQzb_J_NPXk9AVNKeg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTZNpXcW6HCFuDQzN9AnGVro5BvQzb_J_NPXk9AVNKeg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 854, "lidx": 54, "id": "om-HdLR5erJ02z9YLPxSHdp", "name": "LM317 VOLTAGE REGULATOR", "category": "Electronic Components & Modules", "price": 100, "orig_price": 100, "source": "OM Robotics", "image": "https://i.ibb.co/B2nrD5Zf/6d1b61bf5316.webp", "fixed_image": "https://i.ibb.co/B2nrD5Zf/6d1b61bf5316.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 855, "lidx": 55, "id": "gorobo-32", "name": "Perfboard for Prototyping for DIY Electronics", "category": "Electronic Components & Modules", "price": 104, "orig_price": 104, "source": "Go RoBo", "image": "/images/products/perfboard-for-prototyping-for-diy-electronics.png", "fixed_image": "/images/products/perfboard-for-prototyping-for-diy-electronics.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 856, "lidx": 56, "id": "gorobo-166", "name": "Pixhawk 2.4.8 Flight Controller", "category": "Electronic Components & Modules", "price": 6149, "orig_price": 6149, "source": "Go RoBo", "image": "/images/products/pixhawk-2-4-8-flight-controller.png", "fixed_image": "/images/products/pixhawk-2-4-8-flight-controller.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 857, "lidx": 57, "id": "gorobo-167", "name": "Pixhawk 6c", "category": "Electronic Components & Modules", "price": 36149, "orig_price": 36149, "source": "Go RoBo", "image": "/images/products/pixhawk-6c.png", "fixed_image": "/images/products/pixhawk-6c.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 858, "lidx": 58, "id": "gorobo-269", "name": "RF Module TX/RX 433 MHZ (Green)", "category": "Electronic Components & Modules", "price": 170, "orig_price": 170, "source": "Go RoBo", "image": "/images/products/rf-module-tx-rx-433-mhz-green.png", "fixed_image": "/images/products/rf-module-tx-rx-433-mhz-green.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 859, "lidx": 59, "id": "gorobo-270", "name": "RS232 to TTL module", "category": "Electronic Components & Modules", "price": 95, "orig_price": 95, "source": "Go RoBo", "image": "/images/products/rs232-to-ttl-module.png", "fixed_image": "/images/products/rs232-to-ttl-module.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 860, "lidx": 60, "id": "gorobo-272", "name": "RS485 TTL Auto Direction", "category": "Electronic Components & Modules", "price": 85, "orig_price": 85, "source": "Go RoBo", "image": "/images/products/rs485-ttl-auto-direction.png", "fixed_image": "/images/products/rs485-ttl-auto-direction.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 861, "lidx": 61, "id": "gorobo-271", "name": "RS485 to TTL module", "category": "Electronic Components & Modules", "price": 245, "orig_price": 245, "source": "Go RoBo", "image": "/images/products/rs485-to-ttl-module.png", "fixed_image": "/images/products/rs485-to-ttl-module.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 862, "lidx": 62, "id": "gorobo-274", "name": "SD Card Module", "category": "Electronic Components & Modules", "price": 91, "orig_price": 91, "source": "Go RoBo", "image": "/images/products/sd-card-module.png", "fixed_image": "/images/products/sd-card-module.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 863, "lidx": 63, "id": "gorobo-277", "name": "SN65HVD230 / MCP2551 CAN Bus Transceiver Module", "category": "Electronic Components & Modules", "price": 170, "orig_price": 170, "source": "Go RoBo", "image": "/images/products/sn65hvd230-mcp2551-can-bus-transceiver-module.png", "fixed_image": "/images/products/sn65hvd230-mcp2551-can-bus-transceiver-module.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 864, "lidx": 64, "id": "gorobo-275", "name": "Seeed Studio XIAO BLE nRF52840", "category": "Electronic Components & Modules", "price": 2320, "orig_price": 2320, "source": "Go RoBo", "image": "/images/products/seeed-studio-xiao-ble-nrf52840.png", "fixed_image": "/images/products/seeed-studio-xiao-ble-nrf52840.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 865, "lidx": 65, "id": "gorobo-287", "name": "TEC1-12710 PELTIER Thermoelectric Module", "category": "Electronic Components & Modules", "price": 550, "orig_price": 550, "source": "Go RoBo", "image": "/images/products/tec1-12710-peltier-thermoelectric-module.png", "fixed_image": "/images/products/tec1-12710-peltier-thermoelectric-module.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 866, "lidx": 66, "id": "gorobo-87", "name": "TSOP IR Receiver VS1838B", "category": "Electronic Components & Modules", "price": 23, "orig_price": 23, "source": "Go RoBo", "image": "/images/products/tsop-ir-receiver-vs1838b.png", "fixed_image": "/images/products/tsop-ir-receiver-vs1838b.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 867, "lidx": 67, "id": "gorobo-76", "name": "laser Red 650nm", "category": "Electronic Components & Modules", "price": 28, "orig_price": 28, "source": "Go RoBo", "image": "/images/products/laser-red-650nm.png", "fixed_image": "/images/products/laser-red-650nm.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 868, "lidx": 68, "id": "om-sYVY00NbpeE0mG4omXhk", "name": "ARDUINO PRO MICRO-C TYPE", "category": "Audio & Sound", "price": 399, "orig_price": 399, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiNH37T5LsKy55nSAu7pRjrkxFThcpe2RXU8bvA6FIWQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiNH37T5LsKy55nSAu7pRjrkxFThcpe2RXU8bvA6FIWQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 869, "lidx": 69, "id": "om-6AunHIF9drVRjWXng7yH", "name": "BUZZER MODULE", "category": "Audio & Sound", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG4UxiCqAxeUYlwIgBZcNLhQcQeHY2OiU4dVdf114SGw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG4UxiCqAxeUYlwIgBZcNLhQcQeHY2OiU4dVdf114SGw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 870, "lidx": 70, "id": "om-9PTKqbQ9TUoHfxK3i5ke", "name": "BUZZER MODULE-ANU", "category": "Audio & Sound", "price": 57.5, "orig_price": 57.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Active_Buzzer_Module.jpg/300px-Active_Buzzer_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Active_Buzzer_Module.jpg/300px-Active_Buzzer_Module.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 871, "lidx": 71, "id": "om-bFCXS1V9YWg0Nittze2u", "name": "Buzzer", "category": "Audio & Sound", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://i.ibb.co/LypfQ4v/1c4286ea6dec.png", "fixed_image": "https://i.ibb.co/LypfQ4v/1c4286ea6dec.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 872, "lidx": 72, "id": "om-fwaXfQ81unCTD3kLmZFg", "name": "2 WIRE VOLTMETER (RED)", "category": "Prototyping, Tools & Hardware", "price": 110, "orig_price": 110, "source": "OM Robotics", "image": "https://i.ibb.co/N2rNrVZ2/16ee8ba9a8ef.webp", "fixed_image": "https://i.ibb.co/N2rNrVZ2/16ee8ba9a8ef.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 873, "lidx": 73, "id": "om-ZYc5GIoZdgKfV0MsGwTl", "name": "2 WIRE VOLTMETER (RED) 0.56 inch", "category": "Prototyping, Tools & Hardware", "price": 136, "orig_price": 136, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR8nhZY06nseVFS109WOFX9j7Udilf0tdVXTE-pGc1eg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR8nhZY06nseVFS109WOFX9j7Udilf0tdVXTE-pGc1eg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 874, "lidx": 74, "id": "om-rAGK9gUAJADSeZsrKzW7", "name": "3 WIRE VOLTMETER", "category": "Prototyping, Tools & Hardware", "price": 110, "orig_price": 110, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7ZkNu_f1sSkZoFStpmIMvodZ56meq6rFdTqTfr8fjhw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7ZkNu_f1sSkZoFStpmIMvodZ56meq6rFdTqTfr8fjhw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 875, "lidx": 75, "id": "om-SmKGlgxHBJWSs6I8DiYu", "name": "9V BATTERY CAP WITH DC MALE SOCKET", "category": "Prototyping, Tools & Hardware", "price": 9.2, "orig_price": 9.2, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiSGr7IAStfF8-ixRFxkrR0DufpNzkIleywm89e3q1bA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiSGr7IAStfF8-ixRFxkrR0DufpNzkIleywm89e3q1bA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 876, "lidx": 76, "id": "om-KmqzTqBrsw3cpJlnhqCi", "name": "CHARGER SOCKET C TYPE", "category": "Prototyping, Tools & Hardware", "price": 9.2, "orig_price": 9.2, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxe4np5d9dsy-P7z-3R2vq-EEPIw4iN6bvz0X-AJ8HVQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxe4np5d9dsy-P7z-3R2vq-EEPIw4iN6bvz0X-AJ8HVQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 877, "lidx": 77, "id": "om-txQBvPJsMLl0URzwimP1", "name": "CONDENSOR MIC PCB TYPE", "category": "Prototyping, Tools & Hardware", "price": 17.25, "orig_price": 17.25, "source": "OM Robotics", "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTH-phbSF0q4k8u7GF4DH2C0xLvGN4S4jog5_4AOI7u3oNToH-CaNQnoJhNyKcPIoda0VNKyvNk2NSHBEqxuqVIPTFWrwY4ryJXBknkW4JOx89gAqGXzJQSsQ", "fixed_image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTH-phbSF0q4k8u7GF4DH2C0xLvGN4S4jog5_4AOI7u3oNToH-CaNQnoJhNyKcPIoda0VNKyvNk2NSHBEqxuqVIPTFWrwY4ryJXBknkW4JOx89gAqGXzJQSsQ", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 878, "lidx": 78, "id": "om-RMSWTR4AIfgXx9goLvJf", "name": "DS18B20 WITH WIRE", "category": "Prototyping, Tools & Hardware", "price": 74.75, "orig_price": 74.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPbx7fXJGPqTqRWvhaHw9j0d7nNDPCxTNCPNVQ6xTaDw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPbx7fXJGPqTqRWvhaHw9j0d7nNDPCxTNCPNVQ6xTaDw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 879, "lidx": 79, "id": "om-g5yswJzeCsDD1nWijNyP", "name": "GOOT IRON 30W", "category": "Prototyping, Tools & Hardware", "price": 287.5, "orig_price": 287.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6DkSHmfZ0B_NR_F2X7WfhlvnYmD0V8geDqlFOkRKtUw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6DkSHmfZ0B_NR_F2X7WfhlvnYmD0V8geDqlFOkRKtUw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 880, "lidx": 80, "id": "om-dlZVj18jwS9h5GKoRJz6", "name": "IRON-25W EGO", "category": "Prototyping, Tools & Hardware", "price": 155.25, "orig_price": 155.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7Xs2PZCD414Ixie60lOMuh3rtXTzkvJqpqc7uUb1sQ&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7Xs2PZCD414Ixie60lOMuh3rtXTzkvJqpqc7uUb1sQ&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 881, "lidx": 81, "id": "om-noGVadKocHGmZUJlzlYM", "name": "IRON-35W METASOL", "category": "Prototyping, Tools & Hardware", "price": 460, "orig_price": 460, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-3WjhGze1jrMm8h9qk7DAep4MoYXfVSMxK6GYCwkK_A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-3WjhGze1jrMm8h9qk7DAep4MoYXfVSMxK6GYCwkK_A&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 882, "lidx": 82, "id": "om-sGiEFs30z5TzbKbwYcDJ", "name": "IRON-50W METASOL", "category": "Prototyping, Tools & Hardware", "price": 598, "orig_price": 598, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxakNMldAeQvwSnWHMyDP4F-E3Am8XL1qRCQAhCLxzw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxakNMldAeQvwSnWHMyDP4F-E3Am8XL1qRCQAhCLxzw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 883, "lidx": 83, "id": "om-PIrb4HFfhCQWDsnTyJ0D", "name": "Jumper wires", "category": "Prototyping, Tools & Hardware", "price": 2, "orig_price": 2, "source": "OM Robotics", "image": "https://i.ibb.co/232xjsks/jumper.jpg", "fixed_image": "https://i.ibb.co/232xjsks/jumper.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 884, "lidx": 84, "id": "om-49kCD7i2oGGsBAR2yr2V", "name": "MICRO USB WITH PCB", "category": "Prototyping, Tools & Hardware", "price": 34.5, "orig_price": 34.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGZKJkJEjA8GzPutI47XTg9MasPgtaA6duFYZI3MvUHA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGZKJkJEjA8GzPutI47XTg9MasPgtaA6duFYZI3MvUHA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 885, "lidx": 85, "id": "om-5WcmjpmbJ7EtbsZ2KbKk", "name": "PCB SOIC DIP-16P", "category": "Prototyping, Tools & Hardware", "price": 34.5, "orig_price": 34.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR29TkYzdwB3P0SGKg21Pw_WQuWETulBmCjyUq6rB964w&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR29TkYzdwB3P0SGKg21Pw_WQuWETulBmCjyUq6rB964w&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 886, "lidx": 86, "id": "om-n6wYqdQLJsIMTgvM0daX", "name": "PCB SOIC DIP-8P", "category": "Prototyping, Tools & Hardware", "price": 33.35, "orig_price": 33.35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb3m9Re0Pq9x194yFFzRRhYv-dLTZVeCWDS22SC-3nqg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb3m9Re0Pq9x194yFFzRRhYv-dLTZVeCWDS22SC-3nqg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 887, "lidx": 87, "id": "om-tRPOAsqTdmYR3mBAUrhT", "name": "PIEZO PLATE WITH WIRE", "category": "Prototyping, Tools & Hardware", "price": 34.5, "orig_price": 34.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZYb68tl1PD9DFK12SnHNtxYftVxKO7REzAN71Ee3hRg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZYb68tl1PD9DFK12SnHNtxYftVxKO7REzAN71Ee3hRg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 888, "lidx": 88, "id": "om-ttF2TvsxVsGYo6RwrVo0", "name": "SMA FEMALE WITH WIRE", "category": "Prototyping, Tools & Hardware", "price": 52.9, "orig_price": 52.9, "source": "OM Robotics", "image": "https://sharvielectronics.com/wp-content/uploads/2022/10/SMA-Female-To-UFL-Interface-Cable-Sharvielectronics-1.jpg", "fixed_image": "https://sharvielectronics.com/wp-content/uploads/2022/10/SMA-Female-To-UFL-Interface-Cable-Sharvielectronics-1.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 889, "lidx": 89, "id": "om-aOfwtyZLkD0chFn4qIeI", "name": "SMA WIRE MALE TO FEMALE", "category": "Prototyping, Tools & Hardware", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRfPQ16qMSLKV6_fKKE9qbCU20aPSS4cnM_mGJp84A0A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRfPQ16qMSLKV6_fKKE9qbCU20aPSS4cnM_mGJp84A0A&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 890, "lidx": 90, "id": "om-Qz2FBgrYh6jT2wss17id", "name": "SMA WITH WIRE", "category": "Prototyping, Tools & Hardware", "price": 230, "orig_price": 230, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dupont_Jumper_Wires.jpg/300px-Dupont_Jumper_Wires.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dupont_Jumper_Wires.jpg/300px-Dupont_Jumper_Wires.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 891, "lidx": 91, "id": "om-jSH2Low0yfR4itus3mIu", "name": "SMALL WIRELESS CHARGER", "category": "Prototyping, Tools & Hardware", "price": 805, "orig_price": 805, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvT39dzb6ZBFewWYj5MaWuOpuhH277uX2OHtRtZEaIHg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvT39dzb6ZBFewWYj5MaWuOpuhH277uX2OHtRtZEaIHg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 892, "lidx": 92, "id": "om-5yL4pkNP5Vne1m1kqeMo", "name": "Type c cable 30cm", "category": "Prototyping, Tools & Hardware", "price": 50, "orig_price": 50, "source": "OM Robotics", "image": "https://i.ibb.co/sdBpst31/f3a84307bd5e.jpg", "fixed_image": "https://i.ibb.co/sdBpst31/f3a84307bd5e.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 893, "lidx": 93, "id": "om-h20z0mHagINIezaMCAwz", "name": "USB CABLE BLUE- C TYPE", "category": "Prototyping, Tools & Hardware", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dupont_Jumper_Wires.jpg/300px-Dupont_Jumper_Wires.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dupont_Jumper_Wires.jpg/300px-Dupont_Jumper_Wires.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 894, "lidx": 94, "id": "om-DGN4zhATAwJvb6ekhoaK", "name": "WIRELESS POWER SUPPLY -TX RX COIL TYPE", "category": "Prototyping, Tools & Hardware", "price": 552, "orig_price": 552, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/433MHz_RF_Transmitter_and_Receiver.jpg/300px-433MHz_RF_Transmitter_and_Receiver.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/433MHz_RF_Transmitter_and_Receiver.jpg/300px-433MHz_RF_Transmitter_and_Receiver.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 895, "lidx": 95, "id": "om-17rPLrWltBvaZpsjER6J", "name": "36 in 1 sensor kit", "category": "Kits & Combos", "price": 950, "orig_price": 950, "source": "OM Robotics", "image": "https://i.ibb.co/bgMyc9Ct/5a845ecc2b12.png", "fixed_image": "https://i.ibb.co/bgMyc9Ct/5a845ecc2b12.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 896, "lidx": 96, "id": "om-ERhVF0x8rLPJvn3q6AKg", "name": "DIY SOLAR -BIG CAR KIT", "category": "Kits & Combos", "price": 460, "orig_price": 460, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSO7qCT2HPs8YDglgwPIUXCMhl4-ebvsFpUT6cbS0S8Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSO7qCT2HPs8YDglgwPIUXCMhl4-ebvsFpUT6cbS0S8Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 897, "lidx": 97, "id": "om-PliVJxzVwJv5P8J30EUT", "name": "SOLAR CAR KIT", "category": "Kits & Combos", "price": 218.5, "orig_price": 218.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Mini_Solar_Panel_Cell.jpg/300px-Mini_Solar_Panel_Cell.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Mini_Solar_Panel_Cell.jpg/300px-Mini_Solar_Panel_Cell.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 898, "lidx": 98, "id": "om-RQnLP1htyfEMd9vNDrRm", "name": "DC SOCKET-MODULE", "category": "Prototyping, Tools & Hardware", "price": 9.2, "orig_price": 9.2, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGWQaJzlTQ2pmBTOs8HrQtxie00I8VZu_4j-DUuQKUrQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGWQaJzlTQ2pmBTOs8HrQtxie00I8VZu_4j-DUuQKUrQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 899, "lidx": 99, "id": "om-Wxu8evG06CDjUDOph8st", "name": "MOLEX6PF WITH WIRE", "category": "Prototyping, Tools & Hardware", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://images.openai.com/static-rsc-4/eQZ43uH-DfRzDaZMo95uzWP-Br9yST3BIs42wAvWWcziOQqAKh1FLDiG9J200EBNjn0Xj-Aws3DzMchueVneh8uLcVC6g_RiDkiTzLY4zL85lv0lAKQJrIt1tEffhz4LrFvLae8PUNVD9Z-_7VnDH5Ka53fV0sl2amhvm92EHPo?purpose=inline", "fixed_image": "https://images.openai.com/static-rsc-4/eQZ43uH-DfRzDaZMo95uzWP-Br9yST3BIs42wAvWWcziOQqAKh1FLDiG9J200EBNjn0Xj-Aws3DzMchueVneh8uLcVC6g_RiDkiTzLY4zL85lv0lAKQJrIt1tEffhz4LrFvLae8PUNVD9Z-_7VnDH5Ka53fV0sl2amhvm92EHPo?purpose=inline", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 900, "lidx": 100, "id": "om-XpWZas8apaMcYDMdbTje", "name": "PELTIER-PLUG TYPE", "category": "Prototyping, Tools & Hardware", "price": 402.5, "orig_price": 402.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLJVBKKFxFABQ9nCyOnEW2sWGZjxitiNGe2YvrIEGPAw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLJVBKKFxFABQ9nCyOnEW2sWGZjxitiNGe2YvrIEGPAw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 901, "lidx": 101, "id": "om-xPcPwd3a8VDZlHmwoTrW", "name": "ZIP SOCKET 40P BASE BOARD", "category": "Prototyping, Tools & Hardware", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfkuh85Vg3d14Fjr9XxW84oOKNxRtVpz2Q_F44V-Y5XQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfkuh85Vg3d14Fjr9XxW84oOKNxRtVpz2Q_F44V-Y5XQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 902, "lidx": 102, "id": "om-dIOA2lloh8TNyz3Ry5J1", "name": "2N2222", "category": "Electronic Components & Modules", "price": 3, "orig_price": 3, "source": "OM Robotics", "image": "https://i.ibb.co/9HvSJYJc/2N2222.png", "fixed_image": "https://i.ibb.co/9HvSJYJc/2N2222.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 903, "lidx": 103, "id": "om-rt2xji5I1bk5ZgbRNTVT", "name": "CURRENT TRANSFORMER SCT7013", "category": "Electronic Components & Modules", "price": 402.5, "orig_price": 402.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwnFthfEI6S-EZbDViBbUGkti1nFqzmc58ETQnyuskVA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwnFthfEI6S-EZbDViBbUGkti1nFqzmc58ETQnyuskVA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 904, "lidx": 104, "id": "om-2vzLdjnk9l2hJGusW6qN", "name": "DISCS CAPACITOR BOX", "category": "Electronic Components & Modules", "price": 43.7, "orig_price": 43.7, "source": "OM Robotics", "image": "https://images.openai.com/static-rsc-4/vNYqXjQamQS_IgIqZNMZDBZP3-o-QJtrOCyNzw7gvar0Xr0LlrdmTwakILIHNh5ONapr4AXkykucvv43aqbUdwdrl8CCh40e5GgYlN7RT1Ad5W9wOoKINUAl6ERXnM5K-cyhcULykHcLdUuXYVZoVAZiZ1p8iC5Djx0Nsftskzk?purpose=inline", "fixed_image": "https://images.openai.com/static-rsc-4/vNYqXjQamQS_IgIqZNMZDBZP3-o-QJtrOCyNzw7gvar0Xr0LlrdmTwakILIHNh5ONapr4AXkykucvv43aqbUdwdrl8CCh40e5GgYlN7RT1Ad5W9wOoKINUAl6ERXnM5K-cyhcULykHcLdUuXYVZoVAZiZ1p8iC5Djx0Nsftskzk?purpose=inline", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 905, "lidx": 105, "id": "om-5CknegHvXxuiS5NcoYzQ", "name": "EMERGENCY SWITCH", "category": "Electronic Components & Modules", "price": 207, "orig_price": 207, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyZgyu1wUVhdJV5yvII59AaU28D0JRjODLjuSJTB3AGQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyZgyu1wUVhdJV5yvII59AaU28D0JRjODLjuSJTB3AGQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 906, "lidx": 106, "id": "om-KGsMYQbMxaC6c5NZUOW2", "name": "FLOAT SWITCH", "category": "Electronic Components & Modules", "price": 322, "orig_price": 322, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMu6cp0oz2cYiWHEwKCD-B6cvlu3gN0M3Fp9W19KRruw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMu6cp0oz2cYiWHEwKCD-B6cvlu3gN0M3Fp9W19KRruw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 907, "lidx": 107, "id": "om-NxytH3CegznGSXy6krFt", "name": "IRF520-MOSFET MODULE", "category": "Electronic Components & Modules", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjR9Q5HnsSta-3fQA88dt7QqhfcsiIX1bULhhn5pigBg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjR9Q5HnsSta-3fQA88dt7QqhfcsiIX1bULhhn5pigBg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 908, "lidx": 108, "id": "om-VpS2FDNNnbqcVRw29h2y", "name": "LASER DIODE MODULE", "category": "Electronic Components & Modules", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Diode.jpg/300px-Diode.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Diode.jpg/300px-Diode.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 909, "lidx": 109, "id": "om-LoVb86yr2gIkzvOrrhhm", "name": "LEd", "category": "Electronic Components & Modules", "price": 2, "orig_price": 2, "source": "OM Robotics", "image": "https://i.ibb.co/p6MXMfHG/6f62fe47bd06.jpg", "fixed_image": "https://i.ibb.co/p6MXMfHG/6f62fe47bd06.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 910, "lidx": 110, "id": "om-028TJhmHmcKKOCf4uNq4", "name": "LM317 DPACK ST-SMD", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7JSdnfpC/LM317-DPACK-ST-SMD.jpg", "fixed_image": "https://i.ibb.co/7JSdnfpC/LM317-DPACK-ST-SMD.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 911, "lidx": 111, "id": "om-CfQHOtQnYLjCkFfKYHtb", "name": "LM317 MODULE", "category": "Electronic Components & Modules", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5wifBbFAMdsCm_SDPOdJj4APy-AUmnoEF7D-9djFB3g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5wifBbFAMdsCm_SDPOdJj4APy-AUmnoEF7D-9djFB3g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 912, "lidx": 112, "id": "om-e24CH0fBsL9jhaDFMGvd", "name": "LM317-MODULE", "category": "Electronic Components & Modules", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/LM7805_Voltage_Regulator_IC.jpg/300px-LM7805_Voltage_Regulator_IC.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/LM7805_Voltage_Regulator_IC.jpg/300px-LM7805_Voltage_Regulator_IC.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 913, "lidx": 113, "id": "om-7h52FM8ABLd329ViHNLB", "name": "LM7805 voltage regulator", "category": "Electronic Components & Modules", "price": 10, "orig_price": 10, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPPB9Fmzr50IhMDqQO8LdgQslL7QpRe8h5m3BVy4Xmfw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPPB9Fmzr50IhMDqQO8LdgQslL7QpRe8h5m3BVy4Xmfw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 914, "lidx": 114, "id": "om-cT3cIVsZWILxGxWYwmRm", "name": "MAGNETIC DOOR SWITCH BIG", "category": "Electronic Components & Modules", "price": 287.5, "orig_price": 287.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ77JYx1479fm51_5scrF4paXpfR8cyY9mgnMgKz197gA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ77JYx1479fm51_5scrF4paXpfR8cyY9mgnMgKz197gA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 915, "lidx": 115, "id": "om-hVc98nOcSyHirG0IjMzS", "name": "MAGNETIC DOOR SWITCH SMALL", "category": "Electronic Components & Modules", "price": 172.5, "orig_price": 172.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdcNmyNXk9HqCDNP4fxrYKEdtKBwZd1vKcZ5zHEHxQBg&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdcNmyNXk9HqCDNP4fxrYKEdtKBwZd1vKcZ5zHEHxQBg&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 916, "lidx": 116, "id": "om-E8I40MKtc8krmf1K9WgC", "name": "MOSFET TRIGGER MODULE-5-36V", "category": "Electronic Components & Modules", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS81aHxxmZQPhEm1P0l9ndso8kXFDmH3NZDZcv3aHf0Ew&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS81aHxxmZQPhEm1P0l9ndso8kXFDmH3NZDZcv3aHf0Ew&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 917, "lidx": 117, "id": "om-qJsRxUpgiuyVZquF3cgZ", "name": "NE555 PULSE MODULE", "category": "Electronic Components & Modules", "price": 40.25, "orig_price": 40.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKOhVakmt2MqfMxYr6dAi4xcP9tN5DggZY1DFHkifk2Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKOhVakmt2MqfMxYr6dAi4xcP9tN5DggZY1DFHkifk2Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 918, "lidx": 118, "id": "om-nrX9NLQ4uvGwy1JkliQg", "name": "Optocoupler 814", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://i.ibb.co/Tq0b7LQm/2156be8a2f56.webp", "fixed_image": "https://i.ibb.co/Tq0b7LQm/2156be8a2f56.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 919, "lidx": 119, "id": "om-9evTXE1SxmaJ3EKqWrEs", "name": "Optocoupler 817", "category": "Electronic Components & Modules", "price": 6.5, "orig_price": 6.5, "source": "OM Robotics", "image": "https://i.ibb.co/yCrxnn9/1e259a12974e.webp", "fixed_image": "https://i.ibb.co/yCrxnn9/1e259a12974e.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 920, "lidx": 120, "id": "om-S3mLhZmNBKPpPwwDP3iB", "name": "Push Button pack of 5", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://i.ibb.co/ZR16DNGP/aea40768b83e.webp", "fixed_image": "https://i.ibb.co/ZR16DNGP/aea40768b83e.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 921, "lidx": 121, "id": "om-NsISqEtvCYflr4kF2YHd", "name": "RC522", "category": "Electronic Components & Modules", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2wvQaaiq6qT36UHA3FEQKZyvGr4UGUteZX24AqrttUQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2wvQaaiq6qT36UHA3FEQKZyvGr4UGUteZX24AqrttUQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 922, "lidx": 122, "id": "om-GpXLptjV4Cq1K7MZHlPY", "name": "READ SWITCH-35MM BIG", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSNFDiO_f6nDOKvwdwatJlynm_xqtAncqU6GhajcKyhA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSNFDiO_f6nDOKvwdwatJlynm_xqtAncqU6GhajcKyhA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 923, "lidx": 123, "id": "om-F4njdqr5chaPbJqSrSKe", "name": "REED SWITCH 35MM-2PIN", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/LdmRPDBw/READ-SWITCH-12-MM.jpg", "fixed_image": "https://i.ibb.co/LdmRPDBw/READ-SWITCH-12-MM.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 924, "lidx": 124, "id": "om-DfdMRNMcDfFx9lqNVfRp", "name": "RESISTOR BOX", "category": "Electronic Components & Modules", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIAHwUQmX32i14s66ncWeWmitQHhwwAaMsP6EocJG6-Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIAHwUQmX32i14s66ncWeWmitQHhwwAaMsP6EocJG6-Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 925, "lidx": 125, "id": "om-p8cE36e6IPlFyMvuN1h6", "name": "RGB LED MODULES", "category": "Electronic Components & Modules", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3-epTN5uSADnarB4nuj2LoJopgrQxFc4JpdgFQPA-yQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3-epTN5uSADnarB4nuj2LoJopgrQxFc4JpdgFQPA-yQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 926, "lidx": 126, "id": "om-NLPToGcdM6MneyKs6a5M", "name": "RJ45 WITH LED MODULE", "category": "Electronic Components & Modules", "price": 109.25, "orig_price": 109.25, "source": "OM Robotics", "image": "https://www.wayconn.com/wp-content/uploads/2018/09/MJFL-LED.jpg", "fixed_image": "https://www.wayconn.com/wp-content/uploads/2018/09/MJFL-LED.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 927, "lidx": 127, "id": "om-m1hqStoTNWGBVjXonqkR", "name": "Resistor all value box (100)pcs", "category": "Electronic Components & Modules", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/353MCvfv/2df30e0e413d.webp", "fixed_image": "https://i.ibb.co/353MCvfv/2df30e0e413d.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 928, "lidx": 128, "id": "om-z76NTQQrIM7s4nMNQ16B", "name": "Schottky diode", "category": "Electronic Components & Modules", "price": 2, "orig_price": 2, "source": "OM Robotics", "image": "https://i.ibb.co/nMt91FSr/7621d55d3bba.webp", "fixed_image": "https://i.ibb.co/nMt91FSr/7621d55d3bba.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 929, "lidx": 129, "id": "om-9iBsY8MzHPOG5WVrwH9s", "name": "TRAFFIC LIGHT LED MODULE", "category": "Electronic Components & Modules", "price": 57.5, "orig_price": 57.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNl_NElOVm3f3pDB_7hYIDD4tYywN_fcLKVe_h-bl-iA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNl_NElOVm3f3pDB_7hYIDD4tYywN_fcLKVe_h-bl-iA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 930, "lidx": 130, "id": "om-XZVf6pR96KAA3Ls2hpMk", "name": "TRANSFORMER 12-0-12 1AMPS", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/NnNC4kGN/12012.jpg", "fixed_image": "https://i.ibb.co/NnNC4kGN/12012.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 931, "lidx": 131, "id": "om-k5REIpIFIHnz2Nu6a4Eo", "name": "ULN2003", "category": "Electronic Components & Modules", "price": 39, "orig_price": 39, "source": "OM Robotics", "image": "https://i.ibb.co/5hg7L8M4/ULN2003.jpg", "fixed_image": "https://i.ibb.co/5hg7L8M4/ULN2003.jpg", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 932, "lidx": 132, "id": "om-EUefkiZIsbAq3UzpoZyy", "name": "WATER FLOAT LEVEL SWITCH - 2MTRS JIGO", "category": "Electronic Components & Modules", "price": 345, "orig_price": 345, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk8ORDb5SiH3oH1XwAWhsRqkGKJN7toYtZe-iZQU5JMw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk8ORDb5SiH3oH1XwAWhsRqkGKJN7toYtZe-iZQU5JMw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 933, "lidx": 133, "id": "om-mZYIQEXDr9lSXfapi27x", "name": "WS2812 RGB LED MODUILE", "category": "Electronic Components & Modules", "price": 207, "orig_price": 207, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh708gPPI5MgF5fFnWs6Kr9lCXgf6L3RLog7Lswceq8Q&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh708gPPI5MgF5fFnWs6Kr9lCXgf6L3RLog7Lswceq8Q&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 934, "lidx": 134, "id": "om-msBKhKw3UKajDi9cu3HG", "name": "WS2812B-64 RGB LED", "category": "Electronic Components & Modules", "price": 345, "orig_price": 345, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZnbEjyKiqoHMDqQvobw9ubEtj9O1mrxjTvm_hgNQY9Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZnbEjyKiqoHMDqQvobw9ubEtj9O1mrxjTvm_hgNQY9Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 935, "lidx": 135, "id": "om-fz0LbzazpGsQUo7pqe1J", "name": "Zener diode", "category": "Electronic Components & Modules", "price": 2, "orig_price": 2, "source": "OM Robotics", "image": "https://i.ibb.co/3YC2sYT7/d4932e6440f7.webp", "fixed_image": "https://i.ibb.co/3YC2sYT7/d4932e6440f7.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 936, "lidx": 136, "id": "om-tTeBBjvSCneSzxABOpaK", "name": "A1 THINKER-CC02 KIT", "category": "Kits & Combos", "price": 517.5, "orig_price": 517.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBTrPcDUDOZcIoRkAhzZ_-CpmXsB1mflo9hPW0gSAG8Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBTrPcDUDOZcIoRkAhzZ_-CpmXsB1mflo9hPW0gSAG8Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 937, "lidx": 137, "id": "om-Go7hqtSUtPLTIyjtTXa7", "name": "PELTIER KIT WITH PELTIER", "category": "Kits & Combos", "price": 575, "orig_price": 575, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxJJs9iJMR9jttOpYtLhm1DTL7n3VQpouDYuntQ4b_Eg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxJJs9iJMR9jttOpYtLhm1DTL7n3VQpouDYuntQ4b_Eg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 938, "lidx": 138, "id": "om-AguHdXGgMTnlMb17wQNf", "name": "PICKIT 2", "category": "Kits & Combos", "price": 1150, "orig_price": 1150, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyo4yVHhOyCxU1kWzc7Y3sClzNlOF3P1KBF4YfnTCXmA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyo4yVHhOyCxU1kWzc7Y3sClzNlOF3P1KBF4YfnTCXmA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 939, "lidx": 139, "id": "om-Jg5OxA2guOfT81suXdfi", "name": "PICKIT-3", "category": "Kits & Combos", "price": 782, "orig_price": 782, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPiLrCzg_8eI56R7B_MIlMMpGLK4SwQ03sfHCoKOjzaQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPiLrCzg_8eI56R7B_MIlMMpGLK4SwQ03sfHCoKOjzaQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 940, "lidx": 140, "id": "om-Iv93f9GrXZ4HiDxM9UEz", "name": "SENSOR KIT-37", "category": "Kits & Combos", "price": 862.5, "orig_price": 862.5, "source": "OM Robotics", "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRcWJtF1gQGkxUY4frn952PP3xKfGed-iza9DIkL-ZH3KRRFyAKgo4Dcbkj7z5R-2pqomDl_LQt5VTVbE0feBiRvcsaIxR4aY9AMByAv3_w343WwQX0eN8_6NHa5v19noYelAEbcw&usqp=CAc", "fixed_image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRcWJtF1gQGkxUY4frn952PP3xKfGed-iza9DIkL-ZH3KRRFyAKgo4Dcbkj7z5R-2pqomDl_LQt5VTVbE0feBiRvcsaIxR4aY9AMByAv3_w343WwQX0eN8_6NHa5v19noYelAEbcw&usqp=CAc", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 941, "lidx": 141, "id": "om-koq27tsfo3ZJ1gnDqmRj", "name": "3INCH SPEAKER 6WATT4E", "category": "Audio & Sound", "price": 57.5, "orig_price": 57.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJP2F3PoO7-1UBFE2_W_a7vhDr2EhSRh-E1yN1UncAmw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJP2F3PoO7-1UBFE2_W_a7vhDr2EhSRh-E1yN1UncAmw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 942, "lidx": 142, "id": "om-fIEPfGU3z1zVAHdtC2mo", "name": "4INCH SPEAKER 10WATT", "category": "Audio & Sound", "price": 80.5, "orig_price": 80.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfnrtctdQacHxuFDvtC_IDkP93twJwYJ1m3WGPc8c8UQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfnrtctdQacHxuFDvtC_IDkP93twJwYJ1m3WGPc8c8UQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 943, "lidx": 143, "id": "om-5FQHnc1Wsx1cAMdjGaVA", "name": "4INCH SPEAKER-5W 8E", "category": "Audio & Sound", "price": 86.25, "orig_price": 86.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTNE3As2VJnpYFT77-6cHDt-1x8UjbogfDW1PHFSalg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTNE3As2VJnpYFT77-6cHDt-1x8UjbogfDW1PHFSalg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 944, "lidx": 144, "id": "om-EMyTzGjZ8qbIYHF45IOW", "name": "4INCH SPEAKER-ALPINE", "category": "Audio & Sound", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Mini_Loudspeaker_transducer.jpg/300px-Mini_Loudspeaker_transducer.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Mini_Loudspeaker_transducer.jpg/300px-Mini_Loudspeaker_transducer.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 945, "lidx": 145, "id": "om-wtGJUsdkeWp0O50ZZcGi", "name": "CERAMIC BEAD", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3NWvazlbJ-mLEtUIRsAwysN1mi1B9tZUnrarijT7fmQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3NWvazlbJ-mLEtUIRsAwysN1mi1B9tZUnrarijT7fmQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 946, "lidx": 146, "id": "om-usV1k6yvGHoIqPwBlpSW", "name": "CONDENSOR MIC", "category": "Audio & Sound", "price": 11.5, "orig_price": 11.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_QGzoGcskGdbvxcQEbcvN44gIwE3cX1RiVkdkdwFxFQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_QGzoGcskGdbvxcQEbcvN44gIwE3cX1RiVkdkdwFxFQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 947, "lidx": 147, "id": "om-ZivtMeV4NcUsVoZHhOou", "name": "D AMPLIFIER BOARD MAX98357", "category": "Audio & Sound", "price": 138, "orig_price": 138, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHuB3Mez_iK7Pc_n5FznJVF0LOCGzODTQsXcdOSsSFjw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHuB3Mez_iK7Pc_n5FznJVF0LOCGzODTQsXcdOSsSFjw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 948, "lidx": 148, "id": "om-8kV4KzRAar7c49mye9xO", "name": "INA129 AMPLIFIER MODULE", "category": "Audio & Sound", "price": 460, "orig_price": 460, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmdx4ANJpGjiIersShih8fGhzPbginsu3Og0FF4OjtKg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmdx4ANJpGjiIersShih8fGhzPbginsu3Og0FF4OjtKg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 949, "lidx": 149, "id": "om-ORjwN5vwmKk7OnKZvz8J", "name": "MICRO PHONE- INMP441", "category": "Audio & Sound", "price": 161, "orig_price": 161, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDS0wPHeWvdaCwIyt7K0kmzuV_ONg-8378qxYA3nr90A&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDS0wPHeWvdaCwIyt7K0kmzuV_ONg-8378qxYA3nr90A&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 950, "lidx": 150, "id": "om-8QbtG81HUqihWCYCY71y", "name": "MICRO SD CARD READER", "category": "Audio & Sound", "price": 88, "orig_price": 88, "source": "OM Robotics", "image": "https://i.ibb.co/Kxz693mv/d7b695027484.webp", "fixed_image": "https://i.ibb.co/Kxz693mv/d7b695027484.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 951, "lidx": 151, "id": "om-Jq2ndlY7Zs39qsPgTRlm", "name": "MICRO SW MODULE 6X6X4.5", "category": "Audio & Sound", "price": 4.02, "orig_price": 4.02, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjV2jsXK80dXu-fOCv942LSy81tZD-Q2MQYjQaN4U99Q&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjV2jsXK80dXu-fOCv942LSy81tZD-Q2MQYjQaN4U99Q&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 952, "lidx": 152, "id": "om-oPSSaNh5TqB1SiL1UJfx", "name": "MICROWAVE RADOR RCWL-0516", "category": "Audio & Sound", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNHBExwYn1sbgOjxN-dRTwCbdTCzODgKLlpIxp2vwYzQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNHBExwYn1sbgOjxN-dRTwCbdTCzODgKLlpIxp2vwYzQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 953, "lidx": 153, "id": "om-0Gan2YO5fQYmKXiwOF0Y", "name": "PIC18F252-MICROCHIP", "category": "Audio & Sound", "price": 320, "orig_price": 320, "source": "OM Robotics", "image": "https://i.ibb.co/dZZdcw5/PIC18-F252-MICROCHIP.jpg", "fixed_image": "https://i.ibb.co/dZZdcw5/PIC18-F252-MICROCHIP.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 954, "lidx": 154, "id": "om-fFBsCeHOQaQGXjQ9CEYD", "name": "SPEAKER SMALL .25W-8E", "category": "Audio & Sound", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://images.openai.com/static-rsc-4/d5svrv6nGTtS3FBSSovBwokXQqNTVxZcpVLig2ibn4Dw9_XURiKRKP5PkFoap10fEHo907PCiVJcteAViskOwxY5r729f7jBUy76AvVtmoZJ1XW4nnt2s7r9QdWIVDJMtKQQWy61gdCjfgG_2wiS4Lsx9K-CiGNoOcA3MgNxol4?purpose=inline", "fixed_image": "https://images.openai.com/static-rsc-4/d5svrv6nGTtS3FBSSovBwokXQqNTVxZcpVLig2ibn4Dw9_XURiKRKP5PkFoap10fEHo907PCiVJcteAViskOwxY5r729f7jBUy76AvVtmoZJ1XW4nnt2s7r9QdWIVDJMtKQQWy61gdCjfgG_2wiS4Lsx9K-CiGNoOcA3MgNxol4?purpose=inline", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 955, "lidx": 155, "id": "om-wu7De0zmguTQtF7ee8Xf", "name": "TPA3116D2.1 DIGITAL AMPLIFIER MODULE", "category": "Audio & Sound", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqRfyfZtYJU4IVXoh_9I0PF3qafAXiHT_u8eBoApI9fw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqRfyfZtYJU4IVXoh_9I0PF3qafAXiHT_u8eBoApI9fw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 956, "lidx": 156, "id": "om-X28NjsaDGZkjE1r7J0C1", "name": "7805 D2 PACK-NATIONAL-SMD", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAFRCDRf1tqhFh-vvEgUUQ9ijvFLJLaD8wQSUIBP7Vwg&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAFRCDRf1tqhFh-vvEgUUQ9ijvFLJLaD8wQSUIBP7Vwg&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 957, "lidx": 157, "id": "om-LL1RWWA8CLUn9L7Geg0I", "name": "7805 PN-ST", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF5TFZV2ffWA_lQT8h2RXvk3MT49sv6FlIiJV9Mvz0Tw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF5TFZV2ffWA_lQT8h2RXvk3MT49sv6FlIiJV9Mvz0Tw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 958, "lidx": 158, "id": "om-OKzaA7JzakIrVT2SKv8q", "name": "7805-ST", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 959, "lidx": 159, "id": "om-YajYQqUhgDTkp44D3r4v", "name": "7812 PN", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRszdYsWCanPR6oCs99yhPKXOLH66o1pBo2_ANs9u0cxg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRszdYsWCanPR6oCs99yhPKXOLH66o1pBo2_ANs9u0cxg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 960, "lidx": 160, "id": "om-kaJVt1LaX3fPlen9y3V3", "name": "7812-ON", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo6IaK-c9t2od5K5gA3UodjAX2fkHsgCRNcGynyY-mbQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo6IaK-c9t2od5K5gA3UodjAX2fkHsgCRNcGynyY-mbQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 961, "lidx": 161, "id": "om-bz39dkuEKUQ7jMsi3upu", "name": "8051-MHS", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHFnks_OWWkLbann6idMZOGO1XXcz01HkXekwjlsay0g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHFnks_OWWkLbann6idMZOGO1XXcz01HkXekwjlsay0g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 962, "lidx": 162, "id": "om-PVucZujZHXuWEh01Eisj", "name": "INDUCTOR AXIAL TYPE-2.2UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR4ElZjVIquvhLaPNnI1mCzdqh9PIK2tjpDBIH2N83ftMcoFtECGCjIh2v4zO-QsmyaT_vVAeFHZEk0AT6I73d6FsqcQ4XeToIsRESPWPoV", "fixed_image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR4ElZjVIquvhLaPNnI1mCzdqh9PIK2tjpDBIH2N83ftMcoFtECGCjIh2v4zO-QsmyaT_vVAeFHZEk0AT6I73d6FsqcQ4XeToIsRESPWPoV", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 963, "lidx": 163, "id": "om-RTKw8lMhlNFxL3UfdiiG", "name": "INDUCTOR AXIAL TYPE-3.3UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 964, "lidx": 164, "id": "om-UdW3oupeQ7ffrlCrnMJr", "name": "INDUCTOR AXIAL TYPE-330UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 965, "lidx": 165, "id": "om-aiCHgX8TbApLxv5tzSy7", "name": "INDUCTOR AXIAL TYPE-470UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 966, "lidx": 166, "id": "om-WmwcVUaWbQpnhsDoPiWk", "name": "INDUCTOR AXIAL TYPE-68UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4ATl8ka1bTjlh9EX0l-FcHEVGKZSSuj_kk5fMUVkC7A&s=10", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 967, "lidx": 167, "id": "om-QVHCcDKc0MHbjdbtirDg", "name": "INDUCTOR AXIAL-RH3.5X6.X0.8", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbxSIJgXwyRR0YvLWiIuBdLYCWLsDe2MXyY8OdINIaBA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbxSIJgXwyRR0YvLWiIuBdLYCWLsDe2MXyY8OdINIaBA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 968, "lidx": 168, "id": "om-V3e10j96nIZPShQgSEPH", "name": "INDUCTOR-100UH", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuyETR2y14b-sZ0SXYULIsJRPUhs-bjl4AaFqcp7GomQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuyETR2y14b-sZ0SXYULIsJRPUhs-bjl4AaFqcp7GomQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 969, "lidx": 169, "id": "om-L2iLi263vQ7blhmSoPgY", "name": "LM317 SOT223-SMD", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDGRnibKZB4mAGJHZveh8iT_hSWN3JCOhJfITck6AEsw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDGRnibKZB4mAGJHZveh8iT_hSWN3JCOhJfITck6AEsw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 970, "lidx": 170, "id": "om-f1mo4qegZtmOFEbSitwo", "name": "LM317-HVT", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6CGr0ZJIBhYI4Fy_vxN_LFvJqNtr8wnhPMNP1ZiceLw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6CGr0ZJIBhYI4Fy_vxN_LFvJqNtr8wnhPMNP1ZiceLw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 971, "lidx": 171, "id": "om-k9LXE9ULhulGlJXXhyNS", "name": "LM317-UTC", "category": "Electronic Components & Modules", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkmb_q9Ft1W23arbhhQc574LoXnuL6-xPPRbgFuoUJXg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkmb_q9Ft1W23arbhhQc574LoXnuL6-xPPRbgFuoUJXg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 972, "lidx": 172, "id": "om-djJVrIKrRXLmUDJMfJVa", "name": "LM324-CHINA", "category": "Electronic Components & Modules", "price": 25, "orig_price": 25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGSHaCy3fPAt1lK1OZz8bMVugx3WG3fmYYCwPyQqsHcQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGSHaCy3fPAt1lK1OZz8bMVugx3WG3fmYYCwPyQqsHcQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 973, "lidx": 173, "id": "om-Y5LC3sDcI3VkmSmiM1MX", "name": "LM340D2 PACK NATIONAL-SMD-7805", "category": "Electronic Components & Modules", "price": 18, "orig_price": 18, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDn-pkXcVgITECR2hgO1byzmQsmhycHH0vZt2TMx3jtg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDn-pkXcVgITECR2hgO1byzmQsmhycHH0vZt2TMx3jtg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 974, "lidx": 174, "id": "om-thSzXsu9N5JRb33JDdXm", "name": "LM358-MODULE", "category": "Electronic Components & Modules", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiwQSU7FZj4qOtO-hqx-vXM3OCbu3biAD4RTT002M-lQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiwQSU7FZj4qOtO-hqx-vXM3OCbu3biAD4RTT002M-lQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 975, "lidx": 175, "id": "om-WYcjAK4ngqsMglHH4cBN", "name": "NE555-CHINA", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkDGrZd-HCVTYCL5r5WkcUHAOYcGfw9-Di_QzfyTIvTQ&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkDGrZd-HCVTYCL5r5WkcUHAOYcGfw9-Di_QzfyTIvTQ&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 976, "lidx": 176, "id": "om-XXD4ZGkh5sSJptZTkxVH", "name": "NE555-HLF", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKLB6Z9nuBPbXBnoIRjgvKTOaFGuPTRZ0cX5jSlMLDpw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKLB6Z9nuBPbXBnoIRjgvKTOaFGuPTRZ0cX5jSlMLDpw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 977, "lidx": 177, "id": "om-3ASE06OFAjsy1F0P2VCG", "name": "NE555-NXP", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYLOLiADWiYtjTKPX2zEr81Lx-3GJVOZToF8JuN8mCYw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYLOLiADWiYtjTKPX2zEr81Lx-3GJVOZToF8JuN8mCYw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 978, "lidx": 178, "id": "om-1mpRRLZHtDDX2eaYQkFm", "name": "NE555-TEXAS-SMD", "category": "Electronic Components & Modules", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2l74wc1kKj4r3Sg85PH2ihxl5SZO6AapbzzAUX6wMAA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2l74wc1kKj4r3Sg85PH2ihxl5SZO6AapbzzAUX6wMAA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 979, "lidx": 179, "id": "om-ozUMvQ7H6vHM4cuWT9LX", "name": "PC817 4WAY MODULE", "category": "Electronic Components & Modules", "price": 126.5, "orig_price": 126.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI3ZSXlcvUyglHyrC8c-7iPa1gTnqg3O9sAb0jdHs7RA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI3ZSXlcvUyglHyrC8c-7iPa1gTnqg3O9sAb0jdHs7RA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 980, "lidx": 180, "id": "om-gDO4QoID7YFSFOjTrnaS", "name": "PC817 EL-SMD", "category": "Electronic Components & Modules", "price": 24, "orig_price": 24, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaj0gY5tRTDNfjB51bN4qlYW4TPtB8L0gCyhKY_nI0sA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaj0gY5tRTDNfjB51bN4qlYW4TPtB8L0gCyhKY_nI0sA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 981, "lidx": 181, "id": "om-LbK9JNXa0zXHshD6hQUc", "name": "PC817-2WAY MODLUE", "category": "Electronic Components & Modules", "price": 86.25, "orig_price": 86.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4fyjsFcZjwQeViYwIp_rsFzBSN3m0mIS7k8Pv4A4b1g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4fyjsFcZjwQeViYwIp_rsFzBSN3m0mIS7k8Pv4A4b1g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 982, "lidx": 182, "id": "om-1JUwjjxtPphh5Qq19tbq", "name": "PC817-FAIRCHILD", "category": "Electronic Components & Modules", "price": 24, "orig_price": 24, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxUXRDLNxTRfQDTlXOPQHL0gS2R-R1zn3cJ9NAvXGgXQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxUXRDLNxTRfQDTlXOPQHL0gS2R-R1zn3cJ9NAvXGgXQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 983, "lidx": 183, "id": "om-bFEa6CZzRZw5necZtHAT", "name": "PC817-KASMO", "category": "Electronic Components & Modules", "price": 24, "orig_price": 24, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkWxFoXrGkg8picCS9g0oO2l79Pwy16FVOu6XM6qdO0g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkWxFoXrGkg8picCS9g0oO2l79Pwy16FVOu6XM6qdO0g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 984, "lidx": 184, "id": "om-0VgcPLkjII5t6WRNxPLR", "name": "PC817-SHARP", "category": "Electronic Components & Modules", "price": 24, "orig_price": 24, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJeSkIsDxRQeATHxOM8QICH3mrwD4xzh425CUaMvM1Sg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJeSkIsDxRQeATHxOM8QICH3mrwD4xzh425CUaMvM1Sg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 985, "lidx": 185, "id": "om-TJdLE4hvaEo512vnecMv", "name": "ULN2003 MODULE", "category": "Electronic Components & Modules", "price": 32.2, "orig_price": 32.2, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL8GraRYth5Xlqf8dphR_PI66ub9c8WDFj20T-V4ZHRw&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL8GraRYth5Xlqf8dphR_PI66ub9c8WDFj20T-V4ZHRw&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 986, "lidx": 186, "id": "om-eG0MIVHjDQ4rXyLtQ44B", "name": "ULN2003-UTC", "category": "Electronic Components & Modules", "price": 28, "orig_price": 28, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Z-KRRX5eVWaqK_QABJK_XutOvEj77I4EEfpW3ABTOA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Z-KRRX5eVWaqK_QABJK_XutOvEj77I4EEfpW3ABTOA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 987, "lidx": 187, "id": "om-WZkIQb8m1iqO7yJdQco0", "name": "12F509-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTGoSZpLnK_Zcd0ZjYZoxGv4V4HKbqff7PpkdD7EjD2Q&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTGoSZpLnK_Zcd0ZjYZoxGv4V4HKbqff7PpkdD7EjD2Q&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 988, "lidx": 188, "id": "om-WZbrNy1RQzADnQkmHP1Q", "name": "12F629-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRt3hxTZCRs-0Lcezxe5cq5keLCPNDmDXvvIimi7Kwpw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRt3hxTZCRs-0Lcezxe5cq5keLCPNDmDXvvIimi7Kwpw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 989, "lidx": 189, "id": "om-jsUjECq6s6nLzTzw4KFX", "name": "12F675-MICROCHIP-SMD", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG3wuM62tMdn7XHAUKE20Gb-ONjt_6BTc9UazcyQo8Tw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG3wuM62tMdn7XHAUKE20Gb-ONjt_6BTc9UazcyQo8Tw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 990, "lidx": 190, "id": "om-fye25VR6IJnWBDqMBE6Y", "name": "12F74-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCrWjix5YrqqTMwvzxOptx3p5aSnOKARCpY9KH9EB0sg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCrWjix5YrqqTMwvzxOptx3p5aSnOKARCpY9KH9EB0sg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 991, "lidx": 191, "id": "om-UzyXITuXr5QCopjU2rEB", "name": "16F1825-MICROCHIP-SMD", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHK0z-D74YPEb73mTiFleBBbFziIF82I6Z9XioY1963g&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHK0z-D74YPEb73mTiFleBBbFziIF82I6Z9XioY1963g&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 992, "lidx": 192, "id": "om-gOiqRCoqnoKQs7FwyFpq", "name": "16F676-MICROCHIP-SMD", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZTOxuNNOimW4pfenPi1cSwqCmmJhsJE2439rfIHpnJg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZTOxuNNOimW4pfenPi1cSwqCmmJhsJE2439rfIHpnJg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 993, "lidx": 193, "id": "om-TYxYC0Ae7FsKPQpAt2uB", "name": "16F684-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpqacYcXxFXZJtEB0FDSa-F1G3ISYJDNqBJ5f3tRcWEQ&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpqacYcXxFXZJtEB0FDSa-F1G3ISYJDNqBJ5f3tRcWEQ&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 994, "lidx": 194, "id": "om-in6tKXeA62JDUiP0Vcn1", "name": "16F688-MICROCHIP-SMD", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRNk_m--Kh_7FQq8NZ03WUiYdxFl0dHlOZpPPesjZSMg&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRNk_m--Kh_7FQq8NZ03WUiYdxFl0dHlOZpPPesjZSMg&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 995, "lidx": 195, "id": "om-0jHfLHY7xpuYmq0x0TGb", "name": "16F722A-I/SO-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5qYYmYkF-C39LSKKge4tev0BLxY1bCWqxjtHALHiTxA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5qYYmYkF-C39LSKKge4tev0BLxY1bCWqxjtHALHiTxA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 996, "lidx": 196, "id": "om-cmiWZMqQ1y7OkmjyeewK", "name": "16F73-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcagNZTUC8KHlx2dnwe_3qkhhl3Ub-g0Q50YO1fvdp0w&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcagNZTUC8KHlx2dnwe_3qkhhl3Ub-g0Q50YO1fvdp0w&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 997, "lidx": 197, "id": "om-iWkQ304D2nHBgmKmYQJQ", "name": "16F882-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT87Xgw-eRY2yaiNd4iY02aSxOvdgnPpwdXetkm91924g&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT87Xgw-eRY2yaiNd4iY02aSxOvdgnPpwdXetkm91924g&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 998, "lidx": 198, "id": "om-dmzsC5f4iOyYm0EqU4i2", "name": "16F886-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHHEcH5WuIdrGo9XIQcmSWh6VrIcvLQVkW9iTnLGkCYA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHHEcH5WuIdrGo9XIQcmSWh6VrIcvLQVkW9iTnLGkCYA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 999, "lidx": 199, "id": "om-0etb2aJjC7RAqmZB9UKw", "name": "18F452-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt2xhZDkPWscNxBuwPz-txbarQx6TrriGXEqT8FvI2mA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt2xhZDkPWscNxBuwPz-txbarQx6TrriGXEqT8FvI2mA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 1000, "lidx": 200, "id": "om-YrJZwy0A3nDVfrAF36au", "name": "18F4520-MICROCHIP", "category": "Audio & Sound", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc3eoaVLKYa7lR5AbDXsp_pLIKHBycw1zfE-bQOBoTAw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc3eoaVLKYa7lR5AbDXsp_pLIKHBycw1zfE-bQOBoTAw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}];
+
+let db = DATA.map(d => ({...d}));
+let curFilter = 'all', curSearch = '';
+const SUSPICIOUS = ['ICs.jpg','Integrated_circuit_7400.jpg','placeholder','default','noimage'];
+
+function isGen(url){ return !url || SUSPICIOUS.some(p => url.includes(p)); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function catEmoji(c){
+  const m={'Development Boards & Microcontrollers':'🖥️','Sensors & Transducers':'📡',
+    'Motors, Drivers & Robotics':'⚙️','Displays & Indicators':'💡','Wireless & Communication':'📶',
+    'Power Supplies & Batteries':'🔋','Relays & Switching':'🔌','Prototyping, Tools & Hardware':'🔧',
+    'Kits & Combos':'📦','Audio & Sound':'🔊','Electronic Components & Modules':'⚡'};
+  return (m[c]||'🔩')+' '+c;
+}
+
+// ── Restore local progress from localStorage ──
+function loadSavedProgress(){
+  try {
+    const saved = localStorage.getItem('electrody_team_' + TEAM_NUM + '_reviews');
+    if (saved) {
+      const map = JSON.parse(saved);
+      db.forEach(it => {
+        if (map[it.gidx]) {
+          Object.assign(it, map[it.gidx]);
+        }
+      });
+    }
+  } catch(e) {}
+}
+
+function saveLocalProgress(){
+  try {
+    const map = {};
+    db.forEach(it => {
+      if (it.status !== 'pending' || it.fixed_image !== it.image || it.synced || it.price !== it.orig_price) {
+        map[it.gidx] = {
+          status: it.status,
+          fixed_image: it.fixed_image,
+          price: it.price,
+          is_generic: it.is_generic,
+          synced: it.synced
+        };
+      }
+    });
+    localStorage.setItem('electrody_team_' + TEAM_NUM + '_reviews', JSON.stringify(map));
+  } catch(e) {}
+}
+
+function visible(){
+  return db.filter(it => {
+    const ms = curSearch && !it.name.toLowerCase().includes(curSearch.toLowerCase());
+    if(ms) return false;
+    if(curFilter==='all') return true;
+    if(curFilter==='gen') return it.is_generic && it.status!=='approved';
+    if(curFilter==='dup') return it.dup_count > 1;
+    if(curFilter==='pending') return it.status!=='approved' && it.status!=='flagged';
+    if(curFilter==='approved') return it.status==='approved';
+    if(curFilter==='flagged') return it.status==='flagged';
+    return true;
+  });
+}
+
+function render(){
+  const items = visible();
+  const g = document.getElementById('grid');
+  if(!items.length){
+    g.innerHTML = '<div class="empty"><span class="empty-ico">🔍</span><div class="empty-txt">No components match.</div></div>';
+    return;
+  }
+  g.innerHTML = items.map((it, i) => {
+    const img    = it.fixed_image || it.image || '';
+    const isDup  = it.dup_count > 1;
+    const isGen2 = it.is_generic;
+    const st     = it.status;
+
+    let cc = '';
+    if(st==='approved') cc='c-ok';
+    else if(st==='flagged') cc='c-flag';
+    else if(isGen2) cc='c-gen';
+    else if(isDup) cc='c-dup';
+
+    let sbdg = '';
+    if(st==='approved') sbdg='<span class="bdg bdg-ok">✓ Approved</span>';
+    else if(st==='flagged') sbdg='<span class="bdg bdg-flag">✗ Flagged</span>';
+    else if(isGen2) sbdg='<span class="bdg bdg-gen">⚠ Generic</span>';
+    else sbdg='<span class="bdg bdg-pend">Pending</span>';
+
+    let dbdg = isDup ? `<span class="bdg bdg-dup">⊗ ${it.dup_count}× DUP</span>` : '<span class="bdg bdg-uniq">✔ Unique</span>';
+    let syncBdg = it.synced ? '<span class="bdg bdg-synced">☁ Synced</span>' : '';
+
+    let dupRow = '';
+    if(isDup){
+      dupRow = `<div class="dup-row dup-bad">
+        <span class="dup-check no">✕</span>
+        <span>Image shared by <strong>${it.dup_count}</strong> items — needs unique photo</span>
+      </div>`;
+    } else {
+      dupRow = `<div class="dup-row dup-good">
+        <span class="dup-check yes">✓</span>
+        <span>Image is unique to this component</span>
+      </div>`;
+    }
+
+    const qEnc  = encodeURIComponent(it.name + ' ' + it.category + ' electronics');
+    const delay = Math.min(i * 0.02, 1.2).toFixed(3);
+
+    let imgSrc = img;
+    if (img.startsWith('/images/products/')) {
+      imgSrc = '../../images/products/' + img.split('/').pop();
+    }
+
+    return `
+<div class="card ${cc}" id="crd-${it.gidx}" style="animation-delay:${delay}s">
+  <div class="chdr">
+    <span class="cidx">#${it.lidx} &middot; G#${it.gidx}</span>
+    <div class="badges" id="bdgs-${it.gidx}">${sbdg}${dbdg}${syncBdg}</div>
+  </div>
+
+  <div class="img-box" onclick="openZoom('${esc(imgSrc)}')">
+    ${isGen2 ? '<div class="img-tag tag-gen">⚠ GENERIC STOCK</div>' : ''}
+    ${isDup ? `<div class="img-tag tag-dup">×${it.dup_count} SHARED</div>` : ''}
+    <img src="${esc(imgSrc)}" id="cimg-${it.gidx}" alt="${esc(it.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="imgErr(${it.gidx})">
+    <div class="tag-broken" id="ierr-${it.gidx}"><span>🔴 Broken Image</span></div>
+  </div>
+
+  ${dupRow}
+
+  <div class="cname" title="${esc(it.name)}">${esc(it.name)}</div>
+  <div class="cmeta">
+    <span class="ccat">${catEmoji(it.category)}</span>
+    <div class="price-box-wrap" title="Edit Price in ₹">
+      <span class="price-lbl-txt">Price:</span>
+      <span class="price-sym">₹</span>
+      <input type="number" class="price-inp" id="price-${it.gidx}"
+        value="${it.price || 0}" min="0" step="1" placeholder="0"
+        onchange="priceChange(${it.gidx}, this.value)"
+        oninput="this.classList.add('dirty')">
+    </div>
+  </div>
+
+  <div class="url-wrap">
+    <div class="url-lbl"><span></span> Replace Image URL:</div>
+    <div class="url-row">
+      <input type="text" class="url-inp" id="url-${it.gidx}"
+        value="${esc(img)}"
+        placeholder="Paste genuine image URL…"
+        onchange="urlChange(${it.gidx}, this.value)"
+        oninput="this.classList.add('dirty')">
+      <button class="url-prev" onclick="previewUrl(${it.gidx})">👁 Preview</button>
+    </div>
+  </div>
+
+  <div class="slinks">
+    <a class="sl sl-img" href="https://www.google.com/search?tbm=isch&q=${qEnc}" target="_blank" rel="noopener">🖼 Google Img</a>
+    <a class="sl sl-shop" href="https://www.google.com/search?q=${qEnc}+site:robu.in+OR+site:quartzcomponents.com+OR+site:rhydolabz.com+OR+site:evelta.com" target="_blank" rel="noopener">🛒 Shop</a>
+    <a class="sl sl-wiki" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(it.name)}" target="_blank" rel="noopener">📖 Wiki</a>
+    <a class="sl sl-goog" href="https://www.google.com/search?q=${qEnc}" target="_blank" rel="noopener">🔍 Web</a>
+    <a class="sl sl-yt" href="https://www.youtube.com/results?search_query=${qEnc}" target="_blank" rel="noopener">▶ YT</a>
+  </div>
+
+  <div class="cactions">
+    <button class="abtn abtn-ok${st==='approved'?' on':''}" id="bok-${it.gidx}" onclick="doApprove(${it.gidx})">✓ Approve</button>
+    <button class="abtn abtn-bad${st==='flagged'?' on':''}" id="bbad-${it.gidx}" onclick="doFlag(${it.gidx})">⚑ Flag Bad</button>
+    <button class="abtn abtn-fix" onclick="doApproveWithUrl(${it.gidx})">🔗 Apply URL & Approve</button>
+  </div>
+</div>`;
+  }).join('');
+  updateStats();
+}
+
+function imgErr(idx){
+  const img = document.getElementById('cimg-' + idx);
+  const err = document.getElementById('ierr-' + idx);
+  if(img) {
+    const src = img.getAttribute('src') || '';
+    if(src.includes('images/products/') && !img.dataset.retried){
+      img.dataset.retried = '1';
+      const fname = src.split('/').pop();
+      img.src = 'https://raw.githubusercontent.com/AmazeContinuityProjects/GoRoboOld/main/public/images/products/' + fname;
+      return;
+    }
+    img.style.display = 'none';
+  }
+  if(err) err.style.display = 'flex';
+}
+
+function updateStats(){
+  const ok   = db.filter(d => d.status === 'approved').length;
+  const flag = db.filter(d => d.status === 'flagged').length;
+  const gen  = db.filter(d => d.is_generic && d.status !== 'approved').length;
+  const dup  = db.filter(d => d.dup_count > 1).length;
+  const rem  = db.filter(d => d.status !== 'approved').length;
+  ss('sOk', ok); ss('sFlag', flag); ss('sGen', gen); ss('sDup', dup); ss('sRem', rem);
+  const pct = Math.round(ok / db.length * 100);
+  const pf = document.getElementById('pFill');
+  if(pf) pf.style.width = pct + '%';
+  const pt = document.getElementById('pTxt');
+  if(pt) pt.textContent = `${ok} / ${db.length} reviewed (${pct}%)`;
+}
+function ss(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; }
+
+function doApprove(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  it.status = 'approved'; it.is_generic = false;
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('✅ Approved: ' + it.name.substring(0, 36));
+  triggerAutoSync(it);
+}
+
+function doFlag(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  it.status = 'flagged';
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('🔴 Flagged: ' + it.name.substring(0, 36));
+  triggerAutoSync(it);
+}
+
+function doApproveWithUrl(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  const u = (document.getElementById('url-' + idx) || {}).value || '';
+  if(!u.trim()) return toast('⚠️ Paste a valid image URL first!');
+  it.fixed_image = u.trim();
+  it.status = 'approved';
+  it.is_generic = false;
+  const img = document.getElementById('cimg-' + idx);
+  if(img){ img.style.display = ''; img.src = u.trim(); }
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('🔗 Image URL & Price applied & approved!');
+  triggerAutoSync(it);
+}
+
+function priceChange(idx, v){
+  const it = db.find(d => d.gidx === idx);
+  if(!it) return;
+  const p = parseFloat(v) || 0;
+  it.price = p;
+  saveLocalProgress();
+  toast(`💰 Price updated to ₹${p}`);
+  triggerAutoSync(it);
+}
+
+function urlChange(idx, v){
+  const it = db.find(d => d.gidx === idx);
+  if(it){ it.fixed_image = v.trim(); saveLocalProgress(); }
+}
+
+function previewUrl(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const u = (document.getElementById('url-' + idx) || {}).value || '';
+  it.fixed_image = u.trim();
+  const img = document.getElementById('cimg-' + idx);
+  if(img){ img.style.display = ''; img.src = u.trim(); }
+  const err = document.getElementById('ierr-' + idx);
+  if(err) err.style.display = 'none';
+  toast('👁 Image preview updated');
+}
+
+function refreshCard(idx){
+  const card = document.getElementById('crd-' + idx); if(!card) return;
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const isDup = it.dup_count > 1;
+
+  let cc = '';
+  let sbdg = '';
+  if(it.status === 'approved'){ cc = 'c-ok'; sbdg = '<span class="bdg bdg-ok">✓ Approved</span>'; }
+  else if(it.status === 'flagged'){ cc = 'c-flag'; sbdg = '<span class="bdg bdg-flag">✗ Flagged</span>'; }
+  else if(it.is_generic){ cc = 'c-gen'; sbdg = '<span class="bdg bdg-gen">⚠ Generic</span>'; }
+  else sbdg = '<span class="bdg bdg-pend">Pending</span>';
+
+  const dbdg = isDup ? `<span class="bdg bdg-dup">⊗ ${it.dup_count}× DUP</span>` : '<span class="bdg bdg-uniq">✔ Unique</span>';
+  const syncBdg = it.synced ? '<span class="bdg bdg-synced">☁ Synced</span>' : '';
+
+  card.className = 'card ' + cc;
+  const bdgs = document.getElementById('bdgs-' + idx);
+  if(bdgs) bdgs.innerHTML = sbdg + dbdg + syncBdg;
+  const bok = document.getElementById('bok-' + idx);
+  if(bok) bok.className = 'abtn abtn-ok' + (it.status === 'approved' ? ' on' : '');
+  const bbad = document.getElementById('bbad-' + idx);
+  if(bbad) bbad.className = 'abtn abtn-bad' + (it.status === 'flagged' ? ' on' : '');
+  updateStats();
+}
+
+function autoFlag(){
+  let n = 0;
+  db.forEach(it => {
+    if(it.status === 'approved') return;
+    if(isGen(it.image)){ it.status = 'flagged'; it.is_generic = true; n++; }
+  });
+  saveLocalProgress();
+  render();
+  toast(`⚡ Auto-flagged ${n} generic placeholder images`);
+}
+
+function resetAll(){
+  if(!confirm('Reset all decisions in this batch to initial state?')) return;
+  localStorage.removeItem('electrody_team_' + TEAM_NUM + '_reviews');
+  db.forEach(it => {
+    it.status = it.orig_status;
+    it.is_generic = it.orig_gen;
+    it.fixed_image = it.image;
+    it.price = it.orig_price;
+    it.synced = false;
+  });
+  render();
+  toast('🔄 Reset all cards to initial state');
+}
+
+function applyFilter(f, btn){
+  curFilter = f;
+  document.querySelectorAll('.fpill').forEach(b => b.className = 'fpill');
+  if(btn){
+    const cls = {all:'fa', gen:'fw', flagged:'fr', approved:'fg', dup:'fd', pending:'fa'}[f] || 'fa';
+    btn.classList.add(cls);
+  }
+  render();
+}
+
+function applySearch(){
+  curSearch = document.getElementById('sinp').value;
+  render();
+}
+
+// ── EXPORT TO CSV (FOR SPREADSHEETS) ──
+function exportCSV(){
+  const headers = ['Global ID', 'Batch', 'Local ID', 'Component ID', 'Name', 'Category', 'Price (INR)', 'Source', 'Original Image', 'Verified Image', 'Status', 'Is Generic', 'Duplicate Count', 'Review Timestamp'];
+  const rows = db.map(it => [
+    it.gidx,
+    TEAM_NUM,
+    it.lidx,
+    `"${(it.id||'').replace(/"/g, '""')}"`,
+    `"${(it.name||'').replace(/"/g, '""')}"`,
+    `"${(it.category||'').replace(/"/g, '""')}"`,
+    it.price || 0,
+    `"${(it.source||'').replace(/"/g, '""')}"`,
+    `"${(it.image||'').replace(/"/g, '""')}"`,
+    `"${(it.fixed_image||it.image||'').replace(/"/g, '""')}"`,
+    it.status,
+    it.is_generic ? 'YES' : 'NO',
+    it.dup_count,
+    new Date().toISOString()
+  ]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `team_${String(TEAM_NUM).padStart(2,'0')}_verified.csv`;
+  a.click();
+  a.remove();
+  toast('📊 Exported CSV for Google Sheets / Excel!');
+}
+
+// ── EXPORT TO JSON ──
+function exportJSON(){
+  const out = db.map(it => ({
+    global_idx: it.gidx,
+    local_idx: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    is_duplicate: it.dup_count > 1,
+    dup_count: it.dup_count
+  }));
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = TEAM_FILENAME;
+  a.click();
+  a.remove();
+  toast('⬇ Exported ' + TEAM_FILENAME);
+}
+
+// ── GOOGLE SHEETS LIVE SYNC ──
+const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbxYSEsVgpRDMeeoVmFF9SR6peJfbtxKpKcfxHXpwCpIUWnP1aDukSviQ8VUP4wnO91QZA/exec';
+
+function getGsUrl(){
+  return (localStorage.getItem('electrody_gs_url') || DEFAULT_GS_URL).trim();
+}
+function isGsAuto(){
+  const s = localStorage.getItem('electrody_gs_auto');
+  return s === null ? true : s === 'true';
+}
+
+function openSheetModal(){
+  const m = document.getElementById('gsModal');
+  document.getElementById('gsUrlInput').value = getGsUrl();
+  document.getElementById('gsAutoToggle').checked = isGsAuto();
+  updateModalStatus();
+  m.classList.add('on');
+}
+function closeGsModal(e){
+  if(e && e.target !== document.getElementById('gsModal') && !e.target.classList.contains('mclose')) return;
+  document.getElementById('gsModal').classList.remove('on');
+}
+
+function saveGsUrl(){
+  const u = (document.getElementById('gsUrlInput').value || '').trim();
+  localStorage.setItem('electrody_gs_url', u);
+  updateModalStatus();
+  toast(u ? '✅ Google Apps Script URL saved!' : 'URL cleared.');
+}
+
+function toggleGsAuto(val){
+  localStorage.setItem('electrody_gs_auto', val ? 'true' : 'false');
+  toast(val ? '⚡ Live auto-sync enabled!' : 'Auto-sync turned off.');
+}
+
+function updateModalStatus(){
+  const u = getGsUrl();
+  const ind = document.getElementById('gsStatusInd');
+  const badge = document.getElementById('sheetSyncBadge');
+  if(u){
+    if(ind){ ind.textContent = '● Connected to Sheet'; ind.className = 'status-indicator connected'; }
+    if(badge){ badge.innerHTML = '● Google Sheet: Connected'; badge.className = 'sheet-sync-badge online'; }
+  } else {
+    if(ind){ ind.textContent = '○ Not Connected'; ind.className = 'status-indicator'; }
+    if(badge){ badge.innerHTML = '○ Google Sheet: Not Linked'; badge.className = 'sheet-sync-badge offline'; }
+  }
+}
+
+function triggerAutoSync(item){
+  if(!isGsAuto()) return;
+  const u = getGsUrl();
+  if(!u) return;
+  syncItemToSheet(item, false);
+}
+
+function syncItemToSheet(it, notify=true){
+  const u = getGsUrl();
+  if(!u){
+    if(notify) toast('⚠️ Please enter Google Apps Script URL in settings first!');
+    return;
+  }
+  const payload = {
+    global_index: it.gidx,
+    batch: TEAM_NUM,
+    local_index: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    dup_count: it.dup_count,
+    reviewer_notes: it.reviewer_notes || ''
+  };
+
+  fetch(u, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    it.synced = true;
+    saveLocalProgress();
+    refreshCard(it.gidx);
+    if(notify) toast('☁️ Synced to Google Sheet!');
+  }).catch(e => {
+    console.error(e);
+    if(notify) toast('❌ Sheet sync error: ' + e.message);
+  });
+}
+
+function syncAllToSheet(){
+  const u = getGsUrl();
+  if(!u) return toast('⚠️ Please set your Google Apps Script URL first!');
+  const reviewed = db.filter(d => d.status !== 'pending' || d.fixed_image !== d.image);
+  const targets = reviewed.length ? reviewed : db;
+  toast(`🚀 Syncing ${targets.length} items to Google Sheet...`);
+
+  const payload = targets.map(it => ({
+    global_index: it.gidx,
+    batch: TEAM_NUM,
+    local_index: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    dup_count: it.dup_count,
+    reviewer_notes: it.reviewer_notes || ''
+  }));
+
+  fetch(u, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    targets.forEach(it => it.synced = true);
+    saveLocalProgress();
+    render();
+    toast(`✅ All ${targets.length} items synced to Google Sheet!`);
+  }).catch(e => {
+    toast('❌ Sync error: ' + e.message);
+  });
+}
+
+function testSheetConnection(){
+  const u = getGsUrl();
+  if(!u) return toast('⚠️ Enter a Web App URL first!');
+  toast('Connecting to Google Apps Script...');
+  fetch(u, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'ping' }) })
+    .then(() => toast('✅ Connection test sent successfully!'))
+    .catch(e => toast('❌ Failed: ' + e.message));
+}
+
+function copyScriptCode(){
+  const txt = document.getElementById('scriptCodeText').innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    toast('📋 Apps Script code copied to clipboard!');
+  });
+}
+
+function openZoom(src){
+  const m = document.getElementById('zoom');
+  document.getElementById('zimg').src = src;
+  m.classList.add('on');
+}
+function closeZoom(){
+  document.getElementById('zoom').classList.remove('on');
+}
+
+let _tt;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(_tt);
+  _tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ── INITIALIZE ──
+loadSavedProgress();
+render();
+updateModalStatus();
+
+</script>
+</body>
+</html>

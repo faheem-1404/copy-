@@ -1,0 +1,257 @@
+/* ==========================================================================
+   StarterKitExplodedView — Interactive Exploded-View Component Workbench
+   Zero rectangular boxes, zero white image backgrounds: alpha-channel
+   drop-shadow outlines follow each real PCB, sensor, and wire silhouette.
+   ========================================================================== */
+
+.sk-exploded-root {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sk-exploded-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 215px;
+  border-radius: 14px;
+  /* Transparent so the existing hero card background remains visible behind all parts */
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(124, 58, 237, 0.1) 0%,
+    transparent 70%
+  );
+  overflow: visible;
+}
+
+.sk-exploded-root--page .sk-exploded-stage {
+  min-height: 360px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(12, 9, 24, 0.98) 100%
+  );
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  box-shadow: inset 0 0 60px rgba(109, 40, 217, 0.18);
+}
+
+/* Subtle workbench blueprint dot-grid texture */
+.sk-exploded-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(167, 139, 250, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ── Individual Component Button (Zero Box, Zero Border) ── */
+.sk-exploded-part {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--part-rot, 0deg)) scale(1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  outline: none;
+  display: block;
+}
+
+.sk-exploded-part-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  /* Subtle physical contact shadow at rest */
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  transition: filter 0.22s ease;
+}
+
+/* Hover / Focus / Active: crisp silhouette outline + coloured glow + lift above neighbors */
+.sk-exploded-part:hover,
+.sk-exploded-part:focus-visible,
+.sk-exploded-part.is-active {
+  transform: translate(-50%, -50%) rotate(var(--part-rot, 0deg)) scale(1.08);
+  z-index: 60 !important;
+}
+
+.sk-exploded-part:hover .sk-exploded-part-img,
+.sk-exploded-part:focus-visible .sk-exploded-part-img,
+.sk-exploded-part.is-active .sk-exploded-part-img {
+  filter:
+    drop-shadow(0 0 2px var(--hover-color, #a78bfa))
+    drop-shadow(0 0 6px var(--hover-color, #a78bfa))
+    drop-shadow(0 0 14px var(--hover-color, #a78bfa));
+}
+
+/* Keyboard accessibility ring without putting a permanent rectangle on hover */
+.sk-exploded-part:focus-visible {
+  outline: 2px dashed var(--hover-color, #a78bfa);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ── Smart Floating Tooltip ── */
+.sk-exploded-tooltip {
+  position: absolute;
+  z-index: 90;
+  width: min(255px, 78%);
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(15, 12, 30, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--tooltip-accent, rgba(167, 139, 250, 0.55));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--tooltip-accent, #a78bfa) 28%, transparent);
+  color: #f8fafc;
+  text-align: left;
+  pointer-events: auto;
+  animation: skTooltipFade 0.16s ease-out;
+}
+
+@keyframes skTooltipFade {
+  from {
+    opacity: 0;
+    transform: translate(var(--tx, -50%), var(--ty, -100%)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--tx, -50%), var(--ty, -100%)) scale(1);
+  }
+}
+
+.sk-exploded-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.sk-exploded-tooltip-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tooltip-accent, #a78bfa);
+}
+
+.sk-exploded-tooltip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--tooltip-accent, #a78bfa);
+  box-shadow: 0 0 8px var(--tooltip-accent, #a78bfa);
+  flex-shrink: 0;
+}
+
+.sk-exploded-tooltip-close {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sk-exploded-tooltip-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.sk-exploded-tooltip-title {
+  margin: 0 0 0.18rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sk-exploded-tooltip-qty {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 0.25rem;
+}
+
+.sk-exploded-tooltip-purpose {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(241, 245, 249, 0.84);
+}
+
+/* ── Bottom Hint Strip ── */
+.sk-exploded-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(203, 213, 225, 0.52);
+}
+
+.sk-exploded-root--page .sk-exploded-hint {
+  color: #64748b;
+}
+
+.sk-exploded-hint-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sk-exploded-stat-pill {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  background: rgba(124, 58, 237, 0.18);
+  color: #ddd6fe;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+}
+
+.sk-exploded-root--page .sk-exploded-stat-pill {
+  background: rgba(124, 58, 237, 0.09);
+  color: #6d28d9;
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+/* Mobile refinements */
+@media (max-width: 640px) {
+  .sk-exploded-stage {
+    aspect-ratio: 4 / 3;
+    min-height: 245px;
+  }
+
+  .sk-exploded-root--page .sk-exploded-stage {
+    min-height: 265px;
+  }
+
+  .sk-exploded-tooltip {
+    /* On small phones, dock tooltip cleanly at the bottom of the stage so it is never clipped */
+    left: 50% !important;
+    top: auto !important;
+    bottom: 8px !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 16px);
+  }
+}

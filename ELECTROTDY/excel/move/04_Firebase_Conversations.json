@@ -1,0 +1,252 @@
+{
+  "total_conversations": 13,
+  "conversations": [
+    {
+      "id": "0P0SF0YolALtRpqRxZsu",
+      "orderId": "0P0SF0YolALtRpqRxZsu",
+      "customerUid": "9pJIYFw4gEVHfm1MVVWLhBz73dk2",
+      "customerAlias": "Adithiaya Murugan",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T11:32:38.557000+00:00",
+      "lastMessagePreview": "hiii",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "admin": 0,
+        "vendor": 0
+      },
+      "status": null,
+      "orderRef": "ETD-0P0SF0"
+    },
+    {
+      "id": "2qncc61zFhyeegbEgEv8",
+      "orderId": "2qncc61zFhyeegbEgEv8",
+      "customerUid": "9UFMusiiVzRkum5I0tyJgAzjYWU2",
+      "customerAlias": "Dhivyan Jeshua",
+      "vendorId": "GNnjlViiShbpwnuZVMmZ5IF2pq13",
+      "vendorName": "Zyphra Vision",
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-22T10:11:57.928000+00:00",
+      "lastMessagePreview": "Payment pending — please complete payment to confirm.",
+      "lastMessageRole": "admin",
+      "unread": {
+        "customer": 0,
+        "vendor": 0,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-2QNCC6"
+    },
+    {
+      "id": "B2acTJZUNmSq7mnzkFZv",
+      "orderId": "B2acTJZUNmSq7mnzkFZv",
+      "customerUid": "nKdJ0MiA18fTgRxddeGStCqgU0t1",
+      "customerAlias": "Faheem Abdullah A",
+      "vendorId": "GNnjlViiShbpwnuZVMmZ5IF2pq13",
+      "vendorName": "Zyphra Vision",
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-23T07:21:43.020000+00:00",
+      "lastMessagePreview": "isme 10k ohm ressotor not avbl hee ?/",
+      "lastMessageRole": "vendor",
+      "unread": {
+        "customer": 0,
+        "vendor": 0,
+        "admin": 5
+      },
+      "status": null,
+      "orderRef": "ETD-B2ACTJ"
+    },
+    {
+      "id": "CwPcuEC7cEc4rDtIXCVk",
+      "orderId": "CwPcuEC7cEc4rDtIXCVk",
+      "customerUid": "nKdJ0MiA18fTgRxddeGStCqgU0t1",
+      "customerAlias": "Faheem Abdullah A",
+      "vendorId": "GNnjlViiShbpwnuZVMmZ5IF2pq13",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T13:56:46.396000+00:00",
+      "lastMessagePreview": "hii bro i when will i get it",
+      "lastMessageRole": "admin",
+      "unread": {
+        "customer": 0,
+        "admin": 0,
+        "vendor": 0
+      },
+      "status": null,
+      "orderRef": "ETD-CWPCUE"
+    },
+    {
+      "id": "GZjc9qjGueF1brtjywIt",
+      "orderId": "GZjc9qjGueF1brtjywIt",
+      "customerUid": "",
+      "customerAlias": "Customer",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-12-03T18:31:54.143000+00:00",
+      "lastMessagePreview": "Your order has been delivered 🎉",
+      "lastMessageRole": "system",
+      "unread": {
+        "customer": 1,
+        "vendor": 1,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": null
+    },
+    {
+      "id": "JPDlBoxYAICCO8LajZTB",
+      "orderId": "JPDlBoxYAICCO8LajZTB",
+      "customerUid": "xHKmMgKjSzMpvtzKWHQpsEvHEq52",
+      "customerAlias": "Sanjay Velu",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T03:42:54.298000+00:00",
+      "lastMessagePreview": "Hi I have placed these components on your website and could you tell me exact time and date for delivery",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "vendor": 1,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-JPDLBO"
+    },
+    {
+      "id": "KkB34cIFrsNEX4wMdmPf",
+      "orderId": "KkB34cIFrsNEX4wMdmPf",
+      "customerUid": "zbTWFIuhjIdSRJV72wmamxyvnKV2",
+      "customerAlias": "Manan Surana",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-12-03T18:31:45.331000+00:00",
+      "lastMessagePreview": "Your order has been delivered 🎉",
+      "lastMessageRole": "system",
+      "unread": {
+        "customer": 1,
+        "vendor": 1,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": null
+    },
+    {
+      "id": "Zch3wJiq9xjSXsYDATsH",
+      "orderId": "Zch3wJiq9xjSXsYDATsH",
+      "customerUid": "VZs7Spw7FvWfIcAzy0ZY1sqwq4K2",
+      "customerAlias": "Shree Nithiee BK",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T13:56:11.685000+00:00",
+      "lastMessagePreview": "hi",
+      "lastMessageRole": "admin",
+      "unread": {
+        "customer": 1,
+        "admin": 0,
+        "vendor": 0
+      },
+      "status": null,
+      "orderRef": "ETD-ZCH3WJ"
+    },
+    {
+      "id": "dZIDXcQHZXZhLEpkbCLR",
+      "orderId": "dZIDXcQHZXZhLEpkbCLR",
+      "customerUid": "nKdJ0MiA18fTgRxddeGStCqgU0t1",
+      "customerAlias": "Faheem Abdullah A",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-24T12:20:52.014000+00:00",
+      "lastMessagePreview": "9150526725",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "vendor": 4,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-DZIDXC"
+    },
+    {
+      "id": "pGqvUHEht3xKjfAj0Ej2",
+      "orderId": "pGqvUHEht3xKjfAj0Ej2",
+      "customerUid": "nKdJ0MiA18fTgRxddeGStCqgU0t1",
+      "customerAlias": "Faheem Abdullah A",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T13:57:12.184000+00:00",
+      "lastMessagePreview": "hii bro updates",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "vendor": 1,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-PGQVUH"
+    },
+    {
+      "id": "suNPW4TO5fDncPmce72N",
+      "orderId": "suNPW4TO5fDncPmce72N",
+      "customerUid": "",
+      "customerAlias": "Customer",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-12-03T18:31:48.322000+00:00",
+      "lastMessagePreview": "Your order has been delivered 🎉",
+      "lastMessageRole": "system",
+      "unread": {
+        "customer": 1,
+        "vendor": 1,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": null
+    },
+    {
+      "id": "tdTmZZcDinSCplqQbiRp",
+      "orderId": "tdTmZZcDinSCplqQbiRp",
+      "customerUid": "GNnjlViiShbpwnuZVMmZ5IF2pq13",
+      "customerAlias": "Zyphra Vision",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-20T10:44:47.792000+00:00",
+      "lastMessagePreview": "WHEN will my order come",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "vendor": 0,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-TDTMZZ"
+    },
+    {
+      "id": "u2qzErN671HPZoQ91N02",
+      "orderId": "u2qzErN671HPZoQ91N02",
+      "customerUid": "9UFMusiiVzRkum5I0tyJgAzjYWU2",
+      "customerAlias": "Dhivyan Jeshua",
+      "vendorId": "",
+      "vendorName": null,
+      "vendorLang": "en",
+      "lastMessageAt": "2026-11-21T16:35:32.781000+00:00",
+      "lastMessagePreview": "heyy when can i except the delivery",
+      "lastMessageRole": "customer",
+      "unread": {
+        "customer": 0,
+        "vendor": 0,
+        "admin": 0
+      },
+      "status": null,
+      "orderRef": "ETD-U2QZER"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "note": "Owner additions and edits to the catalog, applied on top of the merged catalog at load time. 'edits' is a sparse patch keyed by product id - only the fields you changed need to be present. 'additions' holds whole new products you created, keyed by their id. Both survive a rebuild, because step4_emit.py regenerates the catalog from the source scrape and would discard anything written into the catalog files directly. Remove an entry here to undo it.",
+ "updated": "2026-10-11",
+ "editableFields": [
+  "name",
+  "price",
+  "image",
+  "category",
+  "description",
+  "inStock"
+ ],
+ "products": {
+  "gorobo-66": {
+   "name": "0.96 Inch OLED Display Module (SPI/I2C, 4-Pin, Blue)",
+   "price": 210
+  }
+ },
+ "additions": {
+  "owner-esp32-nodemcu-38pin-cp2102": {
+   "name": "Esp32 Dev kit V1",
+   "price": 440,
+   "image": "https://cdn.shopify.com/s/files/1/0559/1970/6265/files/ESP32_NodeMCU_Dev_Board_CP2102_30-Pin.png?v=1784283333",
+   "category": "Development Boards & Microcontrollers",
+   "description": "ESP32 WROOM NodeMCU development board, 38-pin variant, CP2102 USB bridge.",
+   "inStock": true,
+   "source": "Owner added",
+   "_created": "2026-10-11"
+  }
+ }
+}

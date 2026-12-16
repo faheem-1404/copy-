@@ -1,0 +1,26 @@
+{
+  "vendors": [
+    {
+      "email": "manansurana2503@gmail.com",
+      "name": "Manan Surana",
+      "company": "Primary Component Partner",
+      "phone": "+91 98400 00000",
+      "location": "Chennai Hub",
+      "isPrimary": true,
+      "active": true,
+      "notes": "Primary active vendor receiving upcoming customer orders and packing requests.",
+      "createdAt": "2026-11-28"
+    },
+    {
+      "email": "faheemabd1404@gmail.com",
+      "name": "Faheem (Owner)",
+      "company": "ELECTRODY Central",
+      "phone": "+91 88254 71588",
+      "location": "Chennai, Tamil Nadu",
+      "isPrimary": false,
+      "active": true,
+      "notes": "Master administrator supervisor account with full audit access.",
+      "createdAt": "2026-10-01"
+    }
+  ]
+}
