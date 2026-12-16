@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ELECTRODY · Team 03 · Image Verification Station · 200 Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;--bg2:#090d18;--bg3:#0f1623;
+  --card:#0e1525;--card2:#141f33;--card3:#192540;
+  --b:rgba(255,255,255,.07);--b2:rgba(255,255,255,.13);--b3:rgba(255,255,255,.2);
+  --blue:#3b82f6;--blue2:#60a5fa;--blue3:#93c5fd;
+  --purple:#8b5cf6;--purple2:#a78bfa;
+  --cyan:#06b6d4;--cyan2:#22d3ee;
+  --green:#10b981;--green2:#34d399;
+  --red:#ef4444;--red2:#f87171;
+  --amber:#f59e0b;--amber2:#fbbf24;
+  --pink:#ec4899;--rose:#f43f5e;
+  --text:#f1f5f9;--text2:#cbd5e1;--muted:#64748b;--muted2:#94a3b8;
+  --gblue:rgba(59,130,246,.18);--gpurple:rgba(139,92,246,.15);
+  --ggreen:rgba(16,185,129,.18);--gred:rgba(239,68,68,.18);
+  --gamber:rgba(245,158,11,.18);--gcyan:rgba(6,182,212,.15);
+  --r:14px;--r2:10px;--r3:7px;--r4:5px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 1000px 700px at 5% 0%,rgba(59,130,246,.055) 0%,transparent 65%),
+    radial-gradient(ellipse 700px 600px at 95% 100%,rgba(139,92,246,.055) 0%,transparent 65%),
+    radial-gradient(ellipse 500px 400px at 50% 55%,rgba(6,182,212,.03) 0%,transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.025;
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ─ HEADER ─ */
+header{
+  position:sticky;top:0;z-index:300;
+  background:rgba(5,8,15,.92);backdrop-filter:blur(28px) saturate(200%);
+  border-bottom:1px solid var(--b);
+}
+.hdr{
+  max-width:1700px;margin:0 auto;padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;height:68px;
+}
+.logo{display:flex;align-items:center;gap:.875rem}
+.logo-icon{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;color:#fff;letter-spacing:-.03em;
+  box-shadow:0 0 24px rgba(124,58,237,.5);
+}
+.logo-text{display:flex;flex-direction:column}
+.logo-main{font-size:1.05rem;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:.68rem;font-weight:600;color:var(--muted2);letter-spacing:.04em;text-transform:uppercase;margin-top:.05rem}
+.team-badge{
+  display:flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.15));
+  border:1px solid rgba(139,92,246,.3);border-radius:9999px;
+  padding:.35rem 1rem;font-size:.78rem;font-weight:800;
+  letter-spacing:.04em;color:var(--purple2);
+  box-shadow:0 0 20px rgba(139,92,246,.2);
+}
+.hdr-btns{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.hbtn{
+  font-family:inherit;font-size:.78rem;font-weight:700;
+  padding:.42rem 1rem;border-radius:var(--r3);border:none;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:.35rem;
+}
+.hbtn-sheet{background:linear-gradient(135deg,#047857,#059669);color:#fff;box-shadow:0 0 16px rgba(5,150,105,.3)}
+.hbtn-sheet:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(5,150,105,.5)}
+.hbtn-csv{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff}
+.hbtn-csv:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(2,132,199,.4)}
+.hbtn-export{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--b2)}
+.hbtn-export:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.hbtn-auto{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
+.hbtn-auto:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,92,246,.4)}
+.hbtn-reset{background:rgba(239,68,68,.15);color:var(--red2);border:1px solid rgba(239,68,68,.3)}
+.hbtn-reset:hover{background:rgba(239,68,68,.25)}
+
+/* ─ PROGRESS ─ */
+.prog-bar-wrap{
+  background:rgba(9,13,24,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--b);padding:.6rem 2rem;
+  position:sticky;top:68px;z-index:200;
+}
+.prog-inner{
+  max-width:1700px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1.25rem;
+}
+.prog-track{height:7px;border-radius:9999px;background:rgba(255,255,255,.06);overflow:hidden}
+.prog-fill{
+  height:100%;border-radius:9999px;
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan),var(--green));
+  background-size:300% 100%;
+  animation:progShimmer 3s linear infinite;
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 14px rgba(59,130,246,.6);
+}
+@keyframes progShimmer{0%{background-position:100% 0}100%{background-position:0% 0}}
+.prog-txt{
+  font-size:.75rem;font-weight:700;color:var(--muted2);
+  font-family:'JetBrains Mono',monospace;white-space:nowrap;
+}
+.sheet-sync-badge{
+  font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:9999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--b2);
+  display:flex;align-items:center;gap:.35rem;cursor:pointer;transition:all .2s;
+}
+.sheet-sync-badge.online{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:var(--green2)}
+.sheet-sync-badge.offline{color:var(--muted2)}
+.sheet-sync-badge:hover{transform:scale(1.03)}
+
+/* ─ STATS STRIP ─ */
+.stats-wrap{max-width:1700px;margin:1.5rem auto 0;padding:0 2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.875rem}
+.stat{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--b);border-radius:var(--r);padding:1.1rem 1.25rem;
+  position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+}
+.stat:hover{transform:translateY(-2px);border-color:var(--b2)}
+.stat-ico{font-size:1.6rem;margin-bottom:.35rem;display:block}
+.stat-lbl{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted2)}
+.stat-val{font-size:2.1rem;font-weight:900;line-height:1;margin-top:.15rem}
+.stat-sub{font-size:.68rem;color:var(--muted);margin-top:.3rem}
+
+/* ─ TOOLBAR ─ */
+.toolbar-wrap{max-width:1700px;margin:1.25rem auto 0;padding:0 2rem}
+.toolbar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.fpill{
+  font-size:.75rem;font-weight:700;padding:.35rem .9rem;border-radius:9999px;
+  border:1px solid var(--b2);background:rgba(255,255,255,.04);color:var(--muted2);
+  cursor:pointer;transition:all .18s;white-space:nowrap;display:flex;align-items:center;gap:.35rem;
+}
+.fpill:hover{background:rgba(255,255,255,.09);color:var(--text)}
+.fpill.fa{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 14px var(--gblue)}
+.fpill.fw{background:var(--amber);color:#000;border-color:var(--amber);box-shadow:0 0 14px var(--gamber)}
+.fpill.fr{background:var(--red);color:#fff;border-color:var(--red)}
+.fpill.fg{background:var(--green);color:#000;border-color:var(--green);box-shadow:0 0 14px var(--ggreen)}
+.fpill.fd{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 0 14px var(--gpurple)}
+.srchbox{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--b2);
+  border-radius:9999px;padding:.35rem 1rem;transition:border-color .2s;
+}
+.srchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.srchbox input{
+  background:none;border:none;outline:none;color:var(--text);
+  font-family:inherit;font-size:.82rem;width:210px;
+}
+.srchbox input::placeholder{color:var(--muted)}
+
+/* ─ GRID ─ */
+main{max-width:1700px;margin:1.5rem auto 5rem;padding:0 2rem;position:relative;z-index:1}
+#grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:1rem;
+}
+@media(max-width:1450px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1150px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#grid{grid-template-columns:1fr}}
+
+/* ─ CARD ─ */
+.card{
+  background:linear-gradient(145deg,var(--card),var(--card2));
+  border:1px solid var(--b);border-radius:var(--r);
+  display:flex;flex-direction:column;gap:.8rem;padding:1.15rem;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;overflow:hidden;
+  animation:fadeUp .4s cubic-bezier(.16,1,.3,1) both;
+}
+.card:hover{transform:translateY(-4px) scale(1.005);border-color:var(--b3);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;
+}
+.card.c-ok::before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.card.c-flag::before{background:linear-gradient(90deg,var(--red),var(--rose))}
+.card.c-dup::before{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.card.c-gen::before{background:linear-gradient(90deg,var(--amber),var(--orange))}
+.card.c-ok{border-left:3px solid var(--green)}
+.card.c-flag{border-left:3px solid var(--red)}
+.card.c-gen{border-left:3px solid var(--amber)}
+.card.c-dup{border-left:3px solid var(--purple)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ CARD HEADER ─ */
+.chdr{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.cidx{
+  font-family:'JetBrains Mono',monospace;font-size:.67rem;font-weight:600;
+  background:rgba(255,255,255,.07);color:var(--muted2);padding:.15rem .45rem;border-radius:4px;
+  white-space:nowrap;
+}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end}
+.bdg{
+  font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  padding:.15rem .5rem;border-radius:9999px;white-space:nowrap;display:flex;align-items:center;gap:.2rem;
+}
+.bdg-ok{background:rgba(16,185,129,.18);color:var(--green2);border:1px solid rgba(16,185,129,.3)}
+.bdg-flag{background:rgba(239,68,68,.18);color:var(--red2);border:1px solid rgba(239,68,68,.3)}
+.bdg-gen{background:rgba(245,158,11,.18);color:var(--amber2);border:1px solid rgba(245,158,11,.3)}
+.bdg-pend{background:rgba(255,255,255,.06);color:var(--muted2);border:1px solid var(--b)}
+.bdg-dup{background:rgba(139,92,246,.2);color:var(--purple2);border:1px solid rgba(139,92,246,.35)}
+.bdg-uniq{background:rgba(16,185,129,.1);color:var(--green2);border:1px solid rgba(16,185,129,.2)}
+.bdg-synced{background:rgba(6,182,212,.18);color:var(--cyan2);border:1px solid rgba(6,182,212,.35)}
+
+/* ─ IMAGE AREA ─ */
+.img-box{
+  width:100%;height:178px;background:linear-gradient(145deg,#070b14,#0b1120);
+  border-radius:var(--r2);border:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  position:relative;cursor:zoom-in;transition:border-color .2s;
+}
+.img-box:hover{border-color:rgba(255,255,255,.2)}
+.img-box img{max-width:88%;max-height:88%;object-fit:contain;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.img-box:hover img{transform:scale(1.12)}
+.img-tag{
+  position:absolute;font-size:.6rem;font-weight:800;padding:.15rem .45rem;
+  border-radius:4px;letter-spacing:.04em;pointer-events:none;
+}
+.tag-gen{top:7px;left:7px;background:rgba(245,158,11,.92);color:#000}
+.tag-dup{top:7px;right:7px;background:rgba(139,92,246,.92);color:#fff}
+.tag-broken{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:.5rem;color:var(--muted);font-size:.8rem;
+}
+
+/* ─ COMPONENT INFO ─ */
+.cname{font-size:.92rem;font-weight:700;line-height:1.38;min-height:2.5em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.ccat{
+  font-size:.65rem;font-weight:600;padding:.12rem .45rem;border-radius:var(--r4);
+  background:rgba(139,92,246,.14);color:var(--purple2);max-width:55%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.price-box-wrap{
+  display:inline-flex;align-items:center;gap:.25rem;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
+  border-radius:var(--r3);padding:.22rem .5rem;transition:all .2s;
+}
+.price-box-wrap:focus-within{
+  border-color:var(--green);box-shadow:0 0 0 3px var(--ggreen);background:rgba(16,185,129,.22);
+}
+.price-lbl-txt{font-size:.65rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em}
+.price-sym{color:var(--green2);font-weight:900;font-size:.85rem}
+.price-inp{
+  width:72px;background:transparent;border:none;outline:none;
+  color:#fff;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:800;
+}
+.price-inp.dirty{color:var(--amber2)}
+
+/* ─ DUP ROW ─ */
+.dup-row{
+  display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;
+  border-radius:var(--r3);font-size:.72rem;font-weight:700;
+}
+.dup-row.dup-bad{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--purple2)}
+.dup-row.dup-good{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.2);color:var(--green2)}
+.dup-check{
+  width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;
+  justify-content:center;font-size:.7rem;flex-shrink:0;font-weight:900;
+}
+.dup-check.yes{background:var(--green2);color:#000}
+.dup-check.no{background:rgba(139,92,246,.8);color:#fff}
+
+/* ─ URL REPLACE ─ */
+.url-wrap{display:flex;flex-direction:column;gap:.4rem}
+.url-lbl{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.url-lbl span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.url-row{display:flex;gap:.4rem;align-items:stretch}
+.url-inp{
+  flex:1;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  background:rgba(0,0,0,.35);border:1px solid var(--b2);
+  border-radius:var(--r3);padding:.42rem .65rem;color:#e2e8f0;
+  transition:border-color .2s,box-shadow .2s;
+}
+.url-inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.url-inp.dirty{border-color:var(--cyan);box-shadow:0 0 0 2px var(--gcyan)}
+.url-prev{
+  padding:.42rem .65rem;background:rgba(6,182,212,.14);color:var(--cyan2);
+  border:1px solid rgba(6,182,212,.3);border-radius:var(--r3);
+  font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:all .18s;
+}
+.url-prev:hover{background:rgba(6,182,212,.25);transform:translateY(-1px)}
+
+/* ─ SEARCH LINKS ─ */
+.slinks{display:flex;gap:.35rem;flex-wrap:wrap}
+.sl{
+  font-size:.68rem;font-weight:700;padding:.25rem .55rem;border-radius:var(--r4);
+  text-decoration:none;transition:all .18s;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;
+}
+.sl-img{background:rgba(59,130,246,.12);color:var(--blue2);border-color:rgba(59,130,246,.25)}
+.sl-img:hover{background:rgba(59,130,246,.25);transform:translateY(-1px)}
+.sl-shop{background:rgba(245,158,11,.12);color:var(--amber2);border-color:rgba(245,158,11,.25)}
+.sl-shop:hover{background:rgba(245,158,11,.25);transform:translateY(-1px)}
+.sl-wiki{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.25)}
+.sl-wiki:hover{background:rgba(16,185,129,.25);transform:translateY(-1px)}
+.sl-goog{background:rgba(139,92,246,.12);color:var(--purple2);border-color:rgba(139,92,246,.25)}
+.sl-goog:hover{background:rgba(139,92,246,.25);transform:translateY(-1px)}
+.sl-yt{background:rgba(239,68,68,.12);color:var(--red2);border-color:rgba(239,68,68,.25)}
+.sl-yt:hover{background:rgba(239,68,68,.25);transform:translateY(-1px)}
+
+/* ─ ACTION BUTTONS ─ */
+.cactions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:auto}
+.abtn{
+  font-family:inherit;padding:.5rem;font-size:.77rem;font-weight:800;
+  border-radius:var(--r3);border:1px solid transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;
+  transition:all .15s;
+}
+.abtn-ok{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.3)}
+.abtn-ok:hover{background:rgba(16,185,129,.22)}
+.abtn-ok.on{background:var(--green);color:#000;border-color:var(--green);box-shadow:0 0 16px var(--ggreen)}
+.abtn-bad{background:rgba(239,68,68,.12);color:var(--red2);border-color:rgba(239,68,68,.3)}
+.abtn-bad:hover{background:rgba(239,68,68,.22)}
+.abtn-bad.on{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 14px var(--gred)}
+.abtn-fix{grid-column:1/-1;background:rgba(6,182,212,.12);color:var(--cyan2);border-color:rgba(6,182,212,.3)}
+.abtn-fix:hover{background:rgba(6,182,212,.22)}
+
+/* ─ ZOOM MODAL ─ */
+#zoom{
+  position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  cursor:zoom-out;opacity:0;pointer-events:none;
+  transition:opacity .25s;backdrop-filter:blur(12px);
+}
+#zoom.on{opacity:1;pointer-events:all}
+#zoom img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 0 80px rgba(0,0,0,.8)}
+
+/* ─ GOOGLE SHEETS MODAL ─ */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9000;
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(10px);
+}
+.modal-backdrop.on{opacity:1;pointer-events:all}
+.modal-box{
+  background:linear-gradient(145deg,#0d1527,#131e38);
+  border:1px solid rgba(255,255,255,.12);border-radius:18px;
+  max-width:760px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 70px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:1.25rem;padding:2rem;
+}
+.mhdr{display:flex;justify-content:space-between;align-items:center}
+.mtitle{font-size:1.25rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem}
+.mclose{background:none;border:none;color:var(--muted2);font-size:1.6rem;cursor:pointer;transition:color .2s}
+.mclose:hover{color:#fff}
+.minfo{font-size:.84rem;color:var(--text2);line-height:1.6}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.78rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em}
+.inp-row{display:flex;gap:.5rem}
+.minp{
+  flex:1;background:rgba(0,0,0,.45);border:1px solid var(--b2);border-radius:var(--r3);
+  padding:.55rem .9rem;color:#fff;font-family:'JetBrains Mono',monospace;font-size:.8rem;
+}
+.minp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--gblue)}
+.mbtn{
+  font-family:inherit;font-size:.82rem;font-weight:700;padding:.55rem 1.15rem;
+  border-radius:var(--r3);border:none;cursor:pointer;transition:all .18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+}
+.mbtn-save{background:var(--blue);color:#fff}
+.mbtn-save:hover{background:var(--blue2)}
+.mbtn-sync{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.mbtn-sync:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(16,185,129,.4)}
+.mbtn-test{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--b2)}
+.mbtn-test:hover{background:rgba(255,255,255,.15)}
+.fg-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:var(--r2);padding:.75rem 1rem;
+}
+.toggle-lbl{display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.82rem;font-weight:700}
+.status-indicator{font-size:.78rem;font-weight:800;color:var(--muted2);font-family:'JetBrains Mono',monospace}
+.status-indicator.connected{color:var(--green2)}
+.m-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.m-script-box{
+  background:rgba(0,0,0,.5);border:1px solid var(--b);border-radius:var(--r2);padding:1rem;
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.s-hdr{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:700;color:var(--muted2)}
+.s-copy{
+  background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue2);
+  padding:.25rem .6rem;border-radius:var(--r4);cursor:pointer;font-size:.72rem;font-weight:700;
+}
+.s-copy:hover{background:rgba(59,130,246,.3)}
+.m-script-box pre{
+  max-height:180px;overflow-y:auto;background:rgba(0,0,0,.6);border-radius:var(--r3);padding:.75rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#cbd5e1;line-height:1.5;
+}
+
+/* ─ TOAST ─ */
+#toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;
+  background:var(--card3);border:1px solid var(--b2);border-radius:var(--r2);
+  padding:.75rem 1.25rem;font-size:.85rem;font-weight:700;max-width:380px;
+  transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 12px 48px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem;
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ─ EMPTY STATE ─ */
+.empty{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--muted)}
+.empty-ico{font-size:3.5rem;display:block;margin-bottom:1rem}
+.empty-txt{font-size:1.1rem;font-weight:600}
+
+/* ─ INSTRUCTIONS BANNER ─ */
+.instr{max-width:1700px;margin:1.25rem auto 0;padding:0 2rem}
+.instr-inner{
+  background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(139,92,246,.08));
+  border:1px dashed rgba(139,92,246,.3);border-radius:var(--r);
+  padding:1rem 1.5rem;font-size:.82rem;line-height:1.65;color:var(--text2);
+}
+.instr-inner strong{color:var(--text)}
+
+@media(max-width:768px){
+  .hdr{padding:0 1rem;height:auto;padding-top:.75rem;padding-bottom:.75rem;flex-wrap:wrap}
+  .stats-wrap,.toolbar-wrap,.instr,main{padding:0 1rem}
+  #grid{grid-template-columns:1fr}
+  .srchbox input{width:130px}
+}
+</style>
+</head>
+<body>
+
+<!-- Zoom Modal -->
+<div id="zoom" onclick="closeZoom()"><img id="zimg" src="" alt="Full view"></div>
+
+<!-- Google Sheets Sync Modal -->
+<div id="gsModal" class="modal-backdrop" onclick="closeGsModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div class="mtitle">📊 Google Sheets Live Sync Setup</div>
+      <button class="mclose" onclick="closeGsModal()">&times;</button>
+    </div>
+    <div class="mbody">
+      <p class="minfo">
+        Link this verification station directly to your shared Google Sheet. When connected, approvals, flags, and replaced image URLs update your spreadsheet in real-time!
+      </p>
+
+      <div class="fg">
+        <label>Google Apps Script Web App URL:</label>
+        <div class="inp-row">
+          <input type="url" id="gsUrlInput" class="minp" placeholder="https://script.google.com/macros/s/.../exec">
+          <button class="mbtn mbtn-save" onclick="saveGsUrl()">Save URL</button>
+        </div>
+      </div>
+
+      <div class="fg-toggle">
+        <label class="toggle-lbl">
+          <input type="checkbox" id="gsAutoToggle" onchange="toggleGsAuto(this.checked)">
+          <span>⚡ Live Sync: Auto-update Google Sheet on every Approve / Flag</span>
+        </label>
+        <div class="status-indicator" id="gsStatusInd">○ Not Connected</div>
+      </div>
+
+      <div class="m-actions">
+        <button class="mbtn mbtn-sync" onclick="syncAllToSheet()">🚀 Sync Entire Batch (200 Items) Now</button>
+        <button class="mbtn mbtn-test" onclick="testSheetConnection()">🧪 Test Connection</button>
+      </div>
+
+      <div class="m-script-box">
+        <div class="s-hdr">
+          <span>📜 Google Apps Script (Paste in Google Sheets > Extensions > Apps Script):</span>
+          <button class="s-copy" onclick="copyScriptCode()">📋 Copy Script</button>
+        </div>
+        <pre><code id="scriptCodeText">/**
+ * ELECTRODY — Google Sheets Verification Sync Web App
+ * Paste this into Google Sheets: Extensions &gt; Apps Script
+ * Deploy: Deploy &gt; New Deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone
+ */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    var items = Array.isArray(data) ? data : (data.items || [data]);
+    
+    // Auto-create bold headers if sheet is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        &quot;Global ID&quot;, &quot;Batch&quot;, &quot;Local ID&quot;, &quot;Component ID&quot;, &quot;Name&quot;,
+        &quot;Category&quot;, &quot;Price (INR)&quot;, &quot;Source&quot;, &quot;Original Image&quot;,
+        &quot;Verified Image&quot;, &quot;Status&quot;, &quot;Is Generic&quot;, &quot;Duplicate Count&quot;,
+        &quot;Reviewer Notes&quot;, &quot;Last Updated&quot;
+      ]);
+      sheet.getRange(1, 1, 1, 15)
+        .setFontWeight(&quot;bold&quot;)
+        .setBackground(&quot;#0f172a&quot;)
+        .setFontColor(&quot;#f8fafc&quot;);
+      sheet.setFrozenRows(1);
+    }
+    
+    // Index existing rows by Global ID (Column 1)
+    var lastRow = sheet.getLastRow();
+    var idMap = {};
+    if (lastRow &gt; 1) {
+      var ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var r = 0; r &lt; ids.length; r++) {
+        idMap[String(ids[r][0])] = r + 2;
+      }
+    }
+    
+    for (var i = 0; i &lt; items.length; i++) {
+      var it = items[i];
+      var gidx = String(it.global_index || it.gidx || &quot;&quot;);
+      var row = idMap[gidx];
+      var rowData = [
+        it.global_index || it.gidx || &quot;&quot;,
+        it.batch || &quot;&quot;,
+        it.local_index || it.lidx || &quot;&quot;,
+        it.id || &quot;&quot;,
+        it.name || &quot;&quot;,
+        it.category || &quot;&quot;,
+        it.price || 0,
+        it.source || &quot;&quot;,
+        it.original_image || it.image || &quot;&quot;,
+        it.verified_image || it.fixed_image || it.image || &quot;&quot;,
+        it.status || &quot;pending&quot;,
+        it.is_generic ? &quot;YES&quot; : &quot;NO&quot;,
+        it.dup_count || 1,
+        it.reviewer_notes || &quot;&quot;,
+        new Date().toISOString()
+      ];
+      
+      if (row) {
+        sheet.getRange(row, 1, 1, rowData.length).setValues([rowData]);
+      } else {
+        sheet.appendRow(rowData);
+        idMap[gidx] = sheet.getLastRow();
+      }
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({ status: &quot;success&quot;, count: items.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: &quot;error&quot;, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({ status: &quot;ok&quot;, app: &quot;ELECTRODY Verifier Sync&quot; }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">ET</div>
+      <div class="logo-text">
+        <div class="logo-main">ELECTRODY · Verification Station</div>
+        <div class="logo-sub">Team 03 of 6 · Items #401–#600 · 200 components</div>
+      </div>
+    </div>
+    <div class="team-badge">👤 TEAM 03 / 06</div>
+    <div class="hdr-btns">
+      <a class="hbtn hbtn-sheet" href="https://docs.google.com/spreadsheets/d/1yn9_hZICRT1A2R6qPVkn2UlMP-4_qHlOHdZhCGgDO-4/edit?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">📊 Open Google Sheet</a>
+      <button class="hbtn hbtn-sheet" onclick="openSheetModal()">⚙️ Sync Settings</button>
+      <button class="hbtn hbtn-csv" onclick="exportCSV()">📑 Export CSV</button>
+      <button class="hbtn hbtn-export" onclick="exportJSON()">⬇ Export JSON</button>
+      <button class="hbtn hbtn-auto" onclick="autoFlag()">⚡ Auto-Flag Generic</button>
+      <button class="hbtn hbtn-reset" onclick="resetAll()">↺ Reset</button>
+    </div>
+  </div>
+</header>
+
+<div class="prog-bar-wrap">
+  <div class="prog-inner">
+    <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    <span class="prog-txt" id="pTxt">0 / 200 reviewed (0%)</span>
+    <div class="sheet-sync-badge offline" id="sheetSyncBadge" onclick="openSheetModal()">○ Google Sheet: Not Linked</div>
+  </div>
+</div>
+
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-ico">📦</span>
+      <div class="stat-lbl">Batch Total</div>
+      <div class="stat-val" id="sTot">200</div>
+      <div class="stat-sub">Assigned components</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">✅</span>
+      <div class="stat-lbl">Approved</div>
+      <div class="stat-val" id="sOk" style="color:var(--green)">0</div>
+      <div class="stat-sub">Verified photos</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">⚠️</span>
+      <div class="stat-lbl">Generic Stock</div>
+      <div class="stat-val" id="sGen" style="color:var(--amber)">23</div>
+      <div class="stat-sub">Placeholder photos</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">🔀</span>
+      <div class="stat-lbl">Duplicate Images</div>
+      <div class="stat-val" id="sDup" style="color:var(--purple2)">85</div>
+      <div class="stat-sub">Shared across catalog</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">🔴</span>
+      <div class="stat-lbl">Flagged Bad</div>
+      <div class="stat-val" id="sFlag" style="color:var(--red)">0</div>
+      <div class="stat-sub">Needs replacement</div>
+    </div>
+    <div class="stat">
+      <span class="stat-ico">⏳</span>
+      <div class="stat-lbl">Remaining</div>
+      <div class="stat-val" id="sRem" style="color:var(--muted2)">200</div>
+      <div class="stat-sub">Left to review</div>
+    </div>
+  </div>
+</div>
+
+<div class="instr">
+  <div class="instr-inner" style="line-height:1.8;">
+    <strong>📋 Standard Verification Procedure:</strong><br>
+    <strong>1. Check Google Images:</strong> Click <strong>🖼 Google Img</strong> on the card & check if our current image matches what the real component looks like.<br>
+    <strong>2. If Photo Matches &amp; Accurate:</strong> Click <strong>✓ Approve</strong>.<br>
+    <strong>3. If Photo is Wrong / Missing / Not Present:</strong> Find the correct photo on Google Images &rarr; <em>Right-click &rarr; Copy image address</em> &rarr; Paste into the URL box &rarr; Click <strong>👁 Preview</strong> to verify &rarr; Click <strong>🔗 Apply URL &amp; Approve</strong>.<br>
+    <strong>4. If Duplicate Found (tagged <code>×N SHARED</code>):</strong> Click <strong>⚑ Flag Bad</strong> (or replace with unique photo and approve).<br>
+    <strong>5. Verify Price:</strong> Check the <code>PRICE: ₹ [   ]</code> box and correct it if 0 or wrong.<br>
+    <strong>6. Live Sheet Check:</strong> Open the <a href="https://docs.google.com/spreadsheets/d/1yn9_hZICRT1A2R6qPVkn2UlMP-4_qHlOHdZhCGgDO-4/edit?usp=sharing" target="_blank" rel="noopener" style="color:var(--cyan2);font-weight:700;text-decoration:underline;">Live Google Sheet</a> to verify that your respective components are getting updated in real-time!
+  </div>
+</div>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <button class="fpill fa" onclick="applyFilter('all',this)">All (200)</button>
+    <button class="fpill" onclick="applyFilter('gen',this)" style="color:var(--amber)">⚠ Generic (23)</button>
+    <button class="fpill" onclick="applyFilter('dup',this)" style="color:var(--purple2)">🔀 Duplicates (85)</button>
+    <button class="fpill" onclick="applyFilter('pending',this)">⏳ Pending</button>
+    <button class="fpill" onclick="applyFilter('approved',this)" style="color:var(--green)">✅ Approved</button>
+    <button class="fpill" onclick="applyFilter('flagged',this)" style="color:var(--red)">🔴 Flagged</button>
+    <div class="srchbox">
+      <span>🔍</span>
+      <input type="text" id="sinp" placeholder="Search component name…" oninput="applySearch()">
+    </div>
+  </div>
+</div>
+
+<main><div id="grid"></div></main>
+
+<script>
+const TEAM_NUM = 3;
+const TEAM_FILENAME = "team_03_verified.json";
+const DATA = [{"gidx": 401, "lidx": 1, "id": "gorobo-84", "name": "RGB LED- 7mm", "category": "Electronic Components & Modules", "price": 28, "orig_price": 28, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiQBeHvEli9Dkf7rjCk8ajNfuu_AdrCuj3g169aIneaA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiQBeHvEli9Dkf7rjCk8ajNfuu_AdrCuj3g169aIneaA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 402, "lidx": 2, "id": "om-Gx7hDHWXL8L889XWy46Z", "name": "0.96 INCH OLED", "category": "Displays & Indicators", "price": 160, "orig_price": 160, "source": "OM Robotics", "image": "https://i.ibb.co/tMDy5fBQ/0-96.jpg", "fixed_image": "https://i.ibb.co/tMDy5fBQ/0-96.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 403, "lidx": 3, "id": "om-KEanufPWdEguWsmS0oC2", "name": "OLED-0.96", "category": "Displays & Indicators", "price": 166.75, "orig_price": 166.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/OLED_driver.jpg/300px-OLED_driver.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/OLED_driver.jpg/300px-OLED_driver.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 404, "lidx": 4, "id": "om-8dVL6kO9xvcO0xCvfhxv", "name": "OLED-1.3 INCH", "category": "Displays & Indicators", "price": 287.5, "orig_price": 287.5, "source": "OM Robotics", "image": "https://makerbazar.in/cdn/shop/products/Untitled-2_3ae74852-d121-4002-9280-ba471f632362_1024x.jpg?v=1586063004", "fixed_image": "https://makerbazar.in/cdn/shop/products/Untitled-2_3ae74852-d121-4002-9280-ba471f632362_1024x.jpg?v=1586063004", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 405, "lidx": 5, "id": "om-QDsTn7bSQRIf6mbN23gr", "name": "1\" ARROW DISPLAY RED-SUN", "category": "Displays & Indicators", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/KptcK0Bb/1-INCH-ARROW-RED.jpg", "fixed_image": "https://i.ibb.co/KptcK0Bb/1-INCH-ARROW-RED.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 406, "lidx": 6, "id": "om-esXy5dgDPuyOXrbkTWRw", "name": "16X2 FGREEN HUMBO", "category": "Displays & Indicators", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/rCJmZTQ/LCD-16-X2-BL-CHINA-JHD.jpg", "fixed_image": "https://i.ibb.co/rCJmZTQ/LCD-16-X2-BL-CHINA-JHD.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 407, "lidx": 7, "id": "om-hQWkqzk5msBnuLBUkcHT", "name": "16X2 WITH I2C", "category": "Displays & Indicators", "price": 166.75, "orig_price": 166.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8X3yLdBOulCtLIc0HDfbPUkYbtuaXO2jqgv7b-xhzxQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8X3yLdBOulCtLIc0HDfbPUkYbtuaXO2jqgv7b-xhzxQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 408, "lidx": 8, "id": "om-OjQ2ajgvA29abfaNZJih", "name": "7 SEGMENT RED CA", "category": "Displays & Indicators", "price": 25, "orig_price": 25, "source": "OM Robotics", "image": "https://i.ibb.co/Fk5SgqcK/4857d96a6f28.webp", "fixed_image": "https://i.ibb.co/Fk5SgqcK/4857d96a6f28.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 409, "lidx": 9, "id": "om-FQThI5D03PmZWnnOYa4I", "name": "7 SEGMENT RED CC", "category": "Displays & Indicators", "price": 25, "orig_price": 25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDyTxmyj3oPUCXWPVy7l7NKKJ69HlFtPp6QVY_Zu8v0g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDyTxmyj3oPUCXWPVy7l7NKKJ69HlFtPp6QVY_Zu8v0g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 410, "lidx": 10, "id": "om-3MhxjrrGj7L3diVeqpDL", "name": "BAR GRAPHIC DISPLAY-GREEN", "category": "Displays & Indicators", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/WWhS7fjr/BAR-GRAPHIC-DISPLAY.jpg", "fixed_image": "https://i.ibb.co/WWhS7fjr/BAR-GRAPHIC-DISPLAY.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 411, "lidx": 11, "id": "om-xxGoQqwBxAhoHmmugGl3", "name": "BAR GRAPHIC DISPLAY-RED", "category": "Displays & Indicators", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/Qv10wRg7/BAR-GRAPHIC-DISPLAY-RED.jpg", "fixed_image": "https://i.ibb.co/Qv10wRg7/BAR-GRAPHIC-DISPLAY-RED.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 412, "lidx": 12, "id": "om-M0ocO82B1284LiZlLRlX", "name": "FLYSKY-FS-I6 WITH DISPLAY", "category": "Displays & Indicators", "price": 5405, "orig_price": 5405, "source": "OM Robotics", "image": "https://hitechxyz.in/cdn/shop/files/flysky-fs-i6-display-controls.png?v=1787114161&width=1445", "fixed_image": "https://hitechxyz.in/cdn/shop/files/flysky-fs-i6-display-controls.png?v=1787114161&width=1445", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 413, "lidx": 13, "id": "om-9HwhJjUDpsONCxsMrM7p", "name": "LCD 16X1 YG-CHINA JHD", "category": "Displays & Indicators", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/TxBbrcDF/LCD-16-X1-YG-CHINA-JHD.jpg", "fixed_image": "https://i.ibb.co/TxBbrcDF/LCD-16-X1-YG-CHINA-JHD.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 414, "lidx": 14, "id": "om-1Jvw5Z06b3c4l1VHIjlQ", "name": "LCD 8X2 GREEN", "category": "Displays & Indicators", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/KczDq12S/LCD-8-X2-GREEN.jpg", "fixed_image": "https://i.ibb.co/KczDq12S/LCD-8-X2-GREEN.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 415, "lidx": 15, "id": "om-56y5EemJGzbm8s4YiPrA", "name": "LCD 8X2 YG-CHINA JHD", "category": "Displays & Indicators", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/JjMkmSj3/LCD-8-X2-YG-CHINA-JHD.jpg", "fixed_image": "https://i.ibb.co/JjMkmSj3/LCD-8-X2-YG-CHINA-JHD.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 416, "lidx": 16, "id": "om-LmUgZYMWYcNVKYb7EvSt", "name": "LCD I2C", "category": "Displays & Indicators", "price": 110, "orig_price": 110, "source": "OM Robotics", "image": "https://i.ibb.co/ccR4Ptq3/5dab51d3220c.webp", "fixed_image": "https://i.ibb.co/ccR4Ptq3/5dab51d3220c.webp", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 417, "lidx": 17, "id": "om-VdD7pdcePGu6mCKsJ5QK", "name": "LCD-36PIN PETROL PUMP", "category": "Displays & Indicators", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/dsw72JkP/LCD-36-PIN-PETROL-PUMP.jpg", "fixed_image": "https://i.ibb.co/dsw72JkP/LCD-36-PIN-PETROL-PUMP.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 418, "lidx": 18, "id": "om-5KTZh1zNiRX631wCrQes", "name": "MAX7219-1WAY", "category": "Displays & Indicators", "price": 322, "orig_price": 322, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdUT-T8QuBY4TILchR7B7cjJK8k1YiZc51VNWv4iIpvQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdUT-T8QuBY4TILchR7B7cjJK8k1YiZc51VNWv4iIpvQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 419, "lidx": 19, "id": "om-c5pKsbzottNZ1xu1PwaQ", "name": "MAX7219-4 WAY -RED", "category": "Displays & Indicators", "price": 339.25, "orig_price": 339.25, "source": "OM Robotics", "image": "https://labzobd.com/wp-content/uploads/2026/03/Dot-Matrix-Module-MAX7219-Microcontroller-4-In-One-Display-with-5P-Line.jpg", "fixed_image": "https://labzobd.com/wp-content/uploads/2026/03/Dot-Matrix-Module-MAX7219-Microcontroller-4-In-One-Display-with-5P-Line.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 420, "lidx": 20, "id": "om-0SRghYW6h7Z2ItRqO2VP", "name": "MAX7219-4WAY BLUE", "category": "Displays & Indicators", "price": 304.75, "orig_price": 304.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5ZEt7yV9IJBQk4oql__bwEiUAj7Ll0SGV9HYSV4rIiw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5ZEt7yV9IJBQk4oql__bwEiUAj7Ll0SGV9HYSV4rIiw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 421, "lidx": 21, "id": "om-op6RL689McqJegxRHK81", "name": "MAX7219-8WAY MODULE", "category": "Displays & Indicators", "price": 517.5, "orig_price": 517.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/MAX7219_Dot_Matrix_Module.jpg/300px-MAX7219_Dot_Matrix_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/MAX7219_Dot_Matrix_Module.jpg/300px-MAX7219_Dot_Matrix_Module.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 422, "lidx": 22, "id": "om-pHzI2J6GUCtP3nDjRWce", "name": "TFT 1.8INCH", "category": "Displays & Indicators", "price": 322, "orig_price": 322, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVtgop0VcbNWW7DmYcyZ-3xV7yE8ini8B3_ysqe2wJQA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVtgop0VcbNWW7DmYcyZ-3xV7yE8ini8B3_ysqe2wJQA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 423, "lidx": 23, "id": "om-RARp3xylkrRcla5c1Wvn", "name": "TFT 2.4INCH", "category": "Displays & Indicators", "price": 724.5, "orig_price": 724.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEekSemm61MMdJ0F6407GC3GL_LdvEf0fBvHvGol5sKg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEekSemm61MMdJ0F6407GC3GL_LdvEf0fBvHvGol5sKg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 424, "lidx": 24, "id": "om-YwFibknTjWtGk07SqAwk", "name": "TFT 2.8INCH", "category": "Displays & Indicators", "price": 890.1, "orig_price": 890.1, "source": "OM Robotics", "image": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2018/02/1-4.jpg", "fixed_image": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2018/02/1-4.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 425, "lidx": 25, "id": "om-lgXFfDHGaAuJrCh8aIb3", "name": "TFT 3.5INCH", "category": "Displays & Indicators", "price": 977.5, "orig_price": 977.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEqgBr067yxUwVXsvWnDIau8RPuSNyhLICOiU_d6tlKg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEqgBr067yxUwVXsvWnDIau8RPuSNyhLICOiU_d6tlKg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 426, "lidx": 26, "id": "om-N8puYSnejThKDeb30WnW", "name": "XL4015 WITH DISPLAY-5A", "category": "Displays & Indicators", "price": 207, "orig_price": 207, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJADwR5peKyGDh99RB8qETdKiV7EGY2GL3zyLOyeiihg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJADwR5peKyGDh99RB8qETdKiV7EGY2GL3zyLOyeiihg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 427, "lidx": 27, "id": "gorobo-123", "name": "NVIDIA Jetson Orin Super Nano Deployment Kit", "category": "Kits & Combos", "price": 56150, "orig_price": 56150, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn8BCNtscCYBuSvjciYe3_w6_B_6qFqT2SMCQ9hwtuag&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn8BCNtscCYBuSvjciYe3_w6_B_6qFqT2SMCQ9hwtuag&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 428, "lidx": 28, "id": "om-ZixJ6OoOve2b6oZVRkPG", "name": "2WD-KIT Two Wheel Robotic Smart Car Kit with Acrylic Chassis", "category": "Kits & Combos", "price": 375, "orig_price": 375, "source": "OM Robotics", "image": "https://i.ibb.co/Rkvrk0ZS/58624f69741a.webp", "fixed_image": "https://i.ibb.co/Rkvrk0ZS/58624f69741a.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 429, "lidx": 29, "id": "om-hTT4104s1VGcn5wQYcB4", "name": "4WD-KIT Four Wheel Robotic Smart Car Kit with Acrylic Chassis", "category": "Kits & Combos", "price": 630, "orig_price": 630, "source": "OM Robotics", "image": "https://i.ibb.co/dJKZqhJ9/2d294c2419a5.webp", "fixed_image": "https://i.ibb.co/dJKZqhJ9/2d294c2419a5.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 430, "lidx": 30, "id": "gorobo-308", "name": "Combo – 1N 4007 Diode – Pack of 5 Pieces", "category": "Kits & Combos", "price": 32, "orig_price": 32, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOv4hgmfyXnu6H2dDNtNEjgg6I_XEhhUYASON9xxeqUw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOv4hgmfyXnu6H2dDNtNEjgg6I_XEhhUYASON9xxeqUw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 431, "lidx": 31, "id": "gorobo-57", "name": "Combo – Jumper Wires All Types (Male to Male, Male to Female, Female to Female) each type 40 Pieces", "category": "Kits & Combos", "price": 219, "orig_price": 219, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReoBZP9pOMSrDESLQ3DfWwHlj3sYz-qO1v54Oo9SiqSg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReoBZP9pOMSrDESLQ3DfWwHlj3sYz-qO1v54Oo9SiqSg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 432, "lidx": 32, "id": "gorobo-218", "name": "DIY Mini Tesla Coil Kit (Wireless Electric Power Transmission)", "category": "Kits & Combos", "price": 550, "orig_price": 550, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoA_8_vIatVKgCt6y79_H_3K0xUaKVuFzDNGyJaEuHeA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoA_8_vIatVKgCt6y79_H_3K0xUaKVuFzDNGyJaEuHeA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 433, "lidx": 33, "id": "gorobo-221", "name": "EMG Sensor Kit", "category": "Kits & Combos", "price": 1210, "orig_price": 1210, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTka5-NgggZekYO3TJ32XPmUrUFpPCgTddMe5PdTsTTwA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTka5-NgggZekYO3TJ32XPmUrUFpPCgTddMe5PdTsTTwA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 434, "lidx": 34, "id": "gorobo-122", "name": "Nvidia Jetson Agx Orin Developer Kit – 32GB", "category": "Kits & Combos", "price": 230150, "orig_price": 230150, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLd42BDBYrDle25g0tE3SZ-xYxFpQje4HstLf882sdjg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLd42BDBYrDle25g0tE3SZ-xYxFpQje4HstLf882sdjg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 435, "lidx": 35, "id": "gorobo-168", "name": "XYQ-2 Wooden DIY Drone Kit", "category": "Kits & Combos", "price": 2869, "orig_price": 2869, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQahpRySeYHNem3XVNLWBKuo-OjbHWonzE7cJnybwVjMQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQahpRySeYHNem3XVNLWBKuo-OjbHWonzE7cJnybwVjMQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 436, "lidx": 36, "id": "om-lFNbbScsHm2XM1ffV7KK", "name": "BLUETOOTH AUDIO RECEIVER", "category": "Wireless & Communication", "price": 50, "orig_price": 50, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqzFYBwAeg3qRXdZ8BndIFjMuEwCN4cvBcd_NNPBV4vQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqzFYBwAeg3qRXdZ8BndIFjMuEwCN4cvBcd_NNPBV4vQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 437, "lidx": 37, "id": "om-9Hg2CjdeL61tJzo9uZnu", "name": "BLUETOOTH HC05-BIG CHIP", "category": "Wireless & Communication", "price": 212.75, "orig_price": 212.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT005AUNh56Rr6atUEZgEKQzAGwujBTCdoNzeONjfCtYA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT005AUNh56Rr6atUEZgEKQzAGwujBTCdoNzeONjfCtYA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 438, "lidx": 38, "id": "om-Nxa4W5A5KIbfJ81Et1h1", "name": "BLUETOOTH MH-M38", "category": "Wireless & Communication", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp6VJRQrZGHRkgtMzdhWfQsY-XjPg0ipAGCJcZsU54TQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp6VJRQrZGHRkgtMzdhWfQsY-XjPg0ipAGCJcZsU54TQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 439, "lidx": 39, "id": "om-PSY8VY3afyLcyvAhkiUQ", "name": "BLUETOOTH MODULE-HC05", "category": "Wireless & Communication", "price": 201.25, "orig_price": 201.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/HC-05_Bluetooth_Module.jpg/300px-HC-05_Bluetooth_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/HC-05_Bluetooth_Module.jpg/300px-HC-05_Bluetooth_Module.jpg", "is_generic": false, "dup_count": 1, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 440, "lidx": 40, "id": "om-ZwIfhY3Bb2seWjKpaLgF", "name": "BLUETOOTH-HM10", "category": "Wireless & Communication", "price": 333.5, "orig_price": 333.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0gOalWA6ubso-M8bo99d6cXCQQxl9Y-8Os7ag1dJYmw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0gOalWA6ubso-M8bo99d6cXCQQxl9Y-8Os7ag1dJYmw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 441, "lidx": 41, "id": "om-yBlMs0us7YVv7lY5CsuG", "name": "GPS ANTENA", "category": "Wireless & Communication", "price": 80.5, "orig_price": 80.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwpKHjAYNF75lr_XE6Qcpg1otcw1Tz8Z2Xi8r6N2Ebug&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwpKHjAYNF75lr_XE6Qcpg1otcw1Tz8Z2Xi8r6N2Ebug&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 442, "lidx": 42, "id": "om-LYFIeWB2DgpGdHiCw6iK", "name": "GPS NEO 6M", "category": "Wireless & Communication", "price": 292, "orig_price": 292, "source": "OM Robotics", "image": "https://i.ibb.co/QjX6bW76/GPS.jpg", "fixed_image": "https://i.ibb.co/QjX6bW76/GPS.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 443, "lidx": 43, "id": "om-RFmhn58AaA8nQzpTgEQe", "name": "GPS NEO 7M", "category": "Wireless & Communication", "price": 327.75, "orig_price": 327.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "is_generic": false, "dup_count": 3, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 444, "lidx": 44, "id": "om-iHtqenGOQi1mkOwDX19W", "name": "GPS NEO-7M", "category": "Wireless & Communication", "price": 338, "orig_price": 338, "source": "OM Robotics", "image": "https://i.ibb.co/sd0rJMYg/df04378fa3c7.jpg", "fixed_image": "https://i.ibb.co/sd0rJMYg/df04378fa3c7.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 445, "lidx": 45, "id": "om-hPkbNa4jyyygfJZSGvOA", "name": "GPS-NEO6", "category": "Wireless & Communication", "price": 293.25, "orig_price": 293.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "is_generic": false, "dup_count": 3, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 446, "lidx": 46, "id": "om-ZAfvSGm4uH75tD7KzKvm", "name": "GPS-NEO7M", "category": "Wireless & Communication", "price": 327.75, "orig_price": 327.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/NEO-6M_GPS_Module.jpg/300px-NEO-6M_GPS_Module.jpg", "is_generic": false, "dup_count": 3, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 447, "lidx": 47, "id": "om-9HGwbWbDttKFbkAo2l6S", "name": "GSM 800C MODULE-GRAY", "category": "Wireless & Communication", "price": 1092.5, "orig_price": 1092.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE08Wpw2YgNGrhV7lvkAMGavgaSIq5r8xss5mGfmuQHw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE08Wpw2YgNGrhV7lvkAMGavgaSIq5r8xss5mGfmuQHw&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 448, "lidx": 48, "id": "om-iGZcP8qTo6PnfmaOabWi", "name": "GSM 800L MODULE", "category": "Wireless & Communication", "price": 356.5, "orig_price": 356.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYYvxMqBJdZpGog_-qvzIq4KJx8KkxjwBg0yCiBFrR-g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYYvxMqBJdZpGog_-qvzIq4KJx8KkxjwBg0yCiBFrR-g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 449, "lidx": 49, "id": "om-5DILpp6K81auITcDC4Tx", "name": "GSM 900A-SERIAL TYPE", "category": "Wireless & Communication", "price": 874, "orig_price": 874, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY1bC1HSod-WKzPP-IeuIacdF8boj_80OJRnWe5gD8Fg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY1bC1HSod-WKzPP-IeuIacdF8boj_80OJRnWe5gD8Fg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 450, "lidx": 50, "id": "om-80dyDttGZNG6hb8tQ4IS", "name": "GSM A7670C", "category": "Wireless & Communication", "price": 1265, "orig_price": 1265, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsOk7jPIbItI4yKMB-dAmG-07XphSyGHOvq8H76m-Omw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsOk7jPIbItI4yKMB-dAmG-07XphSyGHOvq8H76m-Omw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 451, "lidx": 51, "id": "om-axBcztLYWkllsbD2p8lQ", "name": "GSM A7670C-GRAY", "category": "Wireless & Communication", "price": 1552.5, "orig_price": 1552.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 452, "lidx": 52, "id": "om-cIWBL6T0fZ5pXIk7iiCf", "name": "GSM ANTENA 3M-FLAT", "category": "Wireless & Communication", "price": 103.5, "orig_price": 103.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 453, "lidx": 53, "id": "om-88zeESH9cfn7CBnWvhh8", "name": "GSM ANTENA PLASTIC MALE", "category": "Wireless & Communication", "price": 40.25, "orig_price": 40.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 454, "lidx": 54, "id": "om-NLHkgD18vLkyfRfIGGZo", "name": "GSM ANTENNA SMALL", "category": "Wireless & Communication", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 455, "lidx": 55, "id": "om-Q5aK7jybNtrm44nhEdX5", "name": "GSM ANTENNA SMALL - ST", "category": "Wireless & Communication", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 456, "lidx": 56, "id": "om-tNsIZKUr1IVR635sipTx", "name": "GSM ANTENNA SMALL-R/A", "category": "Wireless & Communication", "price": 80.5, "orig_price": 80.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 457, "lidx": 57, "id": "om-k1HgGWd4ujxuD3cQ6Ocj", "name": "GSM ANTENNA-5DBI LONG", "category": "Wireless & Communication", "price": 109.25, "orig_price": 109.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 458, "lidx": 58, "id": "om-DDg1ZglmHEwzDNnXb7Ma", "name": "GSM MODEM-SIM900A IMPORT", "category": "Wireless & Communication", "price": 920, "orig_price": 920, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 459, "lidx": 59, "id": "om-nvBXdZ2VeF1VpQQWoM8X", "name": "GSM PLASTIC ANTENNA-FEMALE", "category": "Wireless & Communication", "price": 63.25, "orig_price": 63.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 460, "lidx": 60, "id": "om-P3oeWhcJTdPXff7MVE3P", "name": "GSM SIM 800A", "category": "Wireless & Communication", "price": 999, "orig_price": 999, "source": "OM Robotics", "image": "https://i.ibb.co/YT8m7sLG/b023f4ed64f7.webp", "fixed_image": "https://i.ibb.co/YT8m7sLG/b023f4ed64f7.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 461, "lidx": 61, "id": "om-OXwrtv3TOfFI9sL52hXm", "name": "GSM SIM 800L", "category": "Wireless & Communication", "price": 314, "orig_price": 314, "source": "OM Robotics", "image": "https://i.ibb.co/wZjnX2Pz/GSMN800.jpg", "fixed_image": "https://i.ibb.co/wZjnX2Pz/GSMN800.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 462, "lidx": 62, "id": "om-HYLsjAtQvuGkInjSbJgC", "name": "GSM SIM 900A", "category": "Wireless & Communication", "price": 999, "orig_price": 999, "source": "OM Robotics", "image": "https://i.ibb.co/fVXfmzNM/09302024e089.webp", "fixed_image": "https://i.ibb.co/fVXfmzNM/09302024e089.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 463, "lidx": 63, "id": "om-FZVAx8b2vKhN1RqK4TxJ", "name": "GSM SIM-300 CHIP", "category": "Wireless & Communication", "price": 1115.5, "orig_price": 1115.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/SIM800L_GPRS_GSM_Module.jpg/300px-SIM800L_GPRS_GSM_Module.jpg", "is_generic": false, "dup_count": 10, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 464, "lidx": 64, "id": "om-7Gthnomq9GsyuGhiOD5p", "name": "HC05 BLUETOOTH MODULE", "category": "Wireless & Communication", "price": 182, "orig_price": 182, "source": "OM Robotics", "image": "https://i.ibb.co/93sdntMG/DS1307-Real-Time-Clock-RTC-Module-makerbazar.jpg", "fixed_image": "https://i.ibb.co/93sdntMG/DS1307-Real-Time-Clock-RTC-Module-makerbazar.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 465, "lidx": 65, "id": "om-iO3gSZyV3SWWHFyVzlqk", "name": "HC06 BLUETOOTH MODULE", "category": "Wireless & Communication", "price": 204, "orig_price": 204, "source": "OM Robotics", "image": "https://i.ibb.co/vvr3HT0Z/HC-06-Bluetooth-Module-1-97cc5292-2c92-4197-b574-f484378ceefb.webp", "fixed_image": "https://i.ibb.co/vvr3HT0Z/HC-06-Bluetooth-Module-1-97cc5292-2c92-4197-b574-f484378ceefb.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 466, "lidx": 66, "id": "om-fVY0PyOjLcqcPfJzE9jt", "name": "LORA RA02", "category": "Wireless & Communication", "price": 368, "orig_price": 368, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "is_generic": true, "dup_count": 3, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 467, "lidx": 67, "id": "om-Y9DgA1IcD0oeGaDTPTzd", "name": "LORA SX 1278", "category": "Wireless & Communication", "price": 620, "orig_price": 620, "source": "OM Robotics", "image": "https://i.ibb.co/PvjPvpSs/691cb042b6ec.webp", "fixed_image": "https://i.ibb.co/PvjPvpSs/691cb042b6ec.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 468, "lidx": 68, "id": "om-Q3RyPy9pBWrgwiAvEE6I", "name": "NRF24L01 - CHIP", "category": "Wireless & Communication", "price": 97.75, "orig_price": 97.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/NRF24L01_Wireless_Transceiver.jpg/300px-NRF24L01_Wireless_Transceiver.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/NRF24L01_Wireless_Transceiver.jpg/300px-NRF24L01_Wireless_Transceiver.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 469, "lidx": 69, "id": "om-kUBpuX6B7OG4LXVTA0Cw", "name": "NRF24L01 LONG RANGE", "category": "Wireless & Communication", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/0VjYxBRk/fb60e6873401.webp", "fixed_image": "https://i.ibb.co/0VjYxBRk/fb60e6873401.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 470, "lidx": 70, "id": "om-IiUMlGxa9dE5zUoxPrFO", "name": "NRF24L01 without antenna", "category": "Wireless & Communication", "price": 132, "orig_price": 132, "source": "OM Robotics", "image": "https://i.ibb.co/0VjYxBRk/fb60e6873401.webp", "fixed_image": "https://i.ibb.co/0VjYxBRk/fb60e6873401.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 471, "lidx": 71, "id": "om-OC09IpPXyZ23KVuYTK2b", "name": "PN532 NFC RFID SCANNER", "category": "Wireless & Communication", "price": 319, "orig_price": 319, "source": "OM Robotics", "image": "https://i.ibb.co/0pSJPSgY/12v-relay.jpg", "fixed_image": "https://i.ibb.co/0pSJPSgY/12v-relay.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 472, "lidx": 72, "id": "om-yjFNNspLwBSY5Tx3fqqA", "name": "RFID BOARD -TTL TYPE", "category": "Wireless & Communication", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 473, "lidx": 73, "id": "om-4nbpuCgUhF3a6vcZdki3", "name": "RFID BOARD-SERIAL TYPE", "category": "Wireless & Communication", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 474, "lidx": 74, "id": "om-pBvdbjJ9kR1eeoaEbYmw", "name": "RFID CARD 125 KHZ", "category": "Wireless & Communication", "price": 20, "orig_price": 20, "source": "OM Robotics", "image": "https://i.ibb.co/twmtj8z3/c56b2ce4c6be.webp", "fixed_image": "https://i.ibb.co/twmtj8z3/c56b2ce4c6be.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 475, "lidx": 75, "id": "om-6HfMAT0AgFj7HPgjSXqS", "name": "RFID CARD 13.5 MHz", "category": "Wireless & Communication", "price": 24, "orig_price": 24, "source": "OM Robotics", "image": "https://i.ibb.co/twmtj8z3/c56b2ce4c6be.webp", "fixed_image": "https://i.ibb.co/twmtj8z3/c56b2ce4c6be.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 476, "lidx": 76, "id": "om-3jsjV9V9LyTmdHxLVMIl", "name": "RFID CARD-THICK", "category": "Wireless & Communication", "price": 15, "orig_price": 15, "source": "OM Robotics", "image": "https://i.ibb.co/jk8rnsms/RFID-CARD-THICK.jpg", "fixed_image": "https://i.ibb.co/jk8rnsms/RFID-CARD-THICK.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 477, "lidx": 77, "id": "om-PRNevrWMnIl2L57BhTZT", "name": "RFID KEY CHAIN 13.56MHZ", "category": "Wireless & Communication", "price": 17.25, "orig_price": 17.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 478, "lidx": 78, "id": "om-6m8BfQyE19iDtZcIozSM", "name": "RFID PM532", "category": "Wireless & Communication", "price": 299, "orig_price": 299, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 479, "lidx": 79, "id": "om-rRgBZw45XyZLgw9K5w7E", "name": "RFID RDM6300-MODULE", "category": "Wireless & Communication", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 480, "lidx": 80, "id": "om-CpkMhM39wTll3CGBVUh4", "name": "RFID USB READER-JT308", "category": "Wireless & Communication", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 481, "lidx": 81, "id": "om-u4vAuuRmruHKYAcMdWjK", "name": "RFID-NFC PN532", "category": "Wireless & Communication", "price": 310.5, "orig_price": 310.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/RC522_RFID_Module.jpg/300px-RC522_RFID_Module.jpg", "is_generic": false, "dup_count": 7, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 482, "lidx": 82, "id": "om-pWj86ke8s0hl9qTFch79", "name": "SIM 800 L GSM", "category": "Wireless & Communication", "price": 390, "orig_price": 390, "source": "OM Robotics", "image": "https://i.ibb.co/5WSj40jY/8a36e894053d.webp", "fixed_image": "https://i.ibb.co/5WSj40jY/8a36e894053d.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 483, "lidx": 83, "id": "om-gVSXNjOunGlpF9TXX9HC", "name": "ATMEGA128", "category": "Development Boards & Microcontrollers", "price": 450, "orig_price": 450, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 484, "lidx": 84, "id": "om-eZGBerVaZoToj3ASDy4e", "name": "ATMEGA16A-ATMEL", "category": "Development Boards & Microcontrollers", "price": 180, "orig_price": 180, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 485, "lidx": 85, "id": "om-Wbr70O3nV7ovctZRICfZ", "name": "ATMEGA2560-8AU-SMD", "category": "Development Boards & Microcontrollers", "price": 650, "orig_price": 650, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 486, "lidx": 86, "id": "om-OpMOczmFKfOM8U0todYc", "name": "ATMEGA32-ATMEL", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 487, "lidx": 87, "id": "om-KqtNA8snTOlleYtv59jm", "name": "ATMEGA328P-AU SMD", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 488, "lidx": 88, "id": "om-exXmJdxQgqfSl8nWGmVr", "name": "ATMEGA328P-PU WITH BOOTH LOADER", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 489, "lidx": 89, "id": "om-PYqF9qHkUh1SccAhTwcq", "name": "ATMEGA328PU-ATMEL", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 490, "lidx": 90, "id": "om-kEwa0cy2AadnpCC6rZ3O", "name": "ATMEGA32A-ATMEL", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 491, "lidx": 91, "id": "om-Bum7e0oc7AiAUM37gOH1", "name": "ATMEGA32L-ATMEL", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/20FWDTJW/ICs.jpg", "fixed_image": "https://i.ibb.co/20FWDTJW/ICs.jpg", "is_generic": true, "dup_count": 2, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 492, "lidx": 92, "id": "om-LkTAlddOTWyFQmZV2hFh", "name": "ATMEGA8595-ATMEL", "category": "Development Boards & Microcontrollers", "price": 190, "orig_price": 190, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 493, "lidx": 93, "id": "om-JImIPFaL16jcDWTE5gnb", "name": "ATmega16", "category": "Development Boards & Microcontrollers", "price": 160, "orig_price": 160, "source": "OM Robotics", "image": "https://i.ibb.co/qF4LPHrz/atmega16a-pu-microcontroller-500x500-1.jpg", "fixed_image": "https://i.ibb.co/qF4LPHrz/atmega16a-pu-microcontroller-500x500-1.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 494, "lidx": 94, "id": "om-kVbrBeHL9dMR0zIi2DKw", "name": "ATmega328p", "category": "Development Boards & Microcontrollers", "price": 220, "orig_price": 220, "source": "OM Robotics", "image": "https://i.ibb.co/mCSY79tr/yjwting6.png", "fixed_image": "https://i.ibb.co/mCSY79tr/yjwting6.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 495, "lidx": 95, "id": "om-fwqRNeVq3cPoUx7po2o2", "name": "ESP32D-CH9102-MODULE", "category": "Development Boards & Microcontrollers", "price": 380, "orig_price": 380, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "is_generic": false, "dup_count": 5, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 496, "lidx": 96, "id": "om-AL4jOGmTp0J7WQ47kB6t", "name": "ESP32S-CP2102 MODULE", "category": "Development Boards & Microcontrollers", "price": 356.5, "orig_price": 356.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "is_generic": false, "dup_count": 5, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 497, "lidx": 97, "id": "om-1QxJCWq9ToWHFS8YsPbV", "name": "ESP32U-CH9102-MODULE", "category": "Development Boards & Microcontrollers", "price": 380, "orig_price": 380, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "is_generic": false, "dup_count": 5, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 498, "lidx": 98, "id": "om-HuyVR9II7GXBBOPFED4P", "name": "ESP32U-CHIP", "category": "Development Boards & Microcontrollers", "price": 304.75, "orig_price": 304.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "is_generic": false, "dup_count": 5, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 499, "lidx": 99, "id": "om-ne40Abi4zIlvvg3aD4ad", "name": "ESP32U-CP2102 MODULE", "category": "Development Boards & Microcontrollers", "price": 356.5, "orig_price": 356.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/ESP32_Espressif_ESP-WROOM-32.jpg/300px-ESP32_Espressif_ESP-WROOM-32.jpg", "is_generic": false, "dup_count": 5, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 500, "lidx": 100, "id": "om-3VeuTSPzp0gxxvIhOkwS", "name": "ESP32WROOM32 (30PINS ) C TYPE", "category": "Development Boards & Microcontrollers", "price": 380, "orig_price": 380, "source": "OM Robotics", "image": "https://i.ibb.co/xStVfqX9/7ca0c8be8352.webp", "fixed_image": "https://i.ibb.co/xStVfqX9/7ca0c8be8352.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 501, "lidx": 101, "id": "om-xWwzeW6BnIZLLFpvLIF4", "name": "ESP32WROOM32 (30PINS)  B TYPE", "category": "Development Boards & Microcontrollers", "price": 330, "orig_price": 330, "source": "OM Robotics", "image": "https://i.ibb.co/YBbgTwSq/77ef51b7ab9b.webp", "fixed_image": "https://i.ibb.co/YBbgTwSq/77ef51b7ab9b.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 502, "lidx": 102, "id": "om-qOvDZr1HtztWacJEEx9y", "name": "ESP32WROOM32 (38PINS) B TYPE", "category": "Development Boards & Microcontrollers", "price": 405, "orig_price": 405, "source": "OM Robotics", "image": "https://i.ibb.co/qMMh1nZf/d93662975546.webp", "fixed_image": "https://i.ibb.co/qMMh1nZf/d93662975546.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 503, "lidx": 103, "id": "om-hJMtGiLXJUKvUkfjOhxf", "name": "ATTINY-85 MODULE", "category": "Development Boards & Microcontrollers", "price": 253, "orig_price": 253, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Digispark_front.jpg/300px-Digispark_front.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Digispark_front.jpg/300px-Digispark_front.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 504, "lidx": 104, "id": "om-iApETutEA3Ga0yEEGUFl", "name": "ATTINY13A-ATMEL", "category": "Development Boards & Microcontrollers", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 505, "lidx": 105, "id": "om-XZcjNXMG356Enz5APmdX", "name": "ATTINY2313", "category": "Development Boards & Microcontrollers", "price": 95, "orig_price": 95, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 506, "lidx": 106, "id": "om-fv07cCrHg23WqtQVSjpR", "name": "PRO MINI (5V)", "category": "Development Boards & Microcontrollers", "price": 250, "orig_price": 250, "source": "OM Robotics", "image": "https://i.ibb.co/PZw45CSq/bf8367e25412.png", "fixed_image": "https://i.ibb.co/PZw45CSq/bf8367e25412.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 507, "lidx": 107, "id": "om-oYWtHqd9CLRMgy8JKl6Z", "name": "STM32F103 BLUEPILL", "category": "Development Boards & Microcontrollers", "price": 175, "orig_price": 175, "source": "OM Robotics", "image": "https://i.ibb.co/Swt1LMw9/5cdb77ac1c30.jpg", "fixed_image": "https://i.ibb.co/Swt1LMw9/5cdb77ac1c30.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 508, "lidx": 108, "id": "om-elGVUKvGc9K728AMTwBu", "name": "STM32F103C8T6 MODULE", "category": "Development Boards & Microcontrollers", "price": 172.5, "orig_price": 172.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/STM32F103C8T6_Development_Board_-_Blue_Pill.jpg/300px-STM32F103C8T6_Development_Board_-_Blue_Pill.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/STM32F103C8T6_Development_Board_-_Blue_Pill.jpg/300px-STM32F103C8T6_Development_Board_-_Blue_Pill.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 509, "lidx": 109, "id": "om-MrkFzapTtacJ1650MJdW", "name": "STM32F103C8T6-SMD", "category": "Development Boards & Microcontrollers", "price": 190, "orig_price": 190, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "needs_review", "orig_status": "needs_review", "orig_gen": true, "synced": false}, {"gidx": 510, "lidx": 110, "id": "om-plARNk2vb81m5jvnVz7s", "name": "STM32F407VET6-ARM BOARD", "category": "Development Boards & Microcontrollers", "price": 2185, "orig_price": 2185, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/STM32F4_Discovery_board.jpg/300px-STM32F4_Discovery_board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/STM32F4_Discovery_board.jpg/300px-STM32F4_Discovery_board.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 511, "lidx": 111, "id": "om-l1jUFz13zZ2pNbEBRaFP", "name": "STM32F411C ( BLACKPILL ) C TYPE", "category": "Development Boards & Microcontrollers", "price": 250, "orig_price": 250, "source": "OM Robotics", "image": "https://i.ibb.co/V0xbj5v3/0259afbe2331.png", "fixed_image": "https://i.ibb.co/V0xbj5v3/0259afbe2331.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 512, "lidx": 112, "id": "om-oIiaOIqx4nf4AzErQ3Ma", "name": "STM32F411CEU6-MODULE", "category": "Development Boards & Microcontrollers", "price": 250, "orig_price": 250, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/STM32F4_Discovery_board.jpg/300px-STM32F4_Discovery_board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/STM32F4_Discovery_board.jpg/300px-STM32F4_Discovery_board.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 513, "lidx": 113, "id": "om-50kSuNH2uZ1x735MwA4D", "name": "W1209 TEMP CONT", "category": "Development Boards & Microcontrollers", "price": 150, "orig_price": 150, "source": "OM Robotics", "image": "https://i.ibb.co/SDqYwcVT/57390cd10acf.webp", "fixed_image": "https://i.ibb.co/SDqYwcVT/57390cd10acf.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 514, "lidx": 114, "id": "om-eOYNZhyn6FKmVGRRNnJ7", "name": "RASPBERRY PI-4 ADAPTOR", "category": "Power Supplies & Batteries", "price": 5499, "orig_price": 5499, "source": "OM Robotics", "image": "https://i.ibb.co/mVCyHKLQ/PI.jpg", "fixed_image": "https://i.ibb.co/mVCyHKLQ/PI.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 515, "lidx": 115, "id": "om-cNl0WHzuSWxp6LV0jrRE", "name": "RASPBERRY PI-5 ADAPTOR", "category": "Power Supplies & Batteries", "price": 7499, "orig_price": 7499, "source": "OM Robotics", "image": "https://i.ibb.co/h1XDTmBq/PI2.jpg", "fixed_image": "https://i.ibb.co/h1XDTmBq/PI2.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 516, "lidx": 116, "id": "om-JD5SdVdBq15tynn4ywng", "name": "12v adapter 1A", "category": "Power Supplies & Batteries", "price": 125, "orig_price": 125, "source": "OM Robotics", "image": "https://i.ibb.co/gMwBGsmm/6f952d73fb30.webp", "fixed_image": "https://i.ibb.co/gMwBGsmm/6f952d73fb30.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 517, "lidx": 117, "id": "om-JHBkx10CohH9DABzw6X2", "name": "12v adapter 2A", "category": "Power Supplies & Batteries", "price": 160, "orig_price": 160, "source": "OM Robotics", "image": "https://i.ibb.co/Kx8G8hML/4836dab431ab.webp", "fixed_image": "https://i.ibb.co/Kx8G8hML/4836dab431ab.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 518, "lidx": 118, "id": "om-E7WYhAopNOTbE2QmLuQr", "name": "150 W DC-DC BOOST", "category": "Power Supplies & Batteries", "price": 250, "orig_price": 250, "source": "OM Robotics", "image": "https://i.ibb.co/1jnZmsF/8345824d679f.avif", "fixed_image": "https://i.ibb.co/1jnZmsF/8345824d679f.avif", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 519, "lidx": 119, "id": "om-xFnfclYFbY0fukFHww0O", "name": "18650 Battery", "category": "Power Supplies & Batteries", "price": 66, "orig_price": 66, "source": "OM Robotics", "image": "https://i.ibb.co/sJNVTYqZ/18650.jpg", "fixed_image": "https://i.ibb.co/sJNVTYqZ/18650.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 520, "lidx": 120, "id": "om-spdUAZrRSADarSyOjgoe", "name": "18650 CHARGER-1WAY", "category": "Power Supplies & Batteries", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 521, "lidx": 121, "id": "om-QJ8tJI1aFApsz9QRQgrk", "name": "18650 CHARGER-2WAY", "category": "Power Supplies & Batteries", "price": 143.75, "orig_price": 143.75, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 522, "lidx": 122, "id": "om-ZVYX9BN3DSTP7D3VzCHd", "name": "18650 LIPPO LITHIUM BATTERY-4S", "category": "Power Supplies & Batteries", "price": 437, "orig_price": 437, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 523, "lidx": 123, "id": "om-arulH1QHgulMfduQfASi", "name": "18650-1WAY-SMD HOLDER", "category": "Power Supplies & Batteries", "price": 25.3, "orig_price": 25.3, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 524, "lidx": 124, "id": "om-uimIDPw2OdOlD7xL1jrW", "name": "18650-2WAY-SMD HOLDER", "category": "Power Supplies & Batteries", "price": 29.9, "orig_price": 29.9, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 525, "lidx": 125, "id": "om-tU2zdYqFY8hOdgmbAsas", "name": "18650-BOX HOLDER WITH SCREW", "category": "Power Supplies & Batteries", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/18650_Battery_Holder.jpg/300px-18650_Battery_Holder.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 526, "lidx": 126, "id": "om-3yisTmulxVL2szdG9Myu", "name": "360 BUCK", "category": "Power Supplies & Batteries", "price": 110, "orig_price": 110, "source": "OM Robotics", "image": "https://i.ibb.co/39b64B3M/670f3bcce469.webp", "fixed_image": "https://i.ibb.co/39b64B3M/670f3bcce469.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 527, "lidx": 127, "id": "om-ja506wkMKYOAUDqdQxhy", "name": "5v adapter 1A", "category": "Power Supplies & Batteries", "price": 125, "orig_price": 125, "source": "OM Robotics", "image": "https://i.ibb.co/pv3KXrMF/cce8a5724bfa.webp", "fixed_image": "https://i.ibb.co/pv3KXrMF/cce8a5724bfa.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 528, "lidx": 128, "id": "om-UxqECrtSwnt6PpKVoWve", "name": "5v adapter 2A", "category": "Power Supplies & Batteries", "price": 160, "orig_price": 160, "source": "OM Robotics", "image": "https://i.ibb.co/r2fHDcxc/fdb6f912c99d.webp", "fixed_image": "https://i.ibb.co/r2fHDcxc/fdb6f912c99d.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 529, "lidx": 129, "id": "om-IR1IolC0AWMJL35mARdc", "name": "ADAPTER 12V2A JIO", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/Qvxsp1kS/ADAPOTOR.jpg", "fixed_image": "https://i.ibb.co/Qvxsp1kS/ADAPOTOR.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 530, "lidx": 130, "id": "om-Xiq7c5KPassn0oruQwJT", "name": "BMS 10A", "category": "Power Supplies & Batteries", "price": 69, "orig_price": 69, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 531, "lidx": 131, "id": "om-OaKS6UwiWvIBsKpIQXKA", "name": "BMS-2S-20AMPS", "category": "Power Supplies & Batteries", "price": 63.25, "orig_price": 63.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/TP4056_Lithium_Battery_Charging_Board.jpg/300px-TP4056_Lithium_Battery_Charging_Board.jpg", "is_generic": false, "dup_count": 4, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 532, "lidx": 132, "id": "om-Iamx5BQepN2dErqTlKCH", "name": "DC TO DC BOOST CONVERTOR-20AMPS", "category": "Power Supplies & Batteries", "price": 1092.5, "orig_price": 1092.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 533, "lidx": 133, "id": "om-GGNgPzYhwSzfZZGlP89h", "name": "DC-DC BOOST 10-32WATTS TO35-60V", "category": "Power Supplies & Batteries", "price": 293.25, "orig_price": 293.25, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 534, "lidx": 134, "id": "om-rlJfdHc7lv9GdfavT8Nn", "name": "DC-DC BOOST-HW106", "category": "Power Supplies & Batteries", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/LM2596_DC-DC_Buck_Converter_Step-down.jpg/300px-LM2596_DC-DC_Buck_Converter_Step-down.jpg", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 535, "lidx": 135, "id": "om-bqm5HTUTOMjQAlBmzd6E", "name": "ESP8266-ADAPTOR", "category": "Power Supplies & Batteries", "price": 34.5, "orig_price": 34.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/NodeMCU_DEVKIT_1.0.jpg/300px-NodeMCU_DEVKIT_1.0.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/NodeMCU_DEVKIT_1.0.jpg/300px-NodeMCU_DEVKIT_1.0.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 536, "lidx": 136, "id": "om-14GlzLxRIrB2RTUjP8yJ", "name": "LM2596 12V SMD-NATIONAL", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 537, "lidx": 137, "id": "om-JvK6IA9OiAQHKkj1eYIW", "name": "LM2596 ADJ CH-NATIONAL", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 538, "lidx": 138, "id": "om-iGWxw3FRvAI9hVuOOrO5", "name": "LM2596 ADJ-HTC-SMD", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 539, "lidx": 139, "id": "om-TdHRD4MWmdZhbF7b0ERV", "name": "LM2596 MODULE", "category": "Power Supplies & Batteries", "price": 46, "orig_price": 46, "source": "OM Robotics", "image": "data:image/webp;base64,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", "fixed_image": "data:image/webp;base64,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", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 540, "lidx": 140, "id": "om-cpijcdFQazjZnH7L6fUc", "name": "LM2596-12V-HTC SMD", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 541, "lidx": 141, "id": "om-dOqPG7HRjPaL0A7LCXbZ", "name": "LM2596-3V3-HTC-SMD", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": true, "dup_count": 49, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 542, "lidx": 142, "id": "om-RzcU13tbGALl8V3LJmlB", "name": "LM2596-5V-IK-SMD", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "fixed_image": "https://i.ibb.co/3ymMgPQn/ICs.jpg", "is_generic": true, "dup_count": 30, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 543, "lidx": 143, "id": "om-IJZzfrsuAc0EZkCwtWCf", "name": "Lithium ion battery holder 18650 2way", "category": "Power Supplies & Batteries", "price": 45, "orig_price": 45, "source": "OM Robotics", "image": "https://i.ibb.co/tgYcvpF/9cf7dc6c2ef5.webp", "fixed_image": "https://i.ibb.co/tgYcvpF/9cf7dc6c2ef5.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 544, "lidx": 144, "id": "om-u5SIWTnZog3aSjiUTOkR", "name": "Lithium ion battery holder 18650 3 way", "category": "Power Supplies & Batteries", "price": 38, "orig_price": 38, "source": "OM Robotics", "image": "https://i.ibb.co/bgCbgLfT/c82c4a573c66.webp", "fixed_image": "https://i.ibb.co/bgCbgLfT/c82c4a573c66.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 545, "lidx": 145, "id": "om-pZVumsL4FbcegTXrmwGM", "name": "MT3608 BOOST", "category": "Power Supplies & Batteries", "price": 50, "orig_price": 50, "source": "OM Robotics", "image": "https://i.ibb.co/PsgrCgtX/747987d5c8f1.avif", "fixed_image": "https://i.ibb.co/PsgrCgtX/747987d5c8f1.avif", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 546, "lidx": 146, "id": "om-t6v8XT0Osr6zeEJ3uNMx", "name": "TP4056", "category": "Power Supplies & Batteries", "price": 28, "orig_price": 28, "source": "OM Robotics", "image": "https://i.ibb.co/sJNVTYqZ/18650.jpg", "fixed_image": "https://i.ibb.co/sJNVTYqZ/18650.jpg", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 547, "lidx": 147, "id": "om-akdL9Xl3z6yNpvlTkIGr", "name": "TP4056 8P-SMD", "category": "Power Supplies & Batteries", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "fixed_image": "https://i.ibb.co/7dRk9DfN/ICs.jpg", "is_generic": false, "dup_count": 49, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 548, "lidx": 148, "id": "om-dTs7NLKq1roQc7ZwEA9i", "name": "TP4056-C TYPE MODULE", "category": "Power Supplies & Batteries", "price": 25.3, "orig_price": 25.3, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmwQEM7u00g-bDhyhHwR3pP54HIplpCpwd0r4UcUtHwg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmwQEM7u00g-bDhyhHwR3pP54HIplpCpwd0r4UcUtHwg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 549, "lidx": 149, "id": "om-BGWtz8NWV3AQjdQmRZlx", "name": "XL4015 5A DC-DC BUCK", "category": "Power Supplies & Batteries", "price": 170, "orig_price": 170, "source": "OM Robotics", "image": "https://i.ibb.co/kszCyg4M/1f4dbf90ba5f.avif", "fixed_image": "https://i.ibb.co/kszCyg4M/1f4dbf90ba5f.avif", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 550, "lidx": 150, "id": "om-l1HZTE6Cumf2iPL9IDLU", "name": "XL6009 BOOST", "category": "Power Supplies & Batteries", "price": 99, "orig_price": 99, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx-KkvCOdkrFlYY-iEwa4szT_5ORRfRTBoviVUClGHLg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx-KkvCOdkrFlYY-iEwa4szT_5ORRfRTBoviVUClGHLg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 551, "lidx": 151, "id": "om-qsKacNfzzdeBVpEXHZGo", "name": "boost converter module XL6009", "category": "Power Supplies & Batteries", "price": 110, "orig_price": 110, "source": "OM Robotics", "image": "https://i.ibb.co/jkTVyScX/cb88f787fc63.webp", "fixed_image": "https://i.ibb.co/jkTVyScX/cb88f787fc63.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 552, "lidx": 152, "id": "gorobo-200", "name": "8 ohms speaker", "category": "Audio & Sound", "price": 95, "orig_price": 95, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUa-xHiFGWMxFkxHa6L9aAgUBR-1LnJ1Pg5M4qkGGEIQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUa-xHiFGWMxFkxHa6L9aAgUBR-1LnJ1Pg5M4qkGGEIQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 553, "lidx": 153, "id": "gorobo-201", "name": "AD620 Instrumentation Amplifier Module – Precision Microvolt/Millivolt Amplifier", "category": "Audio & Sound", "price": 394, "orig_price": 394, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJwij7Dx9Dtrw7fPHukKrsatQZLPRz0V_B-HxfFRkGcw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJwij7Dx9Dtrw7fPHukKrsatQZLPRz0V_B-HxfFRkGcw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 554, "lidx": 154, "id": "gorobo-202", "name": "ADS1115 16-Bit 4-Channel ADC Module with Programmable Gain Amplifier (PGA)", "category": "Audio & Sound", "price": 200, "orig_price": 200, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOCNUmr-HpY8rSeb3x8FQbUrqqFTWjBwMAsH4VyNuoPA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOCNUmr-HpY8rSeb3x8FQbUrqqFTWjBwMAsH4VyNuoPA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 555, "lidx": 155, "id": "gorobo-239", "name": "INMP441 MEMS High Precision Omnidirectional Microphone I2S", "category": "Audio & Sound", "price": 135, "orig_price": 135, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnGsCHFcM_R2TW3Rs_bSUuuqM44nXNYJeCt02aAVYiBQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnGsCHFcM_R2TW3Rs_bSUuuqM44nXNYJeCt02aAVYiBQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 556, "lidx": 156, "id": "gorobo-315", "name": "LM741 Comparator / Operational Amplifier", "category": "Audio & Sound", "price": 51, "orig_price": 51, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn2uRqhC7Ugx2iyh6KmPlSJRcmETIwAIqYEuuWagqOng&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn2uRqhC7Ugx2iyh6KmPlSJRcmETIwAIqYEuuWagqOng&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 557, "lidx": 157, "id": "gorobo-251", "name": "MAX9837A audio Amplifier", "category": "Audio & Sound", "price": 170, "orig_price": 170, "source": "Go RoBo", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7kKcVPSRQagxx6KXTRnY3oA0-FXXDkd-yBqxS6LzkoA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7kKcVPSRQagxx6KXTRnY3oA0-FXXDkd-yBqxS6LzkoA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 558, "lidx": 158, "id": "om-EnwecTB3hMFFvZ37wEMd", "name": "0-25 VOLTAGE SENSOR", "category": "Sensors & Transducers", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0-nClsWaNnFc-dso_xbydAb1WUaf3NF_T0ZEYt_W1ZQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0-nClsWaNnFc-dso_xbydAb1WUaf3NF_T0ZEYt_W1ZQ&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 559, "lidx": 159, "id": "om-ng98mYzcrkSlyabukUAz", "name": "AC VOLTAGE SENSOR ZMBT101B", "category": "Sensors & Transducers", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "is_generic": true, "dup_count": 3, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 560, "lidx": 160, "id": "om-V2YkbPWOTINiRxbLMizo", "name": "AC Voltage Sensor ZMPT101B", "category": "Sensors & Transducers", "price": 150, "orig_price": 150, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzJuK2TGeRQuhXz1bV25_Rpx2vAgZD23IduCAp1WC9Sw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzJuK2TGeRQuhXz1bV25_Rpx2vAgZD23IduCAp1WC9Sw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 561, "lidx": 161, "id": "om-qt9qNvr5NFRw2RYgCvLb", "name": "ACS 712 10A CURRENT SENSOR", "category": "Sensors & Transducers", "price": 135, "orig_price": 135, "source": "OM Robotics", "image": "https://i.ibb.co/Swhd0ttQ/0abc20904855.webp", "fixed_image": "https://i.ibb.co/Swhd0ttQ/0abc20904855.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 562, "lidx": 162, "id": "om-fQQ0SWExZz6wduBxWxtS", "name": "ACS 712 20A CURRENT SENSOR", "category": "Sensors & Transducers", "price": 150, "orig_price": 150, "source": "OM Robotics", "image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "fixed_image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 563, "lidx": 163, "id": "om-tp6ncCEfDDxWa5xxMYlF", "name": "ACS 712 30A CURRENT SENSOR", "category": "Sensors & Transducers", "price": 160, "orig_price": 160, "source": "OM Robotics", "image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "fixed_image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 564, "lidx": 164, "id": "om-Lc4OTLmBQH5Pt7DNDbdQ", "name": "ACS 712 5A CURRENT SENSOR", "category": "Sensors & Transducers", "price": 120, "orig_price": 120, "source": "OM Robotics", "image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "fixed_image": "https://i.ibb.co/spm32VFV/f05315e26958.webp", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 565, "lidx": 165, "id": "om-y94LeWo8PPrySQHGZ5LD", "name": "ACS712-20AMPS MODULE", "category": "Sensors & Transducers", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ACS712_Current_Sensor_Module.jpg/300px-ACS712_Current_Sensor_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ACS712_Current_Sensor_Module.jpg/300px-ACS712_Current_Sensor_Module.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 566, "lidx": 166, "id": "om-V9RygFJkmmSAU9PMHd1w", "name": "ACS712-30AMPS MODULE", "category": "Sensors & Transducers", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ACS712_Current_Sensor_Module.jpg/300px-ACS712_Current_Sensor_Module.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ACS712_Current_Sensor_Module.jpg/300px-ACS712_Current_Sensor_Module.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 567, "lidx": 167, "id": "om-gZnOfhPCY6DtaF5r65Oh", "name": "ACS712-5AMPS", "category": "Sensors & Transducers", "price": 92, "orig_price": 92, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROlkWJztfoVrEDCi-6d-n-2xTjBagk3wZ5VUJykHrNSg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROlkWJztfoVrEDCi-6d-n-2xTjBagk3wZ5VUJykHrNSg&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 568, "lidx": 168, "id": "om-JU4oRKDcIxcGXKD2L33F", "name": "ACS758 CURRENT SENSOR", "category": "Sensors & Transducers", "price": 483, "orig_price": 483, "source": "OM Robotics", "image": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/product/3021360/naAReAmqlHzPFrDMx1m4qv3WqMK3rP4PfbpAkJQp.webp", "fixed_image": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/product/3021360/naAReAmqlHzPFrDMx1m4qv3WqMK3rP4PfbpAkJQp.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 569, "lidx": 169, "id": "om-4u5ByIbjwFqGlx15tbmW", "name": "ADXL335", "category": "Sensors & Transducers", "price": 667, "orig_price": 667, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZL-ADdyuj29rsQvbgocGB6xL6T126jsZmK0z_Hh81SQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZL-ADdyuj29rsQvbgocGB6xL6T126jsZmK0z_Hh81SQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 570, "lidx": 170, "id": "om-tLxo0XwExuqr966713s1", "name": "BAKU936D SOLDRING STATION", "category": "Sensors & Transducers", "price": 1495, "orig_price": 1495, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmaQedXNYOIMXltDi-4Rl4diXvvlFsdue42-I0Y0VfFA&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmaQedXNYOIMXltDi-4Rl4diXvvlFsdue42-I0Y0VfFA&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 571, "lidx": 171, "id": "om-41cgctRzr4CdvwlE2fsW", "name": "BH1750 LIGHT SENSOR", "category": "Sensors & Transducers", "price": 130, "orig_price": 130, "source": "OM Robotics", "image": "https://i.ibb.co/dwFGHyQX/b8094044a466.webp", "fixed_image": "https://i.ibb.co/dwFGHyQX/b8094044a466.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 572, "lidx": 172, "id": "om-notV3Cq2q8KJ9ONvzdM2", "name": "BH1750-LIGHT SENSOR", "category": "Sensors & Transducers", "price": 161, "orig_price": 161, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcOWri8QqRoZA0bwco4AzzXcKd3UUKB16LzIyN-L6XyA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcOWri8QqRoZA0bwco4AzzXcKd3UUKB16LzIyN-L6XyA&s=10", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 573, "lidx": 173, "id": "om-fR8dFZeRmgCejhs6zd9D", "name": "BME280", "category": "Sensors & Transducers", "price": 264.5, "orig_price": 264.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr33Wc3KgiaHC1jfFqgv4688cD0dAKP0anRG8SkiqfhQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr33Wc3KgiaHC1jfFqgv4688cD0dAKP0anRG8SkiqfhQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 574, "lidx": 174, "id": "om-HYqHDmMt5Xvgin4V2mQb", "name": "BMP180-MODULE", "category": "Sensors & Transducers", "price": 51.75, "orig_price": 51.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZh8WsY7F6feu99DmG91DuMCaswcaS5gUHE9SaMDOSog&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZh8WsY7F6feu99DmG91DuMCaswcaS5gUHE9SaMDOSog&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 575, "lidx": 175, "id": "om-qMEcmj008xV2UXXEENwd", "name": "BMP280 MODULE", "category": "Sensors & Transducers", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeeprxd_kMVQ35wxAYRJeyHGJlcKAKHL9FYHG22J3kTw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeeprxd_kMVQ35wxAYRJeyHGJlcKAKHL9FYHG22J3kTw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 576, "lidx": 176, "id": "om-X7ENptAp7UNfjxFmr8Cj", "name": "BUMP SENSOR", "category": "Sensors & Transducers", "price": 115, "orig_price": 115, "source": "OM Robotics", "image": "https://2.imimg.com/data2/RY/IM/MY-/bump_11-1000x1000.jpg", "fixed_image": "https://2.imimg.com/data2/RY/IM/MY-/bump_11-1000x1000.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 577, "lidx": 177, "id": "om-BgjNSmS45AmIVLmglfWo", "name": "COLOUR SENSOR MODULE", "category": "Sensors & Transducers", "price": 322, "orig_price": 322, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-3hE3z1hhZ3Zxb58gDcutTYjffCu5_5ZHYHHEg5Rpgg&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-3hE3z1hhZ3Zxb58gDcutTYjffCu5_5ZHYHHEg5Rpgg&s=10", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 578, "lidx": 178, "id": "om-bGamuYE6PgHJfOHkhaCf", "name": "CURRENT SENSOR", "category": "Sensors & Transducers", "price": 125, "orig_price": 125, "source": "OM Robotics", "image": "https://i.ibb.co/Swhd0ttQ/0abc20904855.webp", "fixed_image": "https://i.ibb.co/Swhd0ttQ/0abc20904855.webp", "is_generic": false, "dup_count": 2, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 579, "lidx": 179, "id": "om-A5OeP1lXkrUiGiMaC1bW", "name": "CURRENT TO VOLTAGE SENSOR", "category": "Sensors & Transducers", "price": 149.5, "orig_price": 149.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfPlbmouMlghIXl48yZyerhMPsBSLaI6KkOn9Uxeil5g&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfPlbmouMlghIXl48yZyerhMPsBSLaI6KkOn9Uxeil5g&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 580, "lidx": 180, "id": "om-ddRJt1JI3yANHE1jUkbU", "name": "E18 D80NK IR SENSOR MODULE-YELLOW", "category": "Sensors & Transducers", "price": 315.1, "orig_price": 315.1, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhND3EjdKJdOefXKMhBOtXY7xMb1S2Rk7_vFfPPAIeoA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhND3EjdKJdOefXKMhBOtXY7xMb1S2Rk7_vFfPPAIeoA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 581, "lidx": 181, "id": "om-nxIoAHsEQNcL5V6AnKQG", "name": "EMG SENSOR MODULE", "category": "Sensors & Transducers", "price": 1552.5, "orig_price": 1552.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-HM3W_M9DM9UUGeNQFmA3CgdB7eUZS0VWe-uNu3ykOw&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-HM3W_M9DM9UUGeNQFmA3CgdB7eUZS0VWe-uNu3ykOw&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 582, "lidx": 182, "id": "om-WU3X3DX1oU28JzuJvABq", "name": "FINGER PRINT MODULE", "category": "Sensors & Transducers", "price": 862.5, "orig_price": 862.5, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Optical_Fingerprint_Sensor_R307.jpg/300px-Optical_Fingerprint_Sensor_R307.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Optical_Fingerprint_Sensor_R307.jpg/300px-Optical_Fingerprint_Sensor_R307.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 583, "lidx": 183, "id": "om-iAPAUWFAlSe1tld36YBc", "name": "FINGER PRINT-R307", "category": "Sensors & Transducers", "price": 920, "orig_price": 920, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Optical_Fingerprint_Sensor_R307.jpg/300px-Optical_Fingerprint_Sensor_R307.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Optical_Fingerprint_Sensor_R307.jpg/300px-Optical_Fingerprint_Sensor_R307.jpg", "is_generic": false, "dup_count": 2, "status": "flagged", "orig_status": "flagged", "orig_gen": false, "synced": false}, {"gidx": 584, "lidx": 184, "id": "om-ZMMdgdqXzyUdomJ4j4cV", "name": "FLAME SENSOR-MODULE", "category": "Sensors & Transducers", "price": 28.75, "orig_price": 28.75, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBNBlI0w_E-WQ_3w3bP-SbvT2geiWQcXYpNZlpo9doqQ&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBNBlI0w_E-WQ_3w3bP-SbvT2geiWQcXYpNZlpo9doqQ&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 585, "lidx": 185, "id": "om-AYlQRu1Nwe79M0jSILSU", "name": "FLUX SENSOR-4.5 CHI", "category": "Sensors & Transducers", "price": 85, "orig_price": 85, "source": "OM Robotics", "image": "https://i.ibb.co/T9x9fQC/FLUX-SENSOR-4-5-CHI.jpg", "fixed_image": "https://i.ibb.co/T9x9fQC/FLUX-SENSOR-4-5-CHI.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 586, "lidx": 186, "id": "om-EhPNms13K9NAEIHgjAcA", "name": "FORCE SENSOR ROUND-ORI", "category": "Sensors & Transducers", "price": 0.03, "orig_price": 0.03, "source": "OM Robotics", "image": "https://i.ibb.co/LdnFg8RW/FORCE-SENSOR-ROUND-ORI.jpg", "fixed_image": "https://i.ibb.co/LdnFg8RW/FORCE-SENSOR-ROUND-ORI.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 587, "lidx": 187, "id": "om-amjH0eAJ8FzuXtrUOLgf", "name": "Finger print sensor", "category": "Sensors & Transducers", "price": 902, "orig_price": 902, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKF_K6Zq8dfZjvUQYfMDPljgF9uImRunPlDnK3DsZ-JQ&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKF_K6Zq8dfZjvUQYfMDPljgF9uImRunPlDnK3DsZ-JQ&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 588, "lidx": 188, "id": "om-xxER3Hub9bYst765vAVN", "name": "GSR SKIN CURRENT SENSOR MODULE", "category": "Sensors & Transducers", "price": 1219, "orig_price": 1219, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShJ5rVFZsvY2CaEIiEF3kOs02f9p0-6yk4BkmcD8Dr2w&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShJ5rVFZsvY2CaEIiEF3kOs02f9p0-6yk4BkmcD8Dr2w&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 589, "lidx": 189, "id": "om-RBDb5MH51VRnVIzg9xN3", "name": "HALL EFFECT SENSOR MODULE", "category": "Sensors & Transducers", "price": 85, "orig_price": 85, "source": "OM Robotics", "image": "https://i.ibb.co/6RZ9YLfQ/f8b8c1238a1d.webp", "fixed_image": "https://i.ibb.co/6RZ9YLfQ/f8b8c1238a1d.webp", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 590, "lidx": 190, "id": "om-ac8wxFhgRbvAAWiri2Sv", "name": "HALL EFFECT SENSOR MODULE", "category": "Sensors & Transducers", "price": 32.2, "orig_price": 32.2, "source": "OM Robotics", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "fixed_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Integrated_circuit_7400.jpg/300px-Integrated_circuit_7400.jpg", "is_generic": true, "dup_count": 3, "status": "flagged", "orig_status": "flagged", "orig_gen": true, "synced": false}, {"gidx": 591, "lidx": 191, "id": "om-3fUa7XNEYcwhVZDBenfz", "name": "HALL EFFECT SENSOR-3144 3P", "category": "Sensors & Transducers", "price": 30, "orig_price": 30, "source": "OM Robotics", "image": "https://i.ibb.co/pBznKTMZ/HALL-EFFECT-SENSOR-3144-3-P.jpg", "fixed_image": "https://i.ibb.co/pBznKTMZ/HALL-EFFECT-SENSOR-3144-3-P.jpg", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 592, "lidx": 192, "id": "om-Ds5R9KNpTbcKVFVO1x32", "name": "HALL EFFFECT SENSOR-AH277A24", "category": "Sensors & Transducers", "price": 85, "orig_price": 85, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdtSKJbIXVrIC5-g0MMRO0l-SUaxwHt2SYT6glBohyA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdtSKJbIXVrIC5-g0MMRO0l-SUaxwHt2SYT6glBohyA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 593, "lidx": 193, "id": "om-yhsumAqIS6FxaJjPfrXb", "name": "HB100 MICROWAVE SENSOR", "category": "Sensors & Transducers", "price": 224.25, "orig_price": 224.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAbsCL_jw_XKjDSlORFGC0joRsej8jvIRMCcE8j5HGA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQAbsCL_jw_XKjDSlORFGC0joRsej8jvIRMCcE8j5HGA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 594, "lidx": 194, "id": "om-n7I8x1rc2dEyFlBrAZrq", "name": "HEART BEAT SENSOR-KY0319", "category": "Sensors & Transducers", "price": 57.5, "orig_price": 57.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyU_Nju-ZgmLkC5r6QDOboJg789PQty8NlP0ylshZdXQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyU_Nju-ZgmLkC5r6QDOboJg789PQty8NlP0ylshZdXQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 595, "lidx": 195, "id": "om-Q4Pc6dty0yhFFotOJkXQ", "name": "IRON-25WATTS-SOLDRON", "category": "Sensors & Transducers", "price": 437, "orig_price": 437, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoCYE3SMXw7zPmIh4D4FpVTuA8uHAkQcdF8IqwzfalFQ&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoCYE3SMXw7zPmIh4D4FpVTuA8uHAkQcdF8IqwzfalFQ&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 596, "lidx": 196, "id": "om-v3JFRGdHXN5uAMriAAEf", "name": "Ir sensor", "category": "Sensors & Transducers", "price": 35, "orig_price": 35, "source": "OM Robotics", "image": "https://i.ibb.co/pvhSHHRB/d386eaa3f5cf.png", "fixed_image": "https://i.ibb.co/pvhSHHRB/d386eaa3f5cf.png", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 597, "lidx": 197, "id": "om-ZvhfGuX3pnKcKuCFYvdJ", "name": "LIGHT SENSOR BH1750", "category": "Sensors & Transducers", "price": 155.25, "orig_price": 155.25, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbvrv0zDNJcSM-s6J2k8Z6fsoL-p6flnzt-yVIHaGa9A&s", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbvrv0zDNJcSM-s6J2k8Z6fsoL-p6flnzt-yVIHaGa9A&s", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 598, "lidx": 198, "id": "om-6TzTkO6Od9XMLSLiYS4v", "name": "LINE FOLLOW SENSOR ARRAY-8WAY", "category": "Sensors & Transducers", "price": 126.5, "orig_price": 126.5, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDYZL7xB2Ct1c4S570xAhqNDpZMVhBWjwfLvoQ71cqIA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDYZL7xB2Ct1c4S570xAhqNDpZMVhBWjwfLvoQ71cqIA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 599, "lidx": 199, "id": "om-tRBZVpJ8Ph0gmvGyOvp8", "name": "LINE SENSOR 4 IN 1 INFRARED DETECTOR", "category": "Sensors & Transducers", "price": 138, "orig_price": 138, "source": "OM Robotics", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRLBEWfSZGGvyQkcicYlTXJdnnpEVUqc7IgqrvnuoowA&s=10", "fixed_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRLBEWfSZGGvyQkcicYlTXJdnnpEVUqc7IgqrvnuoowA&s=10", "is_generic": false, "dup_count": 1, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}, {"gidx": 600, "lidx": 200, "id": "om-tMQjVEu22I3y38l5slo2", "name": "LM35 temp sensor module", "category": "Sensors & Transducers", "price": 50, "orig_price": 50, "source": "OM Robotics", "image": "https://i.ibb.co/Ccv5Mcz/DHT22.jpg", "fixed_image": "https://i.ibb.co/Ccv5Mcz/DHT22.jpg", "is_generic": false, "dup_count": 3, "status": "approved", "orig_status": "approved", "orig_gen": false, "synced": false}];
+
+let db = DATA.map(d => ({...d}));
+let curFilter = 'all', curSearch = '';
+const SUSPICIOUS = ['ICs.jpg','Integrated_circuit_7400.jpg','placeholder','default','noimage'];
+
+function isGen(url){ return !url || SUSPICIOUS.some(p => url.includes(p)); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function catEmoji(c){
+  const m={'Development Boards & Microcontrollers':'🖥️','Sensors & Transducers':'📡',
+    'Motors, Drivers & Robotics':'⚙️','Displays & Indicators':'💡','Wireless & Communication':'📶',
+    'Power Supplies & Batteries':'🔋','Relays & Switching':'🔌','Prototyping, Tools & Hardware':'🔧',
+    'Kits & Combos':'📦','Audio & Sound':'🔊','Electronic Components & Modules':'⚡'};
+  return (m[c]||'🔩')+' '+c;
+}
+
+// ── Restore local progress from localStorage ──
+function loadSavedProgress(){
+  try {
+    const saved = localStorage.getItem('electrody_team_' + TEAM_NUM + '_reviews');
+    if (saved) {
+      const map = JSON.parse(saved);
+      db.forEach(it => {
+        if (map[it.gidx]) {
+          Object.assign(it, map[it.gidx]);
+        }
+      });
+    }
+  } catch(e) {}
+}
+
+function saveLocalProgress(){
+  try {
+    const map = {};
+    db.forEach(it => {
+      if (it.status !== 'pending' || it.fixed_image !== it.image || it.synced || it.price !== it.orig_price) {
+        map[it.gidx] = {
+          status: it.status,
+          fixed_image: it.fixed_image,
+          price: it.price,
+          is_generic: it.is_generic,
+          synced: it.synced
+        };
+      }
+    });
+    localStorage.setItem('electrody_team_' + TEAM_NUM + '_reviews', JSON.stringify(map));
+  } catch(e) {}
+}
+
+function visible(){
+  return db.filter(it => {
+    const ms = curSearch && !it.name.toLowerCase().includes(curSearch.toLowerCase());
+    if(ms) return false;
+    if(curFilter==='all') return true;
+    if(curFilter==='gen') return it.is_generic && it.status!=='approved';
+    if(curFilter==='dup') return it.dup_count > 1;
+    if(curFilter==='pending') return it.status!=='approved' && it.status!=='flagged';
+    if(curFilter==='approved') return it.status==='approved';
+    if(curFilter==='flagged') return it.status==='flagged';
+    return true;
+  });
+}
+
+function render(){
+  const items = visible();
+  const g = document.getElementById('grid');
+  if(!items.length){
+    g.innerHTML = '<div class="empty"><span class="empty-ico">🔍</span><div class="empty-txt">No components match.</div></div>';
+    return;
+  }
+  g.innerHTML = items.map((it, i) => {
+    const img    = it.fixed_image || it.image || '';
+    const isDup  = it.dup_count > 1;
+    const isGen2 = it.is_generic;
+    const st     = it.status;
+
+    let cc = '';
+    if(st==='approved') cc='c-ok';
+    else if(st==='flagged') cc='c-flag';
+    else if(isGen2) cc='c-gen';
+    else if(isDup) cc='c-dup';
+
+    let sbdg = '';
+    if(st==='approved') sbdg='<span class="bdg bdg-ok">✓ Approved</span>';
+    else if(st==='flagged') sbdg='<span class="bdg bdg-flag">✗ Flagged</span>';
+    else if(isGen2) sbdg='<span class="bdg bdg-gen">⚠ Generic</span>';
+    else sbdg='<span class="bdg bdg-pend">Pending</span>';
+
+    let dbdg = isDup ? `<span class="bdg bdg-dup">⊗ ${it.dup_count}× DUP</span>` : '<span class="bdg bdg-uniq">✔ Unique</span>';
+    let syncBdg = it.synced ? '<span class="bdg bdg-synced">☁ Synced</span>' : '';
+
+    let dupRow = '';
+    if(isDup){
+      dupRow = `<div class="dup-row dup-bad">
+        <span class="dup-check no">✕</span>
+        <span>Image shared by <strong>${it.dup_count}</strong> items — needs unique photo</span>
+      </div>`;
+    } else {
+      dupRow = `<div class="dup-row dup-good">
+        <span class="dup-check yes">✓</span>
+        <span>Image is unique to this component</span>
+      </div>`;
+    }
+
+    const qEnc  = encodeURIComponent(it.name + ' ' + it.category + ' electronics');
+    const delay = Math.min(i * 0.02, 1.2).toFixed(3);
+
+    let imgSrc = img;
+    if (img.startsWith('/images/products/')) {
+      imgSrc = '../../images/products/' + img.split('/').pop();
+    }
+
+    return `
+<div class="card ${cc}" id="crd-${it.gidx}" style="animation-delay:${delay}s">
+  <div class="chdr">
+    <span class="cidx">#${it.lidx} &middot; G#${it.gidx}</span>
+    <div class="badges" id="bdgs-${it.gidx}">${sbdg}${dbdg}${syncBdg}</div>
+  </div>
+
+  <div class="img-box" onclick="openZoom('${esc(imgSrc)}')">
+    ${isGen2 ? '<div class="img-tag tag-gen">⚠ GENERIC STOCK</div>' : ''}
+    ${isDup ? `<div class="img-tag tag-dup">×${it.dup_count} SHARED</div>` : ''}
+    <img src="${esc(imgSrc)}" id="cimg-${it.gidx}" alt="${esc(it.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="imgErr(${it.gidx})">
+    <div class="tag-broken" id="ierr-${it.gidx}"><span>🔴 Broken Image</span></div>
+  </div>
+
+  ${dupRow}
+
+  <div class="cname" title="${esc(it.name)}">${esc(it.name)}</div>
+  <div class="cmeta">
+    <span class="ccat">${catEmoji(it.category)}</span>
+    <div class="price-box-wrap" title="Edit Price in ₹">
+      <span class="price-lbl-txt">Price:</span>
+      <span class="price-sym">₹</span>
+      <input type="number" class="price-inp" id="price-${it.gidx}"
+        value="${it.price || 0}" min="0" step="1" placeholder="0"
+        onchange="priceChange(${it.gidx}, this.value)"
+        oninput="this.classList.add('dirty')">
+    </div>
+  </div>
+
+  <div class="url-wrap">
+    <div class="url-lbl"><span></span> Replace Image URL:</div>
+    <div class="url-row">
+      <input type="text" class="url-inp" id="url-${it.gidx}"
+        value="${esc(img)}"
+        placeholder="Paste genuine image URL…"
+        onchange="urlChange(${it.gidx}, this.value)"
+        oninput="this.classList.add('dirty')">
+      <button class="url-prev" onclick="previewUrl(${it.gidx})">👁 Preview</button>
+    </div>
+  </div>
+
+  <div class="slinks">
+    <a class="sl sl-img" href="https://www.google.com/search?tbm=isch&q=${qEnc}" target="_blank" rel="noopener">🖼 Google Img</a>
+    <a class="sl sl-shop" href="https://www.google.com/search?q=${qEnc}+site:robu.in+OR+site:quartzcomponents.com+OR+site:rhydolabz.com+OR+site:evelta.com" target="_blank" rel="noopener">🛒 Shop</a>
+    <a class="sl sl-wiki" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(it.name)}" target="_blank" rel="noopener">📖 Wiki</a>
+    <a class="sl sl-goog" href="https://www.google.com/search?q=${qEnc}" target="_blank" rel="noopener">🔍 Web</a>
+    <a class="sl sl-yt" href="https://www.youtube.com/results?search_query=${qEnc}" target="_blank" rel="noopener">▶ YT</a>
+  </div>
+
+  <div class="cactions">
+    <button class="abtn abtn-ok${st==='approved'?' on':''}" id="bok-${it.gidx}" onclick="doApprove(${it.gidx})">✓ Approve</button>
+    <button class="abtn abtn-bad${st==='flagged'?' on':''}" id="bbad-${it.gidx}" onclick="doFlag(${it.gidx})">⚑ Flag Bad</button>
+    <button class="abtn abtn-fix" onclick="doApproveWithUrl(${it.gidx})">🔗 Apply URL & Approve</button>
+  </div>
+</div>`;
+  }).join('');
+  updateStats();
+}
+
+function imgErr(idx){
+  const img = document.getElementById('cimg-' + idx);
+  const err = document.getElementById('ierr-' + idx);
+  if(img) {
+    const src = img.getAttribute('src') || '';
+    if(src.includes('images/products/') && !img.dataset.retried){
+      img.dataset.retried = '1';
+      const fname = src.split('/').pop();
+      img.src = 'https://raw.githubusercontent.com/AmazeContinuityProjects/GoRoboOld/main/public/images/products/' + fname;
+      return;
+    }
+    img.style.display = 'none';
+  }
+  if(err) err.style.display = 'flex';
+}
+
+function updateStats(){
+  const ok   = db.filter(d => d.status === 'approved').length;
+  const flag = db.filter(d => d.status === 'flagged').length;
+  const gen  = db.filter(d => d.is_generic && d.status !== 'approved').length;
+  const dup  = db.filter(d => d.dup_count > 1).length;
+  const rem  = db.filter(d => d.status !== 'approved').length;
+  ss('sOk', ok); ss('sFlag', flag); ss('sGen', gen); ss('sDup', dup); ss('sRem', rem);
+  const pct = Math.round(ok / db.length * 100);
+  const pf = document.getElementById('pFill');
+  if(pf) pf.style.width = pct + '%';
+  const pt = document.getElementById('pTxt');
+  if(pt) pt.textContent = `${ok} / ${db.length} reviewed (${pct}%)`;
+}
+function ss(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; }
+
+function doApprove(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  it.status = 'approved'; it.is_generic = false;
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('✅ Approved: ' + it.name.substring(0, 36));
+  triggerAutoSync(it);
+}
+
+function doFlag(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  it.status = 'flagged';
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('🔴 Flagged: ' + it.name.substring(0, 36));
+  triggerAutoSync(it);
+}
+
+function doApproveWithUrl(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const pinp = document.getElementById('price-' + idx);
+  if(pinp){ it.price = parseFloat(pinp.value) || 0; }
+  const u = (document.getElementById('url-' + idx) || {}).value || '';
+  if(!u.trim()) return toast('⚠️ Paste a valid image URL first!');
+  it.fixed_image = u.trim();
+  it.status = 'approved';
+  it.is_generic = false;
+  const img = document.getElementById('cimg-' + idx);
+  if(img){ img.style.display = ''; img.src = u.trim(); }
+  saveLocalProgress();
+  refreshCard(idx);
+  toast('🔗 Image URL & Price applied & approved!');
+  triggerAutoSync(it);
+}
+
+function priceChange(idx, v){
+  const it = db.find(d => d.gidx === idx);
+  if(!it) return;
+  const p = parseFloat(v) || 0;
+  it.price = p;
+  saveLocalProgress();
+  toast(`💰 Price updated to ₹${p}`);
+  triggerAutoSync(it);
+}
+
+function urlChange(idx, v){
+  const it = db.find(d => d.gidx === idx);
+  if(it){ it.fixed_image = v.trim(); saveLocalProgress(); }
+}
+
+function previewUrl(idx){
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const u = (document.getElementById('url-' + idx) || {}).value || '';
+  it.fixed_image = u.trim();
+  const img = document.getElementById('cimg-' + idx);
+  if(img){ img.style.display = ''; img.src = u.trim(); }
+  const err = document.getElementById('ierr-' + idx);
+  if(err) err.style.display = 'none';
+  toast('👁 Image preview updated');
+}
+
+function refreshCard(idx){
+  const card = document.getElementById('crd-' + idx); if(!card) return;
+  const it = db.find(d => d.gidx === idx); if(!it) return;
+  const isDup = it.dup_count > 1;
+
+  let cc = '';
+  let sbdg = '';
+  if(it.status === 'approved'){ cc = 'c-ok'; sbdg = '<span class="bdg bdg-ok">✓ Approved</span>'; }
+  else if(it.status === 'flagged'){ cc = 'c-flag'; sbdg = '<span class="bdg bdg-flag">✗ Flagged</span>'; }
+  else if(it.is_generic){ cc = 'c-gen'; sbdg = '<span class="bdg bdg-gen">⚠ Generic</span>'; }
+  else sbdg = '<span class="bdg bdg-pend">Pending</span>';
+
+  const dbdg = isDup ? `<span class="bdg bdg-dup">⊗ ${it.dup_count}× DUP</span>` : '<span class="bdg bdg-uniq">✔ Unique</span>';
+  const syncBdg = it.synced ? '<span class="bdg bdg-synced">☁ Synced</span>' : '';
+
+  card.className = 'card ' + cc;
+  const bdgs = document.getElementById('bdgs-' + idx);
+  if(bdgs) bdgs.innerHTML = sbdg + dbdg + syncBdg;
+  const bok = document.getElementById('bok-' + idx);
+  if(bok) bok.className = 'abtn abtn-ok' + (it.status === 'approved' ? ' on' : '');
+  const bbad = document.getElementById('bbad-' + idx);
+  if(bbad) bbad.className = 'abtn abtn-bad' + (it.status === 'flagged' ? ' on' : '');
+  updateStats();
+}
+
+function autoFlag(){
+  let n = 0;
+  db.forEach(it => {
+    if(it.status === 'approved') return;
+    if(isGen(it.image)){ it.status = 'flagged'; it.is_generic = true; n++; }
+  });
+  saveLocalProgress();
+  render();
+  toast(`⚡ Auto-flagged ${n} generic placeholder images`);
+}
+
+function resetAll(){
+  if(!confirm('Reset all decisions in this batch to initial state?')) return;
+  localStorage.removeItem('electrody_team_' + TEAM_NUM + '_reviews');
+  db.forEach(it => {
+    it.status = it.orig_status;
+    it.is_generic = it.orig_gen;
+    it.fixed_image = it.image;
+    it.price = it.orig_price;
+    it.synced = false;
+  });
+  render();
+  toast('🔄 Reset all cards to initial state');
+}
+
+function applyFilter(f, btn){
+  curFilter = f;
+  document.querySelectorAll('.fpill').forEach(b => b.className = 'fpill');
+  if(btn){
+    const cls = {all:'fa', gen:'fw', flagged:'fr', approved:'fg', dup:'fd', pending:'fa'}[f] || 'fa';
+    btn.classList.add(cls);
+  }
+  render();
+}
+
+function applySearch(){
+  curSearch = document.getElementById('sinp').value;
+  render();
+}
+
+// ── EXPORT TO CSV (FOR SPREADSHEETS) ──
+function exportCSV(){
+  const headers = ['Global ID', 'Batch', 'Local ID', 'Component ID', 'Name', 'Category', 'Price (INR)', 'Source', 'Original Image', 'Verified Image', 'Status', 'Is Generic', 'Duplicate Count', 'Review Timestamp'];
+  const rows = db.map(it => [
+    it.gidx,
+    TEAM_NUM,
+    it.lidx,
+    `"${(it.id||'').replace(/"/g, '""')}"`,
+    `"${(it.name||'').replace(/"/g, '""')}"`,
+    `"${(it.category||'').replace(/"/g, '""')}"`,
+    it.price || 0,
+    `"${(it.source||'').replace(/"/g, '""')}"`,
+    `"${(it.image||'').replace(/"/g, '""')}"`,
+    `"${(it.fixed_image||it.image||'').replace(/"/g, '""')}"`,
+    it.status,
+    it.is_generic ? 'YES' : 'NO',
+    it.dup_count,
+    new Date().toISOString()
+  ]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `team_${String(TEAM_NUM).padStart(2,'0')}_verified.csv`;
+  a.click();
+  a.remove();
+  toast('📊 Exported CSV for Google Sheets / Excel!');
+}
+
+// ── EXPORT TO JSON ──
+function exportJSON(){
+  const out = db.map(it => ({
+    global_idx: it.gidx,
+    local_idx: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    is_duplicate: it.dup_count > 1,
+    dup_count: it.dup_count
+  }));
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = TEAM_FILENAME;
+  a.click();
+  a.remove();
+  toast('⬇ Exported ' + TEAM_FILENAME);
+}
+
+// ── GOOGLE SHEETS LIVE SYNC ──
+const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbxYSEsVgpRDMeeoVmFF9SR6peJfbtxKpKcfxHXpwCpIUWnP1aDukSviQ8VUP4wnO91QZA/exec';
+
+function getGsUrl(){
+  return (localStorage.getItem('electrody_gs_url') || DEFAULT_GS_URL).trim();
+}
+function isGsAuto(){
+  const s = localStorage.getItem('electrody_gs_auto');
+  return s === null ? true : s === 'true';
+}
+
+function openSheetModal(){
+  const m = document.getElementById('gsModal');
+  document.getElementById('gsUrlInput').value = getGsUrl();
+  document.getElementById('gsAutoToggle').checked = isGsAuto();
+  updateModalStatus();
+  m.classList.add('on');
+}
+function closeGsModal(e){
+  if(e && e.target !== document.getElementById('gsModal') && !e.target.classList.contains('mclose')) return;
+  document.getElementById('gsModal').classList.remove('on');
+}
+
+function saveGsUrl(){
+  const u = (document.getElementById('gsUrlInput').value || '').trim();
+  localStorage.setItem('electrody_gs_url', u);
+  updateModalStatus();
+  toast(u ? '✅ Google Apps Script URL saved!' : 'URL cleared.');
+}
+
+function toggleGsAuto(val){
+  localStorage.setItem('electrody_gs_auto', val ? 'true' : 'false');
+  toast(val ? '⚡ Live auto-sync enabled!' : 'Auto-sync turned off.');
+}
+
+function updateModalStatus(){
+  const u = getGsUrl();
+  const ind = document.getElementById('gsStatusInd');
+  const badge = document.getElementById('sheetSyncBadge');
+  if(u){
+    if(ind){ ind.textContent = '● Connected to Sheet'; ind.className = 'status-indicator connected'; }
+    if(badge){ badge.innerHTML = '● Google Sheet: Connected'; badge.className = 'sheet-sync-badge online'; }
+  } else {
+    if(ind){ ind.textContent = '○ Not Connected'; ind.className = 'status-indicator'; }
+    if(badge){ badge.innerHTML = '○ Google Sheet: Not Linked'; badge.className = 'sheet-sync-badge offline'; }
+  }
+}
+
+function triggerAutoSync(item){
+  if(!isGsAuto()) return;
+  const u = getGsUrl();
+  if(!u) return;
+  syncItemToSheet(item, false);
+}
+
+function syncItemToSheet(it, notify=true){
+  const u = getGsUrl();
+  if(!u){
+    if(notify) toast('⚠️ Please enter Google Apps Script URL in settings first!');
+    return;
+  }
+  const payload = {
+    global_index: it.gidx,
+    batch: TEAM_NUM,
+    local_index: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    dup_count: it.dup_count,
+    reviewer_notes: it.reviewer_notes || ''
+  };
+
+  fetch(u, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    it.synced = true;
+    saveLocalProgress();
+    refreshCard(it.gidx);
+    if(notify) toast('☁️ Synced to Google Sheet!');
+  }).catch(e => {
+    console.error(e);
+    if(notify) toast('❌ Sheet sync error: ' + e.message);
+  });
+}
+
+function syncAllToSheet(){
+  const u = getGsUrl();
+  if(!u) return toast('⚠️ Please set your Google Apps Script URL first!');
+  const reviewed = db.filter(d => d.status !== 'pending' || d.fixed_image !== d.image);
+  const targets = reviewed.length ? reviewed : db;
+  toast(`🚀 Syncing ${targets.length} items to Google Sheet...`);
+
+  const payload = targets.map(it => ({
+    global_index: it.gidx,
+    batch: TEAM_NUM,
+    local_index: it.lidx,
+    id: it.id,
+    name: it.name,
+    category: it.category,
+    price: it.price,
+    source: it.source,
+    original_image: it.image,
+    verified_image: it.fixed_image || it.image,
+    status: it.status,
+    is_generic: it.is_generic,
+    dup_count: it.dup_count,
+    reviewer_notes: it.reviewer_notes || ''
+  }));
+
+  fetch(u, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    targets.forEach(it => it.synced = true);
+    saveLocalProgress();
+    render();
+    toast(`✅ All ${targets.length} items synced to Google Sheet!`);
+  }).catch(e => {
+    toast('❌ Sync error: ' + e.message);
+  });
+}
+
+function testSheetConnection(){
+  const u = getGsUrl();
+  if(!u) return toast('⚠️ Enter a Web App URL first!');
+  toast('Connecting to Google Apps Script...');
+  fetch(u, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'ping' }) })
+    .then(() => toast('✅ Connection test sent successfully!'))
+    .catch(e => toast('❌ Failed: ' + e.message));
+}
+
+function copyScriptCode(){
+  const txt = document.getElementById('scriptCodeText').innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    toast('📋 Apps Script code copied to clipboard!');
+  });
+}
+
+function openZoom(src){
+  const m = document.getElementById('zoom');
+  document.getElementById('zimg').src = src;
+  m.classList.add('on');
+}
+function closeZoom(){
+  document.getElementById('zoom').classList.remove('on');
+}
+
+let _tt;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(_tt);
+  _tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ── INITIALIZE ──
+loadSavedProgress();
+render();
+updateModalStatus();
+
+</script>
+</body>
+</html>
