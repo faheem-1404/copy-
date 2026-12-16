@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Production builds
+dist/
+frontend/dist/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+scratch/*.png
+scratch/*.zip
+scratch/current_tunnel_url.txt
+__pycache__/
+*.pyc
+
+# Local environment
+.env
+.env.local
+serviceAccountKey.json
+
+# Large scraped source data (regenerable via scrape_robocraze.py)
+data/robocraze_products.json
+data/robocraze_products.xlsx
+data/*.xlsx
+backup_premerge_*/
+merge_output/
+
+# Backups taken outside the merge pipeline
+backup_pre_recategorize_*/
+
+# Generated customer invoices (contain real customer data)
+invoices/
+
+# Backups taken outside the merge pipeline
+backup_pre_recategorize_*/
+
+# Generated customer invoices (contain real customer data)
+invoices/
+.vercel
+.env*
+# Public build defaults for the standalone portal (no secrets — origin URLs
+# only). Must be committed so the Vercel checkout has them.
+!vendor-portal/.env.production

@@ -1,0 +1,241 @@
+[
+  {
+    "elementName": "Product Title / Name",
+    "goroboKey": "name",
+    "omKey": "name",
+    "status": "Direct Match (Shared)",
+    "description": "Primary name and title identifying the electronic component, development board, or tool.",
+    "goroboType": [
+      "str"
+    ],
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "100.0% (317/317)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": "60W soldering iron with temperature control",
+    "omSample": "CD40106-NEX-SMD",
+    "category": "Core Identity"
+  },
+  {
+    "elementName": "Category Classification",
+    "goroboKey": "category",
+    "omKey": "category",
+    "status": "Direct Match (Shared)",
+    "description": "Taxonomic classification used for navigation, catalog grouping, and hierarchical filtering.",
+    "goroboType": [
+      "str"
+    ],
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "100.0% (317/317)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": "Accesories & Cables",
+    "omSample": "ICs",
+    "category": "Taxonomy"
+  },
+  {
+    "elementName": "Description & Features",
+    "goroboKey": "description",
+    "omKey": "description",
+    "status": "Direct Match (Shared)",
+    "description": "Technical explanation of product functions, pins, capabilities, and pinouts.",
+    "goroboType": [
+      "str"
+    ],
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "100.0% (317/317)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": "Soldering iron for assembling and repairing electronics.",
+    "omSample": "General purpose integrated circuit component",
+    "category": "Content"
+  },
+  {
+    "elementName": "Retail / Base Price",
+    "goroboKey": "price",
+    "omKey": "price",
+    "status": "Direct Match (Shared)",
+    "description": "Unit pricing in Indian Rupees (INR). Go RoBo applies tier markup algorithm; OM Robotics uses direct catalog price.",
+    "goroboType": [
+      "int",
+      "float"
+    ],
+    "omType": [
+      "int",
+      "float"
+    ],
+    "goroboCoverage": "100.0% (317/317)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": 280,
+    "omSample": 0,
+    "category": "Commerce"
+  },
+  {
+    "elementName": "Product Image Asset",
+    "goroboKey": "image",
+    "omKey": "imageUrl",
+    "status": "Equivalent (Different Field Key)",
+    "description": "Visual preview image of the component. Go RoBo serves from local CDN path (/images/products/..); OM Robotics uses hosted external image links (ibb.co/..).",
+    "goroboType": [
+      "str"
+    ],
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "100.0% (317/317)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": "/images/products/60w-soldering-iron-with-temperature-control.png",
+    "omSample": "https://i.ibb.co/r2jhqhTx/download.jpg",
+    "category": "Media"
+  },
+  {
+    "elementName": "Inventory / Stock Level",
+    "goroboKey": "inStock (client-computed)",
+    "omKey": "stock",
+    "status": "Equivalent (Different Granularity)",
+    "description": "Go RoBo manages a binary boolean availability state; OM Robotics stores the exact physical integer unit quantity remaining in stock.",
+    "goroboType": [
+      "bool"
+    ],
+    "omType": [
+      "int"
+    ],
+    "goroboCoverage": "100% (Boolean flag)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": true,
+    "omSample": 100,
+    "category": "Inventory"
+  },
+  {
+    "elementName": "Technical Specifications Map",
+    "goroboKey": null,
+    "omKey": "specifications",
+    "status": "OM Robotics Exclusive",
+    "description": "Structured key-value dictionary containing electrical parameters (operating voltage, input current, dimensions, pins).",
+    "goroboType": null,
+    "omType": [
+      "dict"
+    ],
+    "goroboCoverage": "Not available (0%)",
+    "omCoverage": "96.5% (4049/4197)",
+    "goroboSample": null,
+    "omSample": null,
+    "category": "Specifications"
+  },
+  {
+    "elementName": "Storefront Visibility Flag",
+    "goroboKey": null,
+    "omKey": "enabled",
+    "status": "OM Robotics Exclusive",
+    "description": "Admin control flag determining whether the component is currently live or hidden on the shop storefront.",
+    "goroboType": null,
+    "omType": [
+      "bool"
+    ],
+    "goroboCoverage": "Not available (All in bundle are visible)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": null,
+    "omSample": true,
+    "category": "Metadata"
+  },
+  {
+    "elementName": "Creation Timestamp",
+    "goroboKey": null,
+    "omKey": "createdAt",
+    "status": "OM Robotics Exclusive",
+    "description": "Exact UTC ISO timestamp when the product was first recorded in the cloud database.",
+    "goroboType": null,
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "Not available (Static bundle build)",
+    "omCoverage": "100.0% (4197/4197)",
+    "goroboSample": null,
+    "omSample": "2026-06-08T10:46:34.557Z",
+    "category": "Audit / History"
+  },
+  {
+    "elementName": "Last Modified Timestamp",
+    "goroboKey": null,
+    "omKey": "updatedAt",
+    "status": "OM Robotics Exclusive",
+    "description": "UTC ISO timestamp recording when inventory or prices were last changed.",
+    "goroboType": null,
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "Not available (0%)",
+    "omCoverage": "26.9% (1131/4197)",
+    "goroboSample": null,
+    "omSample": "2026-06-08T17:01:16.693Z",
+    "category": "Audit / History"
+  },
+  {
+    "elementName": "Supply Chain Source Vendor",
+    "goroboKey": null,
+    "omKey": "source",
+    "status": "OM Robotics Exclusive",
+    "description": "Upstream distributor or wholesale manufacturer code (e.g., Ellectra).",
+    "goroboType": null,
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "Not available (0%)",
+    "omCoverage": "4.5% (189/4197)",
+    "goroboSample": null,
+    "omSample": "ellectra-sync",
+    "category": "Supply Chain"
+  },
+  {
+    "elementName": "Supplier SKU / Source ID",
+    "goroboKey": null,
+    "omKey": "ellectraSourceId",
+    "status": "OM Robotics Exclusive",
+    "description": "Upstream vendor system identifier for warehouse synchronization.",
+    "goroboType": null,
+    "omType": [
+      "str"
+    ],
+    "goroboCoverage": "Not available (0%)",
+    "omCoverage": "4.5% (189/4197)",
+    "goroboSample": null,
+    "omSample": "f9m9ewax24lh8jWUkoQu",
+    "category": "Supply Chain"
+  },
+  {
+    "elementName": "Supplier Benchmark Price",
+    "goroboKey": null,
+    "omKey": "ellectraPrice",
+    "status": "OM Robotics Exclusive",
+    "description": "Wholesale procurement cost baseline from upstream partner.",
+    "goroboType": null,
+    "omType": [
+      "int",
+      "float"
+    ],
+    "goroboCoverage": "Not available (0%)",
+    "omCoverage": "4.5% (189/4197)",
+    "goroboSample": null,
+    "omSample": 90,
+    "category": "Supply Chain"
+  },
+  {
+    "elementName": "Dynamic Retail Markup Tier",
+    "goroboKey": "markup (algorithmic)",
+    "omKey": null,
+    "status": "Go RoBo Exclusive",
+    "description": "Calculated progressive tier margin (\u20b91 to \u20b9150) applied according to base item cost.",
+    "goroboType": [
+      "int"
+    ],
+    "omType": null,
+    "goroboCoverage": "100% (Algorithmic tiering)",
+    "omCoverage": "Not applicable (Direct retail price)",
+    "goroboSample": 35,
+    "omSample": null,
+    "category": "Pricing Strategy"
+  }
+]

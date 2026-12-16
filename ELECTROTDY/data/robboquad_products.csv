@@ -1,0 +1,318 @@
+id,sku,name,categories,price_inr,regular_price_inr,in_stock,type,url
+2156,2120,Traffic Light Module – 3-Color LED Signal Light for Arduino,Sensors & Modules,50.0,50.0,True,simple,https://robboquad.com/traffic-light-module-3-color-led-signal-light-for-arduino/
+2155,2130,Soil pH Sensor with Probe – Industrial Grade Soil Acidity Transducer,Sensors & Modules,1950.0,1950.0,True,simple,https://robboquad.com/soil-ph-sensor-with-probe-industrial-grade-soil-acidity-transducer/
+2154,2125,Peacefair PZEM-004T AC Multi-function Energy Meter Module,Sensors & Modules,995.0,995.0,True,simple,https://robboquad.com/peacefair-pzem-004t-ac-multi-function-energy-meter-module/
+2153,2126,MPR121 Capacitive Touch Sensor Module,Sensors & Modules,140.0,140.0,True,simple,https://robboquad.com/mpr121-capacitive-touch-sensor-module/
+2152,2127,MAX31865 RTD Platinum Resistance Temperature Detector (RTD) to Digital Converter Module,Sensors & Modules,590.0,590.0,True,simple,https://robboquad.com/max31865-rtd-platinum-resistance-temperature-detector-rtd-to-digital-converter-module/
+2145,1235,HC-12 Wireless Serial Module – 433MHz Long Range Transceiver,Sensors & Modules,450.0,450.0,True,simple,https://robboquad.com/hc-12-wireless-serial-module-433mhz-long-range-transceiver/
+2144,11059,CR2032 3V Lithium Coin Cell – CMOS & Timer Battery,Power Supply & Converters,25.0,25.0,True,simple,https://robboquad.com/cr2032-3v-lithium-coin-cell-cmos-timer-battery/
+2143,2129,BMP280 Temperature and Pressure Sensor – Digital Barometric Sensor Module,Sensors & Modules,100.0,100.0,True,simple,https://robboquad.com/bmp280-temperature-and-pressure-sensor-digital-barometric-sensor-module/
+2142,2136,"BME280 Temperature, Humidity, and Pressure Sensor Module",Sensors & Modules,450.0,450.0,True,simple,https://robboquad.com/bme280-temperature-humidity-and-pressure-sensor-module/
+2141,2131,BH1750 Ambient Light Sensor Module Digital Lux Meter with I²C Interface,Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/bh1750-ambient-light-sensor-module-digital-lux-meter-with-i%c2%b2c-interface/
+2118,2133,ADS1115 16-Bit 4-Channel ADC Module with Programmable Gain Amplifier (PGA),Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/ads1115-16-bit-4-channel-adc-module-with-programmable-gain-amplifier-pga/
+2117,2132,AD620 Instrumentation Amplifier Module – Precision Microvolt/Millivolt Amplifier,Sensors & Modules,359.0,359.0,True,simple,https://robboquad.com/12v-solenoid-valve-1-4-npt-2-way-normally-closed-brass-electric-valve-for-arduino-raspberry-pi-copy/
+2116,2128,27mm Piezoelectric Disc – Piezo Ceramic Transducer & Sound Sensor,Sensors & Modules,30.0,30.0,True,simple,https://robboquad.com/27mm-piezoelectric-disc-piezo-ceramic-transducer-sound-sensor/
+2115,6038,3S 10A Lithium Battery BMS Protection Board,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/3s-10a-lithium-battery-bms-protection-board/
+2114,6040,2S BMS 20A Li-ion,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/2s-bms-20a-li-ion/
+2095,6036,XT60 Connector Set (Male & Female),Power Supply & Converters,45.0,45.0,True,simple,https://robboquad.com/xt60-connector-set-male-female/
+2094,10025,RTC Timer Relay Module – Real Time Clock 24H Programmable Timer Controller (Copy),Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/rtc-timer-relay-module-real-time-clock-24h-programmable-timer-controller-copy/
+2093,2114,VL53L0X Time-of-Flight (ToF) Laser Distance Sensor Module,Sensors & Modules,160.0,160.0,True,simple,https://robboquad.com/vl53l0x-time-of-flight-tof-laser-distance-sensor-module/
+2092,6035,TP4056 Micro USB Lithium Battery Charging Module with Protection,Power Supply & Converters,35.0,35.0,True,simple,https://robboquad.com/tp4056-micro-usb-lithium-battery-charging-module-with-protection/
+2091,4007,Timer Relay Module,Relays,449.0,449.0,True,simple,https://robboquad.com/timer-relay-module/
+2082,8010-11,12V Solenoid Valve 1/4″ NPT – 2-Way Normally Closed Brass Electric Valve for Arduino & Raspberry Pi,Motors & Actuators,359.0,359.0,True,simple,https://robboquad.com/12v-solenoid-valve-1-4-npt-2-way-normally-closed-brass-electric-valve-for-arduino-raspberry-pi/
+2081,7019,TB6612FNG Ultra Small Dual DC Motor Driver Module,Motor Driver & Shield,160.0,160.0,True,simple,https://robboquad.com/12v-solenoid-valve-for-arduino-raspberry-pi/
+2080,2119,SN65HVD230 / MCP2551 CAN Bus Transceiver Module,Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/sn65hvd230-mcp2551-can-bus-transceiver-module/
+2079,4008,RTC Timer Relay Module – Real Time Clock 24H Programmable Timer Controller,Relays,890.0,890.0,True,simple,https://robboquad.com/reed-sensor-magnetic-switch-module-copy/
+2072,2121,Reed Sensor Magnetic Switch Module,Sensors & Modules,60.0,60.0,True,simple,https://robboquad.com/reed-sensor-magnetic-switch-module/
+2071,11057,RC522 RFID Cards 13.56MHz MIFARE Classic 1K,Accesories & Cables,15.0,15.0,True,simple,https://robboquad.com/mini360-adj-mp1584-buck-converter-copy/
+2070,6032,P-DEAN Connector (Male & Female Pair),Power Supply & Converters,35.0,35.0,True,simple,https://robboquad.com/rc522-rfid-cards/
+2069,8010,N20 Gear Motor 300RPM,Motors & Actuators,200.0,200.0,True,simple,https://robboquad.com/n20-gear-motor-300rpm/
+2062,8009,MX1508 Mini Motor driver,Motor Driver & Shield,150.0,150.0,True,simple,https://robboquad.com/mx1508-mini-motor-driver/
+2061,6037,MT3608 Boost Convertor Step up Module with micro B pin,Power Supply & Converters,65.0,65.0,True,simple,https://robboquad.com/mt3608-boost-convertor-step-up-module-with-micro-b-pin/
+2060,6029,Mini360 ADJ MP1584 Buck Converter,ESP Boards & Shields,69.0,69.0,True,simple,https://robboquad.com/mini360-adj-mp1584-buck-converter/
+2059,6030,Mini560 12V 5A DC-DC Buck Converter,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/mini560-12v-5a-dc-dc-buck-converter/
+2058,2116,MAX9837A audio Amplifier,Sensors & Modules,200.0,200.0,True,simple,https://robboquad.com/max9837a-audio-amplifier/
+2025,10021,laser Red 650nm,Display Board & LED,25.0,25.0,True,simple,https://robboquad.com/laser-red-650nm/
+2024,2113,INMP441 MEMS High Precision Omnidirectional Microphone I2S,Sensors & Modules,200.0,200.0,True,simple,https://robboquad.com/inmp441-mems-high-precision-omnidirectional-microphone-i2s/
+2023,9017,ESP32 Expansion Board 38 pins,ESP Boards & Shields,225.0,225.0,True,simple,https://robboquad.com/esp32-expansion-board-38-pins/
+2022,9018,ESP32 Expansion Board 30 pins,ESP Boards & Shields,200.0,200.0,True,simple,https://robboquad.com/esp32-expansion-board-30-pins/
+2021,6026,11.1V 2200mAh 3S LiPo Rechargeable Battery,Power Supply & Converters,1499.0,1499.0,True,simple,https://robboquad.com/11-1v-2200mah-3s-lipo-rechargeable-battery/
+1930,10020-21,SOIL NPK Sensor RS485,Display Board & LED,2999.0,3999.0,True,simple,https://robboquad.com/soil-npk-sensor-rs485/
+1929,2111,RS485 Usb Adapter,Sensors & Modules,120.0,120.0,True,simple,https://robboquad.com/rs485-usb-adapter/
+1928,2112,RS485 TTL Auto Direction,Sensors & Modules,70.0,70.0,True,simple,https://robboquad.com/rs485-ttl-auto-direction/
+1927,9013,ESP32-S3-WROOM-1U-N16R8 official Espressif System-on-Module Chip,ESP Boards & Shields,450.0,550.0,True,simple,https://robboquad.com/esp32-s3-wroom-1u-n16r8-official-espressif-system-on-module-chip/
+1926,9014,ESP32-S3-WROOM-1U-N16 official Espressif System-on-Module Chip,ESP Boards & Shields,385.0,450.0,True,simple,https://robboquad.com/esp32-s3-wroom-1u-n16-official-espressif-system-on-module-chip/
+935,2091-96,Motor Speed Controller PWM 5A 3-35V,Motor Driver & Shield,80.0,80.0,True,simple,https://robboquad.com/motor-speed-controller-pwm-5a-3-35v/
+934,ST1001,STM32F103C8T6 blue pill,STM32,234.0,234.0,True,simple,https://robboquad.com/stm32f103c8t6-blue-pill/
+933,ST1002,ST Link V2 Programmer,STM32,225.0,225.0,True,simple,https://robboquad.com/st-link-v2-programmer/
+858,2109,TEC1-12710 PELTIER Thermoelectric Module,Sensors & Modules,500.0,500.0,True,simple,https://robboquad.com/tec1-12710-peltier-thermoelectric-module/
+857,10020,5mm LDR Sensor | Light Dependent Resistor,Display Board & LED,10.0,10.0,True,simple,https://robboquad.com/5mm-ldr-sensor-light-dependent-resistor/
+856,10019,TSOP IR Receiver VS1838B,Display Board & LED,20.0,20.0,True,simple,https://robboquad.com/tsop-ir-receiver-vs1838b/
+855,10018,7 segment display,Display Board & LED | Sensors & Modules,15.0,15.0,True,simple,https://robboquad.com/7-segment-display/
+854,2091-92,XYQ-2 Wooden DIY Drone Kit,Quadcopter & Drones,2799.0,2999.0,True,simple,https://robboquad.com/xyq-2-wooden-diy-drone-kit/
+526,2098,37 IN ONE SENSOR KIT FOR ARDUINO RASPBERRY PI  ESP32,Sensors & Modules,1200.0,1200.0,True,simple,https://robboquad.com/37-in-one-sensor-kit-for-arduino-raspberry-pi-esp32/
+525,13012,IRF540N 2-3V Vgs N – Channel Mosfet,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/irf540n-2-3v-vgs-n-channel-mosfet/
+524,13011,7805 5V 500mA Regulator IC,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/7805-5v-500ma-regulator-ic/
+523,13013,16-Pin IC Base (DIP Socket),Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/16-pin-ic-base-dip-socket/
+521,13010-1,PC817 Optocoupler (Opto-Isolator IC),Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/pc817-optocoupler-opto-isolator-ic/
+520,2096,DIY Mini Tesla Coil Kit (Wireless Electric Power Transmission),Sensors & Modules,500.0,500.0,True,simple,https://robboquad.com/diy-mini-tesla-coil-kit-wireless-electric-power-transmission/
+519,2097,Waterproof Ultrasonic Sensor with Probe,Sensors & Modules,350.0,350.0,True,simple,https://robboquad.com/waterproof-ultrasonic-sensor-with-probe/
+518,2095,Tilt Sensor Module,Sensors & Modules,1140.0,1140.0,True,simple,https://robboquad.com/tilt-sensor-module/
+517,2091-1,DS18B20 Water Proof Digital Temperature Probe – Black (1m),Sensors & Modules,80.0,80.0,True,simple,https://robboquad.com/ds18b20-water-proof-digital-temperature-probe-black-1m/
+516,2090,Can Module MCp2515,Sensors & Modules,1140.0,1140.0,True,simple,https://robboquad.com/can-module-mcp2515/
+515,2091,RS232 to TTL module,Sensors & Modules,80.0,80.0,True,simple,https://robboquad.com/rs232-to-ttl-module/
+514,2080-2,Ultrasonic Mist Maker Humidifier,Sensors & Modules,250.0,250.0,True,simple,https://robboquad.com/ultrasonic-mist-maker-humidifier/
+513,2087,Magnet Door Sensor Reed Switch,Sensors & Modules,90.0,90.0,True,simple,https://robboquad.com/magnet-door-sensor-reed-switch/
+512,2085,Hx710B Air Pressure Sensor,Sensors & Modules,490.0,490.0,True,simple,https://robboquad.com/hx710b-air-pressure-sensor/
+511,2084,MLX90614 temprature sensor,Sensors & Modules,650.0,650.0,True,simple,https://robboquad.com/mlx90614-temprature-sensor/
+510,6021,3S type C BMS,Power Supply & Converters,150.0,150.0,True,simple,https://robboquad.com/3s-type-c-bms/
+509,6020,Tp4056 type C 1 cell Lithium Ion Battery BMS,Power Supply & Converters,45.0,45.0,True,simple,https://robboquad.com/tp4056-type-c-1-cell-lithium-ion-battery-bms/
+508,8005-1,N20 gear motor wheels,Motor Driver & Shield,140.0,140.0,True,simple,https://robboquad.com/n20-gear-motor-wheels/
+507,9012,ESP32 C3- Super Mini,ESP Boards & Shields,550.0,550.0,True,simple,https://robboquad.com/esp32-c3-super-mini/
+505,11041,6x6x7 Tactile push button switch (non latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/6x6x7-tactile-push-button-switch-non-latching/
+504,11039,6x6x5 Tactile push button switch (non latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/6x6x5-tactile-push-button-switch-non-latching/
+502,11044,7x7x14 Tactile push switch (latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/7x7x14-tactile-push-switch-latching/
+501,11043,6x6x9 Tactile push button switch (non latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/6x6x9-tactile-push-button-switch-non-latching/
+500,11042,6x6x8 Tactile push button switch (non latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/6x6x8-tactile-push-button-switch-non-latching/
+499,11040,6x6x6 Tactile push button switch (non latching),Accesories & Cables,5.0,5.0,True,simple,https://robboquad.com/6x6x6-tactile-push-button-switch-non-latching/
+498,11038,Female Dc jack wire,Accesories & Cables,25.0,25.0,True,simple,https://robboquad.com/female-dc-jack-wire/
+469,13010,CD4017 Decade Counter IC,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/cd4017-decade-counter-ic/
+468,13008,LM741 Comparator / Operational Amplifier,Transistors & IC,44.0,44.0,True,simple,https://robboquad.com/lm741-comparator-operational-amplifier/
+467,13009,IC 7432 Quad 2-Input OR Gate,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/ic-7432-quad-2-input-or-gate/
+466,13007,IC 7404 Hex Inverter (NOT Gate),Transistors & IC,30.0,30.0,True,simple,https://robboquad.com/ic-7404-hex-inverter-not-gate/
+465,13006,IC 7474 Dual D-Type Flip-Flop,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/ic-7474-dual-d-type-flip-flop/
+464,13005,IC 7408 Quad 2-Input AND Gate,Transistors & IC,44.0,44.0,True,simple,https://robboquad.com/ic-7408-quad-2-input-and-gate/
+463,13004,TIP122  NPN Power Transistor,Transistors & IC,14.0,14.0,True,simple,https://robboquad.com/tip122-npn-power-transistor/
+462,3004,6 Wheel suspension Kit – Advanced,Robotic Kits,2000.0,2000.0,True,simple,https://robboquad.com/6-wheel-suspension-kit-advanced/
+461,3003,4 Wheel suspension Kit – Advanced,Robotic Kits,1300.0,1300.0,True,simple,https://robboquad.com/4-wheel-suspension-kit-advanced/
+460,12009,330 Ohm 0.25W Metal Film Resistor,Resistor & Capacitors,1.0,1.0,True,simple,https://robboquad.com/330-ohm-0-25w-metal-film-resistor/
+459,12010,10k Ohm 0.5W Metal Film Resistor,Resistor & Capacitors,1.5,1.5,True,simple,https://robboquad.com/10k-ohm-0-5w-metal-film-resistor/
+458,12007,1k Ohm 0.25W Metal Film Resistor,Resistor & Capacitors,2.0,2.0,True,simple,https://robboquad.com/1k-ohm-0-25w-metal-film-resistor/
+457,12005,0.1uf 50v Disc Capacitor,Resistor & Capacitors,1.0,1.0,True,simple,https://robboquad.com/0-1uf-50v-disc-capacitor/
+456,12003,100 Ohm 0.25W Metal Film Resistor,Resistor & Capacitors,1.5,1.5,True,simple,https://robboquad.com/100-ohm-0-25w-metal-film-resistor/
+455,12004,100k ohm 0.25W ± 5 Axial leaded,Resistor & Capacitors,1.5,1.5,True,simple,https://robboquad.com/100k-ohm-0-25w-%c2%b1-5-axial-leaded/
+454,12012,220 ohms resistor,Resistor & Capacitors,1.5,1.5,True,simple,https://robboquad.com/220-ohms-resistor/
+453,12006,"10uF 50V 1.82Ω@100kHz ±20% 120mA@100kHz Plugin,D5xL11mm Aluminum Electrolytic Capacitors",Resistor & Capacitors,9.0,9.0,True,simple,https://robboquad.com/10uf-50v-1-82%cf%89100khz-%c2%b120-120ma100khz-plugind5xl11mm-aluminum-electrolytic-capacitors/
+452,4005,Relay 2 Channel 12v,Relays,150.0,150.0,True,simple,https://robboquad.com/relay-2-channel-12v/
+451,4004,Relay 1 Channel 12v,Relays,110.0,110.0,True,simple,https://robboquad.com/relay-1-channel-12v/
+450,5011,Pixhawk 6c,Quadcopter & Drones,35999.0,35999.0,True,simple,https://robboquad.com/pixhawk-6c/
+449,5006,Pixhawk 2.4.8 Flight Controller,Quadcopter & Drones,5999.0,5999.0,True,simple,https://robboquad.com/pixhawk-2-4-8-flight-controller/
+448,5007,F550 Drone Frame with landing gears,Quadcopter & Drones,3000.0,3000.0,True,simple,https://robboquad.com/f550-drone-frame-with-landing-gears/
+447,5008,APM 2.8 Flight Controller,Quadcopter & Drones,4999.0,4999.0,True,simple,https://robboquad.com/apm-2-8-flight-controller/
+446,5010,gps pixhawk,Quadcopter & Drones,1599.0,1599.0,True,simple,https://robboquad.com/gps-pixhawk/
+445,5005,920KV 2212 BLDC Motor,Quadcopter & Drones,890.0,890.0,True,simple,https://robboquad.com/920kv-2212-bldc-motor/
+444,6019,MT3608 Boost Converter,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/mt3608-boost-converter/
+443,6018,XL4015 Buck Converter 3A–5A and MT3608 boost convertor@6019,Power Supply & Converters,150.0,150.0,True,simple,https://robboquad.com/xl4015-buck-converter-3a-5a-and-mt3608-boost-convertor6019/
+442,6017,XL6009 DC-DC Step Up Boost Converter Module,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/xl6009-dc-dc-step-up-boost-converter-module/
+441,6016,Mini 560 Pro 5V Buck converter,Power Supply & Converters,120.0,120.0,True,simple,https://robboquad.com/mini-560-pro-5v-buck-converter/
+440,6015,AA battery holder 4 cell series,Power Supply & Converters,45.0,45.0,True,simple,https://robboquad.com/aa-battery-holder-4-cell-series/
+411,6012,12v 1 Amps Adaptor,Power Supply & Converters,180.0,180.0,True,simple,https://robboquad.com/12v-1-amps-adaptor/
+410,6003-1,18650 Lithium Ion Battery 2200mah 3.7V – Rechargable,Power Supply & Converters,89.0,89.0,True,simple,https://robboquad.com/18650-lithium-ion-battery-2200mah-3-7v-rechargable/
+409,6011,Solar Panel Small 3.3V,Power Supply & Converters,65.0,65.0,True,simple,https://robboquad.com/solar-panel-small-3-3v/
+408,8006,Vibration Motor,Motors & Actuators,35.0,35.0,True,simple,https://robboquad.com/vibration-motor/
+407,7007,Mecanum Wheels 60mm (4nos),Motors & Actuators,800.0,800.0,True,simple,https://robboquad.com/mecanum-wheels-60mm-4nos/
+406,7008,Mecanum Wheel Compatible 6.7mm Coupling,Motors & Actuators,50.0,50.0,True,simple,https://robboquad.com/mecanum-wheel-compatible-6-7mm-coupling/
+405,7009,BO Motor 300 RPM,Motors & Actuators,70.0,70.0,True,simple,https://robboquad.com/bo-motor-300-rpm/
+404,7010,Mecanum Wheels 80mm (4nos),Motors & Actuators,790.0,790.0,True,simple,https://robboquad.com/mecanum-wheels-80mm-4nos/
+403,7011,TowerPro MG995 Metal Gear Servo Motor 180 Degree Rotation,Motors & Actuators,380.0,380.0,True,simple,https://robboquad.com/towerpro-mg995-metal-gear-servo-motor-180-degree-rotation/
+402,7012,TowerPro SG92R Mini Servo Motor 180 Degree,Motors & Actuators,130.0,130.0,True,simple,https://robboquad.com/towerpro-sg92r-mini-servo-motor-180-degree/
+401,SB1001,Nvidia Jetson Agx Orin Developer Kit – 32GB,Motors & Actuators,230000.0,230000.0,True,simple,https://robboquad.com/nvidia-jetson-agx-orin-developer-kit-32gb/
+400,SB1002,NVIDIA Jetson Orin Super Nano Deployment Kit,Motors & Actuators,56000.0,56000.0,True,simple,https://robboquad.com/nvidia-jetson-orin-super-nano-deployment-kit/
+399,8005,Drv8825 Stepper Motor module,Motor Driver & Shield,140.0,140.0,True,simple,https://robboquad.com/drv8825-stepper-motor-module/
+398,8004,A4988 Stepper Motor Driver,Motor Driver & Shield,139.0,139.0,True,simple,https://robboquad.com/a4988-stepper-motor-driver/
+397,2089,ZMPT101B AC voltage sensor Module,Sensors & Modules,500.0,500.0,True,simple,https://robboquad.com/zmpt101b-ac-voltage-sensor-module/
+396,2072-1,Breadboard power supply,Sensors & Modules,80.0,80.0,True,simple,https://robboquad.com/breadboard-power-supply/
+395,2080,TDS Sensor Module,Sensors & Modules,1140.0,1140.0,True,simple,https://robboquad.com/tds-sensor-module/
+394,2079,Seeed Studio XIAO BLE nRF52840,Sensors & Modules,2250.0,2250.0,True,simple,https://robboquad.com/seeed-studio-xiao-ble-nrf52840/
+393,2088,ZMCT103C AC Current Sensor Module,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/zmct103c-ac-current-sensor-module/
+392,2078,Force Sensor Square Shape,Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/force-sensor-square-shape/
+391,2077,Force Sensor Circle Shape,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/force-sensor-circle-shape/
+390,2075,Flex Sensor 2.2Inches,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/flex-sensor-2-2inches/
+389,2076,Flex Sensor 4.5Inches,Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/flex-sensor-4-5inches/
+388,2074,EMG Sensor Kit,Sensors & Modules,1140.0,1140.0,True,simple,https://robboquad.com/emg-sensor-kit/
+387,2072,4 Channel 27MHZ Toy Module,Sensors & Modules,160.0,160.0,True,simple,https://robboquad.com/4-channel-27mhz-toy-module/
+386,2071,SX1278 LoRa Module Ra- 02 433MHZ Wireless Spread Spectrum Transmission,Sensors & Modules,500.0,500.0,True,simple,https://robboquad.com/sx1278-lora-module-ra-02-433mhz-wireless-spread-spectrum-transmission/
+385,2067,capacitive soil moisture V2.0,Sensors & Modules,120.0,120.0,True,simple,https://robboquad.com/capacitive-soil-moisture-v2-0/
+384,2066,8 ohms speaker,Sensors & Modules,80.0,80.0,True,simple,https://robboquad.com/8-ohms-speaker/
+383,2065,NRF24L01 module adapter board,Sensors & Modules,50.0,50.0,True,simple,https://robboquad.com/nrf24l01-module-adapter-board/
+382,2092,RS485 to TTL module,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/rs485-to-ttl-module/
+351,2070,MAX1279 8 x 8 Matrix Led,Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/max1279-8-x-8-matrix-led/
+350,2062,Hall effect sensor module,Sensors & Modules,100.0,100.0,True,simple,https://robboquad.com/hall-effect-sensor-module/
+349,2057,MAX30102 Pulse Oximeter Heart Rate Sensor Module,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/max30102-pulse-oximeter-heart-rate-sensor-module/
+348,2059-2,Stepper Motor(28YBJ-48),Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/stepper-motor28ybj-48/
+347,2061,DF Mini Player Mp3 Module,Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/df-mini-player-mp3-module/
+346,2093,GP2Y1010AU0F Optical Dust Sensor,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/gp2y1010au0f-optical-dust-sensor/
+345,2056,Water flow Sensor – YFS401,Sensors & Modules,350.0,350.0,True,simple,https://robboquad.com/water-flow-sensor-yfs401/
+344,2055,Ultrasonic Holder,Sensors & Modules,25.0,25.0,True,simple,https://robboquad.com/ultrasonic-holder/
+343,2054,Float Sensor,Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/float-sensor/
+342,2053,Laser Diode Module 5mw 650nm 5V,Sensors & Modules,100.0,100.0,True,simple,https://robboquad.com/laser-diode-module-5mw-650nm-5v/
+341,2052,Analog Joystick Module,Sensors & Modules,100.0,100.0,True,simple,https://robboquad.com/analog-joystick-module/
+340,2051,DHT 22 Temperature and Humidity Sensor,Sensors & Modules,225.0,225.0,True,simple,https://robboquad.com/dht-22-temperature-and-humidity-sensor/
+339,2050,SD Card Module,Sensors & Modules,76.0,76.0,True,simple,https://robboquad.com/sd-card-module/
+338,2049,Water flow Sensor – YFS201,Sensors & Modules,300.0,300.0,True,simple,https://robboquad.com/water-flow-sensor-yfs201/
+337,2047,Touch Sensor,Sensors & Modules,50.0,50.0,True,simple,https://robboquad.com/touch-sensor/
+336,2046,GSM Sim 800L Module,Sensors & Modules,698.0,698.0,True,simple,https://robboquad.com/gsm-sim-800l-module/
+335,2045,CH340G to TTL Serial Converter,Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/ch340g-to-ttl-serial-converter/
+334,2044,Turbidity Sensor,Sensors & Modules,655.0,655.0,True,simple,https://robboquad.com/turbidity-sensor/
+333,2043,2.4GHz NRF24L01+PA+LNA SMA Wireless Transceiver Antenna,Sensors & Modules,180.0,180.0,True,simple,https://robboquad.com/2-4ghz-nrf24l01palna-sma-wireless-transceiver-antenna/
+332,2042,FT232RL to UART TTL Converter,Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/ft232rl-to-uart-ttl-converter/
+331,2041,Eye Blink Sensor,Sensors & Modules,269.0,269.0,True,simple,https://robboquad.com/eye-blink-sensor/
+330,2040,IR Led Pair,Sensors & Modules,15.0,15.0,True,simple,https://robboquad.com/ir-led-pair/
+329,2038,Water Level Sensor,Sensors & Modules,70.0,70.0,True,simple,https://robboquad.com/water-level-sensor/
+328,2039,Rain Drop Sensor,Sensors & Modules,75.0,75.0,True,simple,https://robboquad.com/rain-drop-sensor/
+327,2024-1,Stepper Motor(28YBJ-48) ULN2003 Driver Board,Sensors & Modules,100.0,100.0,True,simple,https://robboquad.com/stepper-motor28ybj-48-uln2003-driver-board/
+326,9011,ESP32 S3-FH4R2 Super Mini,ESP Boards & Shields,450.0,450.0,True,simple,https://robboquad.com/esp32-s3-fh4r2-super-mini/
+325,2009,RF Module TX/RX 433 MHZ (Green),Sensors & Modules,150.0,150.0,True,simple,https://robboquad.com/rf-module-tx-rx-433-mhz-green/
+324,9010,ESP32 CAM WiFi Module Programmer board,ESP Boards & Shields,149.0,149.0,True,simple,https://robboquad.com/esp32-cam-wifi-module-programmer-board/
+323,9009,ESP32-S3-WROOM-1-N16-R8 Development Board,ESP Boards & Shields,720.0,720.0,True,simple,https://robboquad.com/esp32-s3-wroom-1-n16-r8-development-board/
+322,9008,ESP32 WROOM Nodemcu 38 Pin,ESP Boards & Shields,600.0,600.0,True,simple,https://robboquad.com/esp32-wroom-nodemcu-38-pin/
+293,10017,2.4 inch SPI interface TFT LCD touch display,Display Board & LED,890.0,890.0,True,simple,https://robboquad.com/2-4-inch-spi-interface-tft-lcd-touch-display/
+292,10015,RGB LED- 5mm,Display Board & LED,15.0,15.0,True,simple,https://robboquad.com/rgb-led-5mm/
+291,10014,LCD 16×2 Blue Backlight Display,Display Board & LED,180.0,180.0,True,simple,https://robboquad.com/lcd-16x2-blue-backlight-display/
+290,10012,OLED 1.3 Inch White Pixel,Display Board & LED,350.0,350.0,True,simple,https://robboquad.com/oled-1-3-inch-white-pixel/
+289,10011,LCD 16×2 with I2C Soldered Display,Display Board & LED,280.0,280.0,True,simple,https://robboquad.com/lcd-16x2-with-i2c-soldered-display/
+288,11037-1,LCD 20×4 Green Backlight Display,Display Board & LED,550.0,550.0,True,simple,https://robboquad.com/lcd-20x4-green-backlight-display/
+287,11037,Wire 22 AWG ( 1 Mtr ),Accesories & Cables,30.0,30.0,True,simple,https://robboquad.com/wire-22-awg-1-mtr/
+286,11036,Glue Stick Large 5 Nos,Accesories & Cables,75.0,75.0,True,simple,https://robboquad.com/glue-stick-large-5-nos/
+285,11033,Female to Female Jumper Wires – 40 PCS,Accesories & Cables,60.0,60.0,True,simple,https://robboquad.com/female-to-female-jumper-wires-40-pcs/
+284,11031,Male to Male Jumper Wires – 40 PCS,Accesories & Cables,60.0,60.0,True,simple,https://robboquad.com/male-to-male-jumper-wires-40-pcs/
+283,11032,Male to Female Jumper Wires – 40 PCS,Accesories & Cables,60.0,60.0,True,simple,https://robboquad.com/male-to-female-jumper-wires-40-pcs/
+282,11035,Micro usb type B cable for esp32,Accesories & Cables,80.0,80.0,True,simple,https://robboquad.com/micro-usb-type-b-cable-for-esp32/
+281,11021-1,DC jack Male with wire,Accesories & Cables,7.0,7.0,True,simple,https://robboquad.com/dc-jack-male-with-wire/
+280,11027,60W soldering iron with temperature control,Accesories & Cables,280.0,280.0,True,simple,https://robboquad.com/60w-soldering-iron-with-temperature-control/
+279,11024,Servo Tester 5v Module,Accesories & Cables,99.0,99.0,True,simple,https://robboquad.com/servo-tester-5v-module/
+278,11023-1,Glue Gun 60Watts,Accesories & Cables,250.0,250.0,True,simple,https://robboquad.com/glue-gun-60watts/
+277,11023,Slide Switch,Accesories & Cables,250.0,250.0,True,simple,https://robboquad.com/slide-switch/
+276,11021,9v HW Battery Cap,Accesories & Cables,7.0,7.0,True,simple,https://robboquad.com/9v-hw-battery-cap/
+275,11019,Soldering Stand,Accesories & Cables,80.0,80.0,True,simple,https://robboquad.com/soldering-stand/
+274,11020,Soldering Iron 25 Watts,Accesories & Cables,250.0,250.0,True,simple,https://robboquad.com/soldering-iron-25-watts/
+273,11017,Wire Stripper,Accesories & Cables,95.0,95.0,True,simple,https://robboquad.com/wire-stripper/
+272,11016,Male Headers 2.54mm,Accesories & Cables,14.0,14.0,True,simple,https://robboquad.com/male-headers-2-54mm/
+271,11012,Male Power Connector for Arduino – 9v/12V,Accesories & Cables,14.0,14.0,True,simple,https://robboquad.com/male-power-connector-for-arduino-9v-12v/
+270,11015,Buzzer Large 9v -12v,Accesories & Cables,29.0,29.0,True,simple,https://robboquad.com/buzzer-large-9v-12v/
+269,10010,LCD 20×4 Display | Large Character LCD Module for Arduino & Raspberry Pi,Display Board & LED,499.0,499.0,True,simple,https://robboquad.com/lcd-20x4-display-large-character-lcd-module-for-arduino-raspberry-pi/
+268,6013,tp4056 type – C 18650 1 Cell Lithium Ion Charger,Power Supply & Converters,199.0,199.0,True,simple,https://robboquad.com/tp4056-type-c-18650-1-cell-lithium-ion-charger/
+267,2037,10 KG Load Cell,Sensors & Modules,199.0,199.0,True,simple,https://robboquad.com/10-kg-load-cell/
+266,2073,5 KG Load Cell,Sensors & Modules,199.0,199.0,True,simple,https://robboquad.com/5-kg-load-cell/
+265,2036,HX711 Dual-Channel 24 Bit Precision A/D weight Pressure Sensor,Sensors & Modules,129.0,129.0,True,simple,https://robboquad.com/hx711-dual-channel-24-bit-precision-a-d-weight-pressure-sensor/
+264,2035,MAX30100 Pulse Oximeter Heart Rate Sensor Module,Sensors & Modules,149.0,149.0,True,simple,https://robboquad.com/max30100-pulse-oximeter-heart-rate-sensor-module/
+234,2034,LM 35 Temperature Sensor,Sensors & Modules,89.0,89.0,True,simple,https://robboquad.com/lm-35-temperature-sensor/
+233,2024,Stepper Motor(28YBJ-48) with ULN2003 Driver Board,Sensors & Modules,280.0,280.0,True,simple,https://robboquad.com/stepper-motor28ybj-48-with-uln2003-driver-board/
+232,14021,Combo – Relay 4 Channel 5V for Arduino/Raspberry Pi (2 Pieces),Combo Products,329.0,329.0,True,simple,https://robboquad.com/combo-relay-4-channel-5v-for-arduino-raspberry-pi-2-pieces/
+231,14020,Combo – Relay 2 Channel 5V for Arduino/Raspberry PI (2 Pieces),Combo Products,199.0,199.0,True,simple,https://robboquad.com/combo-relay-2-channel-5v-for-arduino-raspberry-pi-2-pieces/
+230,14019,Combo – Relay 1 Channel 5V for Arduino/Raspberry Pi (2 Pieces),Combo Products,109.0,109.0,True,simple,https://robboquad.com/combo-relay-1-channel-5v-for-arduino-raspberry-pi-2-pieces/
+229,14018,Combo – 3 Cell 18650 Rechargeable Li-ion Battery with 3 Cell Battery Holder,Combo Products,399.0,399.0,True,simple,https://robboquad.com/combo-3-cell-18650-rechargeable-li-ion-battery-with-3-cell-battery-holder/
+228,14017,Combo – 2 Cell 18650 Rechargeable Li-ion Battery with 2 Cell Battery Holder,Combo Products,249.0,249.0,True,simple,https://robboquad.com/combo-2-cell-18650-rechargeable-li-ion-battery-with-2-cell-battery-holder/
+227,14016,Combo – 1 Cell 18650 Rechargeable Li-ion Battery with 1 Cell Battery Holder,Combo Products,129.0,129.0,True,simple,https://robboquad.com/combo-1-cell-18650-rechargeable-li-ion-battery-with-1-cell-battery-holder/
+226,14015,Combo – L29N Motor Driver Shield for Arduino/Raspberry PI (2 Pieces),Combo Products,259.0,259.0,True,simple,https://robboquad.com/combo-l29n-motor-driver-shield-for-arduino-raspberry-pi-2-pieces/
+225,14014,Combo – L293D Motor Driver Shield for Arduino Uno (2 Pieces),Combo Products,269.0,269.0,True,simple,https://robboquad.com/combo-l293d-motor-driver-shield-for-arduino-uno-2-pieces/
+224,14013,Combo ? 100K Potentiometer (5 Pieces) ? Variable Resistors,Combo Products,49.0,49.0,True,simple,https://robboquad.com/combo-100k-potentiometer-5-pieces-variable-resistors/
+223,14012,Combo ? 10K Potentiometer (5 Pieces) ? Variable Resistors,Combo Products,49.0,49.0,True,simple,https://robboquad.com/combo-10k-potentiometer-5-pieces-variable-resistors/
+222,14011,Combo – Jumper Wires each type 20 Pieces with 800 points Breadboard,Combo Products,199.0,199.0,True,simple,https://robboquad.com/combo-jumper-wires-each-type-20-pieces-with-800-points-breadboard/
+221,14010,"Combo – Jumper Wires All Types (Male to Male, Male to Female, Female to Female) each type 40 Pieces",Combo Products,199.0,199.0,True,simple,https://robboquad.com/combo-jumper-wires-all-types-male-to-male-male-to-female-female-to-female-each-type-40-pieces/
+220,14009,Combo – SG 90 Tower Pro Servo Motor (4 Pieces),Combo Products,499.0,499.0,True,simple,https://robboquad.com/combo-sg-90-tower-pro-servo-motor-4-pieces/
+219,14008,Combo – SG 90 Tower Pro Servo Motor (2 Pieces),Combo Products,249.0,249.0,True,simple,https://robboquad.com/combo-sg-90-tower-pro-servo-motor-2-pieces/
+218,14007,Combo – 100 RPM BO Motor for Robotic Car (4 Pieces),Combo Products,249.0,249.0,True,simple,https://robboquad.com/combo-100-rpm-bo-motor-for-robotic-car-4-pieces-2/
+217,14006,Combo – 100 RPM BO Motor for Robotic Car (2 Pieces),Combo Products,129.0,129.0,True,simple,https://robboquad.com/combo-100-rpm-bo-motor-for-robotic-car-2-pieces/
+216,14005,Combo – BO Wheel with 100 RPM BO Motors (2 Pieces),Combo Products,189.0,189.0,True,simple,https://robboquad.com/combo-bo-wheel-with-100-rpm-bo-motors-2-pieces/
+215,14004,Combo – 100 RPM BO Motor for Robotic Car (4 Pieces),Combo Products,249.0,249.0,True,simple,https://robboquad.com/combo-100-rpm-bo-motor-for-robotic-car-4-pieces/
+214,14003,Combo – BO Wheel for Robotic Car (2 Pieces),Combo Products,69.0,69.0,True,simple,https://robboquad.com/combo-bo-wheel-for-robotic-car-2-pieces/
+213,14002,Combo – BO Wheel for Robotic Car (4 Pieces),Combo Products,109.0,109.0,True,simple,https://robboquad.com/combo-bo-wheel-for-robotic-car-4-pieces/
+212,14001,Combo – Arduino Uno R3 ATmega328p Compaitable Dip Version with Cable,Combo Products,549.0,549.0,True,simple,https://robboquad.com/combo-arduino-uno-r3-atmega328p-compaitable-dip-version-with-cable/
+211,13003,Combo – 1N 4007 Diode – Pack of 5 Pieces,Transistors & IC,29.0,29.0,True,simple,https://robboquad.com/combo-1n-4007-diode-pack-of-5-pieces/
+210,13002,Combo – 555 Timer IC (5 Pieces),Transistors & IC,44.0,44.0,True,simple,https://robboquad.com/combo-555-timer-ic-5-pieces/
+209,13001,BC547 Transistor – (Pack of 5 Pieces),Transistors & IC,14.0,14.0,True,simple,https://robboquad.com/bc547-transistor-pack-of-5-pieces/
+208,12002,100k Potentiometer – Pack of 5 Pieces,Resistor & Capacitors,9.0,9.0,True,simple,https://robboquad.com/100k-potentiometer-pack-of-5-pieces/
+207,12001,10k Potentiometer – Pack of 5 Pieces,Resistor & Capacitors,9.0,9.0,True,simple,https://robboquad.com/10k-potentiometer-pack-of-5-pieces/
+206,11014,Female Headers – Pack of 5 Pieces,Accesories & Cables,65.0,65.0,True,simple,https://robboquad.com/female-headers-pack-of-5-pieces/
+205,11013,Female Power Connector for Arduino – 9v/12V,Accesories & Cables,14.0,14.0,True,simple,https://robboquad.com/female-power-connector-for-arduino-9v-12v/
+176,10009,RGB LED- 7mm,Display Board & LED,25.0,25.0,True,simple,https://robboquad.com/rgb-led-7mm/
+175,10008,5mm Blue Diffused LED,Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/5mm-blue-diffused-led-2/
+174,10007,5mm Red LED Diode,Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/5mm-red-led-diode/
+173,10006,5mm Blue Diffused LED,Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/5mm-blue-diffused-led/
+172,10005,5mm Yellow Diffused LED,Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/5mm-yellow-diffused-led/
+171,10004,Green LED – 5mm,Display Board & LED,3.0,3.0,True,simple,https://robboquad.com/green-led-5mm/
+170,9006,ESP-01 WiFi Module ESP8266 Wireless Transceiver,ESP Boards & Shields,149.0,149.0,True,simple,https://robboquad.com/esp-01-wifi-module-esp8266-wireless-transceiver/
+169,9005,ESP8266 NodeMCU CP2102 WiFi Module IoT Development Board for Arduino & Smart Projects,ESP Boards & Shields,289.0,289.0,True,simple,https://robboquad.com/esp8266-nodemcu-cp2102-wifi-module-iot-development-board-for-arduino-smart-projects/
+168,9001,ESP32 Development Board Type-C USB CH340C WiFi & Bluetooth Dual-Core MCU,ESP Boards & Shields,449.0,449.0,True,simple,https://robboquad.com/esp32-development-board-type-c-usb-ch340c-wifi-bluetooth-dual-core-mcu/
+167,6009,18650 Lithium-Ion Battery 2400mAh 3.7V Rechargeable Battery,Power Supply & Converters,99.0,99.0,True,simple,https://robboquad.com/18650-lithium-ion-battery-2400mah-3-7v-rechargeable-battery/
+166,2033,3mm LDR Sensor Light Dependent Resistor,Sensors & Modules,10.0,10.0,True,simple,https://robboquad.com/3mm-ldr-sensor-light-dependent-resistor/
+165,2032,SW-420 Vibration Sensor Module,Sensors & Modules,59.0,59.0,True,simple,https://robboquad.com/sw-420-vibration-sensor-module/
+164,2068,Buzzer Small – 5V Piezo Beeper,Sensors & Modules,14.0,14.0,True,simple,https://robboquad.com/buzzer-small-5v-piezo-beeper/
+163,11011,"Digital Multimeter ? AC/DC Voltage, Current, Resistance Tester for Electronics Projects",Accesories & Cables,209.0,209.0,True,simple,https://robboquad.com/digital-multimeter-ac-dc-voltage-current-resistance-tester-for-electronics-projects/
+162,11010,Female to Female Connecting Wires – 20CM,Accesories & Cables,75.0,75.0,True,simple,https://robboquad.com/female-to-female-connecting-wires-20cm/
+161,11009,Male to Male Connecting Wires – 20CM,Accesories & Cables,75.0,75.0,True,simple,https://robboquad.com/male-to-male-connecting-wires-20cm/
+160,11008,Male to Female Connecting Wires – 20CM,Accesories & Cables,75.0,75.0,True,simple,https://robboquad.com/male-to-female-connecting-wires-20cm/
+159,11028,Perfboard for Prototyping for DIY Electronics,Accesories & Cables,89.0,89.0,True,simple,https://robboquad.com/perfboard-for-prototyping-for-diy-electronics/
+158,11006,Arduino 9V Battery Connector with DC Jack,Accesories & Cables,19.0,19.0,True,simple,https://robboquad.com/arduino-9v-battery-connector-with-dc-jack/
+157,11005,Arduino Uno USB Cable ? High-Speed USB Type-A to B Cable,Accesories & Cables,39.0,39.0,True,simple,https://robboquad.com/arduino-uno-usb-cable-high-speed-usb-type-a-to-b-cable/
+156,11004,Arduino Nano USB Cable High Quality USB to Mini-B Cable,Accesories & Cables,39.0,39.0,True,simple,https://robboquad.com/arduino-nano-usb-cable-high-quality-usb-to-mini-b-cable/
+155,11003,800 Point Solderless Breadboard ? Full Size Prototyping Board,Accesories & Cables,74.0,74.0,True,simple,https://robboquad.com/800-point-solderless-breadboard-full-size-prototyping-board/
+154,11002,Mini Breadboard 70 Points ? Solderless Prototyping Board for Arduino & DIY Projects,Accesories & Cables,39.0,39.0,True,simple,https://robboquad.com/mini-breadboard-70-points-solderless-prototyping-board-for-arduino-diy-projects/
+153,11001,Breadboard 400 Points ? Solderless Prototyping Board for Arduino & Electronics Projects,Accesories & Cables,99.0,99.0,True,simple,https://robboquad.com/breadboard-400-points-solderless-prototyping-board-for-arduino-electronics-projects/
+152,10003,"0.96 Inch OLED Display Module (SPI/I2C, 4-Pin, Blue) for Arduino, ESP32 & Raspberry Pi",Display Board & LED,199.0,199.0,True,simple,https://robboquad.com/0-96-inch-oled-display-module-spi-i2c-4-pin-blue-for-arduino-esp32-raspberry-pi/
+151,10002,I2C Module for 16×2 LCD Display,Display Board & LED,69.0,69.0,True,simple,https://robboquad.com/i2c-module-for-16x2-lcd-display/
+150,10001,Original JHD 16×2 Character LCD Display with Green Backlight,Display Board & LED,139.0,139.0,True,simple,https://robboquad.com/original-jhd-16x2-character-lcd-display-with-green-backlight/
+149,9003,ESP32-CAM WiFi Bluetooth Module with OV2640 2MP Camera Ideal for Face Recognition & IoT Projects,ESP Boards & Shields,699.0,699.0,True,simple,https://robboquad.com/esp32-cam-wifi-bluetooth-module-with-ov2640-2mp-camera-ideal-for-face-recognition-iot-projects/
+148,9002,NodeMCU ESP8266 V3 Lua WiFi Development Board (CH340) ? Ideal for IoT Projects,ESP Boards & Shields,209.0,209.0,True,simple,https://robboquad.com/nodemcu-esp8266-v3-lua-wifi-development-board-ch340-ideal-for-iot-projects/
+147,9004,ESP32 WROOM DEVIKIT V1 30 Pins,ESP Boards & Shields,365.0,365.0,True,simple,https://robboquad.com/esp32-wroom-devikit-v1-30-pins/
+117,8003,PCA9685 16-Channel Servo Motor Driver ? I2C PWM Module for Arduino & Raspberry Pi,Motor Driver & Shield,349.0,349.0,True,simple,https://robboquad.com/pca9685-16-channel-servo-motor-driver-i2c-pwm-module-for-arduino-raspberry-pi/
+116,8001,L293D Motor Driver Shield for Arduino ? Dual H-Bridge Motor Control Board,Motor Driver & Shield,139.0,139.0,True,simple,https://robboquad.com/l293d-motor-driver-shield-for-arduino-dual-h-bridge-motor-control-board/
+115,7005,"TowerPro SG90 180 Servo Motor Ideal for Arduino, Robots & DIY Projects",Motors & Actuators,139.0,139.0,True,simple,https://robboquad.com/towerpro-sg90-180-servo-motor-ideal-for-arduino-robots-diy-projects/
+114,7004,Toy Motor (5-Pack) 3V-6V DC Hobby Motor for DIY & STEM Projects,Motors & Actuators,99.0,99.0,True,simple,https://robboquad.com/toy-motor-5-pack-3v-6v-dc-hobby-motor-for-diy-stem-projects/
+113,7003,Mini Water Pump 3 to 6V Submersible for DIY Projects,Motors & Actuators,74.0,74.0,True,simple,https://robboquad.com/mini-water-pump-3-to-6v-submersible-for-diy-projects/
+112,7002,"BO Motor 100 RPM DC Gear Motor for Arduino, Robots & DIY Projects",Motors & Actuators,69.0,69.0,True,simple,https://robboquad.com/bo-motor-100-rpm-dc-gear-motor-for-arduino-robots-diy-projects/
+111,7001,BO Wheels for Robots,Motors & Actuators,35.0,35.0,True,simple,https://robboquad.com/bo-wheels-for-robots/
+110,6008,5V 1A Power Adapter ? Reliable DC Adapter for Electronics & IoT Devices,Power Supply & Converters,149.0,149.0,True,simple,https://robboquad.com/5v-1a-power-adapter-reliable-dc-adapter-for-electronics-iot-devices/
+109,6007,9V 1A Power Adapter Stable DC Adapter for Arduino & Electronics Projects,Power Supply & Converters,149.0,149.0,True,simple,https://robboquad.com/9v-1a-power-adapter-stable-dc-adapter-for-arduino-electronics-projects/
+108,6006,12V 1A Power Adapter Reliable DC Adaptor for Arduino & DIY Electronics,Power Supply & Converters,149.0,149.0,True,simple,https://robboquad.com/12v-1a-power-adapter-reliable-dc-adaptor-for-arduino-diy-electronics/
+107,6005,9V HW Battery,Power Supply & Converters,29.0,29.0,True,simple,https://robboquad.com/9v-hw-battery/
+106,6004,18650 Battery Holder 1 Cell Case,Power Supply & Converters,29.0,29.0,True,simple,https://robboquad.com/18650-battery-holder-1-cell-case/
+105,6003,18650 Battery Holder 2 Cell Case,Power Supply & Converters,39.0,39.0,True,simple,https://robboquad.com/18650-battery-holder-2-cell-case/
+104,6002,18650 Battery Holder 3 Cell Slot with Wire Leads for Lithium-ion Batteries,Power Supply & Converters,69.0,69.0,True,simple,https://robboquad.com/18650-battery-holder-3-cell-slot-with-wire-leads-for-lithium-ion-batteries/
+103,6001,LM2596 Buck Converter Module DC-DC Step Down Power Supply,Power Supply & Converters,69.0,69.0,True,simple,https://robboquad.com/lm2596-buck-converter-module-dc-dc-step-down-power-supply/
+102,5004,"B3 IMAX LiPo/Li-ion Battery Charger 2S/3S Balance Charger for RC, Drones & DIY Projects",Quadcopter & Drones,339.0,339.0,True,simple,https://robboquad.com/b3-imax-lipo-li-ion-battery-charger-2s-3s-balance-charger-for-rc-drones-diy-projects/
+101,5003,10×4.5 Quadcopter Propeller Set Durable Drone Blades for DIY Multi rotors,Quadcopter & Drones,99.0,99.0,True,simple,https://robboquad.com/10x4-5-quadcopter-propeller-set-durable-drone-blades-for-diy-multi-rotors/
+100,5002,30A Simonk ESC Brushless Motor Speed Controller for Quadcopters & DIY Drones,Quadcopter & Drones,369.0,369.0,True,simple,https://robboquad.com/30a-simonk-esc-brushless-motor-speed-controller-for-quadcopters-diy-drones/
+99,5001,1000KV BLDC Brushless Motor High Torque Motor for Drones & RC Projects,Quadcopter & Drones,459.0,459.0,True,simple,https://robboquad.com/1000kv-bldc-brushless-motor-high-torque-motor-for-drones-rc-projects/
+98,4003,"4 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",Relays,169.0,169.0,True,simple,https://robboquad.com/4-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers/
+97,4002,"2 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",Relays,89.0,89.0,True,simple,https://robboquad.com/2-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers/
+96,4001,"1 Channel 5V Relay Module for Arduino, Raspberry Pi & Microcontrollers",Relays,59.0,59.0,True,simple,https://robboquad.com/1-channel-5v-relay-module-for-arduino-raspberry-pi-microcontrollers/
+95,3002,2WD Robot Chassis Kit for Arduino & Raspberry Pi Smart Car,Robotic Kits,260.0,260.0,True,simple,https://robboquad.com/2wd-robot-chassis-kit-for-arduino-raspberry-pi-smart-car/
+94,3001,4WD Robot Chassis Kit for Arduino & Raspberry Pi Smart Rover,Robotic Kits,500.0,500.0,True,simple,https://robboquad.com/4wd-robot-chassis-kit-for-arduino-raspberry-pi-smart-rover/
+93,2031,"PIR Motion Detector Sensor Module for Arduino, Raspberry Pi & IoT Projects",Sensors & Modules,79.0,79.0,True,simple,https://robboquad.com/pir-motion-detector-sensor-module-for-arduino-raspberry-pi-iot-projects/
+92,2030,HC-05 Bluetooth Module for Wireless Communication Projects,Sensors & Modules,299.0,299.0,True,simple,https://robboquad.com/hc-05-bluetooth-module-for-wireless-communication-projects/
+91,2029,BMP180 Digital Barometric Pressure Sensor Module,Sensors & Modules,49.0,49.0,True,simple,https://robboquad.com/bmp180-digital-barometric-pressure-sensor-module/
+90,2028,"IR Remote Control Module for Arduino, Raspberry Pi & Microcontrollers | Infrared Receiver",Sensors & Modules,189.0,189.0,True,simple,https://robboquad.com/ir-remote-control-module-for-arduino-raspberry-pi-microcontrollers-infrared-receiver/
+89,2027,Pulse Rate & Heartbeat Sensor Module for Arduino & Raspberry Pi | Optical Detection,Sensors & Modules,174.0,174.0,True,simple,https://robboquad.com/pulse-rate-heartbeat-sensor-module-for-arduino-raspberry-pi-optical-detection/
+88,2026,Current Sensor Module for Arduino & Raspberry Pi | ACS712,Sensors & Modules,119.0,119.0,True,simple,https://robboquad.com/current-sensor-module-for-arduino-raspberry-pi-acs712/
+49,2025,Voltage Sensor Module for Arduino & Raspberry Pi | 0-25V DC Voltage Detection,Sensors & Modules,39.0,39.0,True,simple,https://robboquad.com/voltage-sensor-module-for-arduino-raspberry-pi-0-25v-dc-voltage-detection/
+48,8002,L298N Dual H-Bridge Motor Driver Module | DC & Stepper Motor Controller for Arduino & Raspberry Pi,Motor Driver & Shield,140.0,140.0,True,simple,https://robboquad.com/l298n-dual-h-bridge-motor-driver-module-dc-stepper-motor-controller-for-arduino-raspberry-pi/
+47,2021,4×4 Matrix Keypad Module for Arduino & Raspberry Pi | 16-Button Input Keyboard,Sensors & Modules,69.0,69.0,True,simple,https://robboquad.com/4x4-matrix-keypad-module-for-arduino-raspberry-pi-16-button-input-keyboard/
+46,2023,DS3231 RTC Timer Module for Arduino & Raspberry Pi | High-Precision Real Time Clock,Sensors & Modules,169.0,169.0,True,simple,https://robboquad.com/ds3231-rtc-timer-module-for-arduino-raspberry-pi-high-precision-real-time-clock/
+45,2022,TCS3200 Color Sensor Module for Arduino | RGB Color Detection for MCU Projects,Sensors & Modules,419.0,419.0,True,simple,https://robboquad.com/tcs3200-color-sensor-module-for-arduino-rgb-color-detection-for-mcu-projects/
+44,2020,5V Powerbank Charging Module | Li-ion Battery Boost Converter for DIY Projects,Sensors & Modules,69.0,69.0,True,simple,https://robboquad.com/5v-powerbank-charging-module-li-ion-battery-boost-converter-for-diy-projects/
+43,2019,Microphone Sound Sensor Module for Arduino & Raspberry Pi | Audio Detection Module,Sensors & Modules,129.0,129.0,True,simple,https://robboquad.com/microphone-sound-sensor-module-for-arduino-raspberry-pi-audio-detection-module/
+42,2018,MPU 9250 6-Axis Attitude Gyro and Accelero Sensor Module,Sensors & Modules,899.0,899.0,True,simple,https://robboquad.com/mpu-9250-6-axis-attitude-gyro-and-accelero-sensor-module/
+41,2017,ADXL345 Triple Axis Digital Accelerometer Module,Sensors & Modules,149.0,149.0,True,simple,https://robboquad.com/adxl345-triple-axis-digital-accelerometer-module/
+40,2016,SIM900A GSM GPRS Module for Arduino & Raspberry Pi | Wireless Communication Module,Sensors & Modules,1099.0,1099.0,True,simple,https://robboquad.com/sim900a-gsm-gprs-module-for-arduino-raspberry-pi-wireless-communication-module/
+39,2015,R305 Fingerprint Sensor Module for Arduino & Raspberry Pi | Biometric Access Control,Sensors & Modules,1399.0,1399.0,True,simple,https://robboquad.com/r305-fingerprint-sensor-module-for-arduino-raspberry-pi-biometric-access-control/
+38,2014,"12V Electric Solenoid Lock for Arduino, Raspberry Pi & Smart Access Control Projects",Sensors & Modules,399.0,399.0,True,simple,https://robboquad.com/12v-electric-solenoid-lock-for-arduino-raspberry-pi-smart-access-control-projects/
+37,2013,Flame Sensor Module for Fire Detection & Safety Systems,Sensors & Modules,39.0,39.0,True,simple,https://robboquad.com/flame-sensor-module-for-fire-detection-safety-systems/
+36,2012,DHT11 Temperature and Humidity Sensor Module,Sensors & Modules,74.0,74.0,True,simple,https://robboquad.com/dht11-temperature-and-humidity-sensor-module/
+35,2011,IR Infrared Obstacle Avoidance Sensor Module for Robotics & Automation,Sensors & Modules,39.0,39.0,True,simple,https://robboquad.com/ir-infrared-obstacle-avoidance-sensor-module-for-robotics-automation/
+34,2010,"LDR Light Sensor Module for Arduino, Raspberry Pi & Smart Lighting Projects",Sensors & Modules,49.0,49.0,True,simple,https://robboquad.com/ldr-light-sensor-module-for-arduino-raspberry-pi-smart-lighting-projects/
+33,2048,RF 433MHz Wireless Transmitter and Receiver Module for Arduino & IoT Projects,Sensors & Modules,169.0,169.0,True,simple,https://robboquad.com/rf-433mhz-wireless-transmitter-and-receiver-module-for-arduino-iot-projects/
+32,2008,"Soil Moisture Sensor Module for Arduino, Raspberry Pi & Smart Farming Projects",Sensors & Modules,59.0,59.0,True,simple,https://robboquad.com/soil-moisture-sensor-module-for-arduino-raspberry-pi-smart-farming-projects/
+31,2007,RC522 RFID Module for Arduino & Raspberry PI,Sensors & Modules,99.0,99.0,True,simple,https://robboquad.com/rc522-rfid-module-for-arduino-raspberry-pi/
+30,2006,GPS NEO 6M with Patch Antenna,Sensors & Modules,375.0,375.0,True,simple,https://robboquad.com/gps-neo-6m-with-patch-antenna/
+29,2005,HC-SR04 Ultrasonic sensor for Arduino/Raspberry Pi,Sensors & Modules,74.0,74.0,True,simple,https://robboquad.com/hc-sr04-ultrasonic-sensor-for-arduino-raspberry-pi/
+28,2004,MPU 6050 6 axis Accelerometer & Gyroscope,Sensors & Modules,199.0,199.0,True,simple,https://robboquad.com/mpu-6050-6-axis-accelerometer-gyroscope/
+27,2003,MQ135 Gas Sensor for Arduino/Raspberry Pi,Sensors & Modules,109.0,109.0,True,simple,https://robboquad.com/mq135-gas-sensor-for-arduino-raspberry-pi/
+26,2002,MQ 7 Gas Sensor for Arduino/Raspberry Pi,Sensors & Modules,109.0,109.0,True,simple,https://robboquad.com/mq-7-gas-sensor-for-arduino-raspberry-pi/
+25,2001,MQ2 Gas Sensor for Arduino/Raspberry Pi,Sensors & Modules,99.0,99.0,True,simple,https://robboquad.com/mq2-gas-sensor-for-arduino-raspberry-pi/
+24,1005,Arduino Mega CH340,Arduino Boards,1199.0,1199.0,True,simple,https://robboquad.com/arduino-mega-ch340/
+23,1004,Arduino Nano R3 CH340 Un-Soldered,Arduino Boards,259.0,259.0,True,simple,https://robboquad.com/arduino-nano-r3-ch340-un-soldered/
+22,1003,Arduino Nano R3 CH340 Soldered,Arduino Boards,269.0,269.0,True,simple,https://robboquad.com/arduino-nano-r3-ch340-soldered/
+21,1002,Arduino Uno SMD R3 Compaitable,Arduino Boards,269.0,269.0,True,simple,https://robboquad.com/arduino-uno-smd-r3-compaitable/
+20,1001,Arduino Uno R3 ATmega328p Compaitable DIP Version,Arduino Boards,499.0,649.0,True,simple,https://robboquad.com/arduino-uno-r3-atmega328p-compaitable-dip-version/

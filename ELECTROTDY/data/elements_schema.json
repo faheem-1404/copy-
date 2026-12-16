@@ -1,0 +1,364 @@
+[
+  {
+    "key": "basePrice",
+    "label": "Baseprice",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "float"
+    ],
+    "description": "Wholesale / base cost before markup algorithm is applied.",
+    "sampleGoRoBo": 280.0,
+    "sampleOMRobotics": 0.0
+  },
+  {
+    "key": "category",
+    "label": "Category",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Taxonomy classification (e.g., Sensors, ICs, Microcontrollers, Motors, Relays).",
+    "sampleGoRoBo": "Accesories & Cables",
+    "sampleOMRobotics": "ICs"
+  },
+  {
+    "key": "createdAt",
+    "label": "Createdat",
+    "classification": "OM Robotics Exclusive",
+    "inGoRoBo": false,
+    "inOMRobotics": true,
+    "goroboCount": 0,
+    "goroboCoverage": "0.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "UTC ISO timestamp when the product was first registered in database.",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": "2026-06-08T10:46:34.557Z"
+  },
+  {
+    "key": "currency",
+    "label": "Currency",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Standard monetary denomination (INR ₹).",
+    "sampleGoRoBo": "INR",
+    "sampleOMRobotics": "INR"
+  },
+  {
+    "key": "description",
+    "label": "Description",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Technical summary, features, and intended use-case of the item.",
+    "sampleGoRoBo": "Soldering iron for assembling and repairing electronics.",
+    "sampleOMRobotics": "General purpose integrated circuit component"
+  },
+  {
+    "key": "ellectraPrice",
+    "label": "Ellectraprice",
+    "classification": "OM Robotics Exclusive",
+    "inGoRoBo": false,
+    "inOMRobotics": true,
+    "goroboCount": 0,
+    "goroboCoverage": "0.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "NoneType",
+      "float",
+      "int"
+    ],
+    "description": "Wholesale supplier benchmark price.",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": 90
+  },
+  {
+    "key": "ellectraSourceId",
+    "label": "Ellectrasourceid",
+    "classification": "OM Robotics Exclusive",
+    "inGoRoBo": false,
+    "inOMRobotics": true,
+    "goroboCount": 0,
+    "goroboCoverage": "0.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "NoneType",
+      "str"
+    ],
+    "description": "Upstream distributor/supplier integration reference ID.",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": "f9m9ewax24lh8jWUkoQu"
+  },
+  {
+    "key": "enabled",
+    "label": "Enabled",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "bool"
+    ],
+    "description": "Storefront visibility status toggled by site administrators.",
+    "sampleGoRoBo": true,
+    "sampleOMRobotics": true
+  },
+  {
+    "key": "id",
+    "label": "Id",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Unique primary identifier assigned to each catalog product record.",
+    "sampleGoRoBo": "gorobo-1",
+    "sampleOMRobotics": "om-005hF7S1z8KcPLXyBA6F"
+  },
+  {
+    "key": "image",
+    "label": "Image",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Resolved HTTP/HTTPS URL to the product preview photograph/graphic.",
+    "sampleGoRoBo": "https://gorobo.amazecc.com/images/products/60w-soldering-iron-with-temperature-control.png",
+    "sampleOMRobotics": "https://i.ibb.co/r2jhqhTx/download.jpg"
+  },
+  {
+    "key": "inStock",
+    "label": "Instock",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "bool"
+    ],
+    "description": "Binary availability flag indicating whether the item can be purchased immediately.",
+    "sampleGoRoBo": true,
+    "sampleOMRobotics": true
+  },
+  {
+    "key": "markup",
+    "label": "Markup",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "int"
+    ],
+    "description": "Dynamic tier-based retail margin added to the component cost.",
+    "sampleGoRoBo": 35,
+    "sampleOMRobotics": 0
+  },
+  {
+    "key": "name",
+    "label": "Name",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Full title/designation of the electronic component, dev board, or tool.",
+    "sampleGoRoBo": "60W soldering iron with temperature control",
+    "sampleOMRobotics": "CD40106-NEX-SMD"
+  },
+  {
+    "key": "price",
+    "label": "Price",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "float"
+    ],
+    "description": "Consumer retail purchase price in Indian Rupees (INR ₹).",
+    "sampleGoRoBo": 315.0,
+    "sampleOMRobotics": 0.0
+  },
+  {
+    "key": "rawImage",
+    "label": "Rawimage",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Original raw image file path or external cloud CDN URL.",
+    "sampleGoRoBo": "/images/products/60w-soldering-iron-with-temperature-control.png",
+    "sampleOMRobotics": "https://i.ibb.co/r2jhqhTx/download.jpg"
+  },
+  {
+    "key": "source",
+    "label": "Source",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Platform where the component listing originates (Go RoBo or OM Robotics).",
+    "sampleGoRoBo": "Go RoBo",
+    "sampleOMRobotics": "OM Robotics"
+  },
+  {
+    "key": "sourceId",
+    "label": "Sourceid",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Original ID or document key from the source store's database.",
+    "sampleGoRoBo": "1",
+    "sampleOMRobotics": "005hF7S1z8KcPLXyBA6F"
+  },
+  {
+    "key": "sourceUrl",
+    "label": "Sourceurl",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "str"
+    ],
+    "description": "Live web link to the catalog / product page on the source website.",
+    "sampleGoRoBo": "https://gorobo.amazecc.com/",
+    "sampleOMRobotics": "https://omrobotics.tech/shop.html"
+  },
+  {
+    "key": "specifications",
+    "label": "Specifications",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "dict"
+    ],
+    "description": "Key-value dictionary containing deep technical ratings (pinout, voltage, package).",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": null
+  },
+  {
+    "key": "stockQuantity",
+    "label": "Stockquantity",
+    "classification": "Common / Shared",
+    "inGoRoBo": true,
+    "inOMRobotics": true,
+    "goroboCount": 317,
+    "goroboCoverage": "100.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "NoneType",
+      "int"
+    ],
+    "description": "Exact number of physical units currently remaining in inventory warehouse.",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": 100
+  },
+  {
+    "key": "updatedAt",
+    "label": "Updatedat",
+    "classification": "OM Robotics Exclusive",
+    "inGoRoBo": false,
+    "inOMRobotics": true,
+    "goroboCount": 0,
+    "goroboCoverage": "0.0%",
+    "omCount": 4197,
+    "omCoverage": "100.0%",
+    "dataTypes": [
+      "NoneType",
+      "str"
+    ],
+    "description": "UTC ISO timestamp when product details or stock was last modified.",
+    "sampleGoRoBo": null,
+    "sampleOMRobotics": "2026-06-08T17:01:16.693Z"
+  }
+]
