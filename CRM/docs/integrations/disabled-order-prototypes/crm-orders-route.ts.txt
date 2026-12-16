@@ -1,0 +1,207 @@
+import { NextResponse } from 'next/server';
+import { requireRole, toErrorResponse } from '@/lib/auth/account';
+import { isUuid } from '@/lib/api/v1/pagination';
+
+export async function POST(request: Request) {
+  try {
+    const ctx = await requireRole('agent'); // Only agents/owners can create orders
+    const body = await request.json();
+
+    const { quoteId, quoteVersion, correlationId } = body || {};
+
+    // 1. Validate required fields
+    if (!quoteId || typeof quoteVersion !== 'number' || !correlationId) {
+      return NextResponse.json({ error: 'quoteId, quoteVersion, and correlationId are required.' }, { status: 400 });
+    }
+
+    // 2. Validate the quote exists, is confirmed, and belongs to this account
+    const { data: quote, error: quoteError } = await ctx.supabase
+      .from('crm_quotes')
+      .select('id, account_id, conversation_id, quote_version, status, quote_data, expires_at, confirmed_at')
+      .eq('id', quoteId)
+      .eq('account_id', ctx.accountId)
+      .eq('quote_version', quoteVersion)
+      .eq('status', 'confirmed')
+      .maybeSingle();
+
+    if (quoteError || !quote) {
+      return NextResponse.json({ error: 'Quote not found, not confirmed, or does not belong to this account.' }, { status: 404 });
+    }
+    if (quote.expires_at && Date.parse(quote.expires_at) <= Date.now()) {
+      return NextResponse.json({ error: 'Quote has expired. Generate a fresh quote.' }, { status: 400 });
+    }
+
+    // 3. Validate quote data has lines
+    const lines = quote.quote_data?.lines;
+    if (!Array.isArray(lines) || lines.length < 1) {
+      return NextResponse.json({ error: 'The confirmed quote has no line items.' }, { status: 400 });
+    }
+
+    // 4. Prepare items for Core order creation
+    const items = lines.map(line => ({
+      websiteProductId: String(line.websiteProductId),
+      name: line.name || '',
+      quantity: line.quantity || 1,
+      unitPrice: line.unitPrice || 0,
+      lineTotal: line.lineTotal || 0,
+    }));
+
+    // 5. Calculate totals
+    const subtotal = items.reduce((sum, item) => sum + (item.lineTotal || 0), 0);
+    const discount = 0; // Could be calculated based on business rules
+    const grandTotal = subtotal - discount;
+
+    // 6. Call Core order creation endpoint
+    const coreBase = (process.env.ELECTRODY_API_BASE || '').replace(/\/+$/, '');
+    const coreSecret = process.env.ELECTRODY_CATALOG_API_SECRET;
+
+    if (!coreBase) {
+      return NextResponse.json({ error: 'Core API base URL not configured.' }, { status: 500 });
+    }
+
+    // Use the same correlationId for idempotency
+    const coreResp = await fetch(`${coreBase}/api/orders/create`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${coreSecret}`,
+        'X-Correlation-ID': correlationId,
+      },
+      body: JSON.stringify({
+        quoteId,
+        quoteVersion,
+        customerName: ctx.account?.name || 'CRM Customer',
+        customerMobile: '', // Would need to look up from contact/conversation
+        customerCollege: '', // Would need to look up from conversation
+        items,
+        subtotal,
+        discount: 0,
+        grandTotal,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+
+    const coreData = await coreResp.json();
+
+    if (!coreData.ok) {
+      // Map Core errors to CRM-appropriate responses
+      const errorCode = coreData.error?.code || 'core_order_failed';
+      return NextResponse.json({ error: `Core order creation failed: ${errorCode}` }, { status: 400 });
+    }
+
+    // 7. Synchronize result to CRM external_orders
+    // Look up the contact from the conversation
+    const { data: conversation, error: convError } = await ctx.supabase
+      .from('conversations')
+      .select('id, account_id')
+      .eq('id', quote.conversation_id)
+      .maybeSingle();
+
+    if (!convError && conversation) {
+      // Get the latest message to find contact_id
+      const { data: latestMessage } = await ctx.supabase
+        .from('messages')
+        .select('contact_id')
+        .eq('conversation_id', quote.conversation_id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const contactId = latestMessage?.contact_id || conversation.id; // fallback
+
+      // Upsert the order into external_orders via the atomic RPC
+      const { error: syncError } = await ctx.supabase.rpc('upsert_external_order', {
+        p_account_id: ctx.accountId,
+        p_source_provider: 'crm_order_creation',
+        p_source_project_id: 'crm',
+        p_source_document_id: correlationId,
+        p_source_reference: coreData.orderId,
+        p_firebase_customer_uid: null,
+        p_contact_id: contactId,
+        p_sync_status: 'synced',
+        p_fulfillment_status: null,
+        p_source_created_at: null,
+        p_source_updated_at: coreData.createdAt || new Date().toISOString(),
+        p_sync_error_message: null,
+        p_currency: 'INR',
+        p_subtotal: subtotal,
+        p_discount: discount,
+        p_grand_total: grandTotal,
+        p_payment_method: null,
+        p_payment_status: 'pending',
+        p_delivery_info: null,
+        p_line_items: items.map(item => ({
+          name: item.name,
+          sku: item.websiteProductId || '',
+          qty: item.quantity,
+          unit_price: item.unitPrice,
+          line_total: item.lineTotal,
+        })),
+      });
+
+      if (syncError) {
+        console.error('[crm-order-request] Sync to external_orders failed:', syncError);
+        // Don't fail the whole request if sync has issues; just log
+      }
+    }
+
+    // 8. Return authoritative result to CRM
+    return NextResponse.json({
+      ok: true,
+      orderId: coreData.orderId,
+      reference: coreData.reference,
+      status: coreData.status,
+      paymentStatus: coreData.paymentStatus,
+      grandTotal: coreData.grandTotal,
+      itemsCount: coreData.itemsCount,
+      quoteVersion: quote.quote_version,
+      note: 'Order created authoritatively in Core. CRM synchronized reference.',
+    }, { status: 200 });
+
+  } catch (err) {
+    return toErrorResponse(err);
+  }
+}
+
+// Support GET for idempotency check / status lookup
+export async function GET(request: Request) {
+  try {
+    const ctx = await requireRole('viewer');
+    const url = new URL(request.url);
+    const correlationId = url.searchParams.get('correlationId');
+    const orderId = url.searchParams.get('orderId');
+
+    if (correlationId) {
+      // Idempotency: check if this correlation ID has been processed
+      // In production, query the DB; here we check external_orders by source_document_id
+      const { data: orders, error } = await ctx.supabase
+        .from('external_orders')
+        .select('*')
+        .eq('source_document_id', correlationId)
+        .maybeSingle();
+
+      if (error) return NextResponse.json({ error: 'Lookup failed' }, { status: 500 });
+      if (orders) {
+        return NextResponse.json({ data: { order: orders, idempotent: true } }, { status: 200 });
+      }
+      return NextResponse.json({ data: { idempotent: false } }, { status: 200 });
+    }
+
+    if (orderId) {
+      // Look up order by source_reference in external_orders
+      const { data: orders, error } = await ctx.supabase
+        .from('external_orders')
+        .select('*')
+        .eq('source_reference', orderId)
+        .maybeSingle();
+
+      if (error) return NextResponse.json({ error: 'Lookup failed' }, { status: 500 });
+      return NextResponse.json({ data: { order: orders } }, { status: 200 });
+    }
+
+    return NextResponse.json({ error: 'Provide correlationId or orderId query param' }, { status: 400 });
+
+  } catch (err) {
+    return toErrorResponse(err);
+  }
+}
